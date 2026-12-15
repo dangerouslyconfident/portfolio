@@ -21,11 +21,11 @@ window.PROJECTS = [
     cats: ["ai", "games"],
     tagline: "A PPO-trained agent that plays ViZDoom from 64 ray sensors: hunting keycards, opening doors and finding the exit.",
     role: "Co-developer",
-    credits: "Built with Anant-vj",
+    credits: "Built with Ananth VJ, Darshan J and Bhuvanesh MS",
     status: "Competition entry, Yugaantar DevForge Track 1",
     stack: ["Python", "PyTorch", "ViZDoom", "Gymnasium-style env", "uv", "Git LFS"],
     skills: ["Reinforcement learning", "PPO", "Neural network design", "Curriculum training", "Experiment evaluation", "Performance profiling"],
-    links: { repo: "https://github.com/Anant-vj/doomray-ppo" },
+    links: { repo: "https://github.com/dangerouslyconfident/doomray-ppo" },
     tone: "radial-gradient(circle at 62% 38%, #2fd9b4, #010807 72%)",
     overview: [
       "DoomRay is an autonomous player for ViZDoom, built for Yugaantar DevForge Track 1. It ships with a trained PyTorch policy, the PPO trainer used to produce it, and tooling to evaluate gameplay on any map.",

@@ -131,40 +131,75 @@
         <span class="section__count skills__count"></span>
       </div>
 
-      <div class="tabs glass reveal" role="group" aria-label="Filter skills">
-        <span class="tabs__indicator" aria-hidden="true"></span>
-        <button class="tabs__tab" type="button" data-filter="all" aria-pressed="true">All</button>
-        <button class="tabs__tab" type="button" data-filter="lang" aria-pressed="false">Languages</button>
-        <button class="tabs__tab" type="button" data-filter="web" aria-pressed="false">Web</button>
-        <button class="tabs__tab" type="button" data-filter="games" aria-pressed="false">Games</button>
-        <button class="tabs__tab" type="button" data-filter="ai" aria-pressed="false">AI &amp; ML</button>
-        <button class="tabs__tab" type="button" data-filter="mobile" aria-pressed="false">Mobile</button>
-      </div>
-        <p style="font-size: small;">Click each card to view related projects!</p>
-      <div class="skills__layout">
-        <ul class="skills__grid reveal">
-          <li><button class="chip glass" type="button" data-cat="lang" data-note="My daily driver, from Chrome extensions to full MERN apps." data-projects="FlowState|subtrack|interYT"><span class="chip__dot" aria-hidden="true"></span>JavaScript</button></li>
-          <li><button class="chip glass" type="button" data-cat="lang" data-note="From a terminal fan game and an offline speech-to-text engine to an RL agent that plays Doom." data-projects="DoomRay PPO|FluxDictate|py-rng"><span class="chip__dot" aria-hidden="true"></span>Python</button></li>
-          <li><button class="chip glass" type="button" data-cat="lang" data-note="Wrote a POSIX-style shell from scratch; now building APIs with Spring Boot." data-projects="Shell from scratch"><span class="chip__dot" aria-hidden="true"></span>Java</button></li>
-          <li><button class="chip glass" type="button" data-cat="lang" data-note="Gameplay programming in Unreal Engine."><span class="chip__dot" aria-hidden="true"></span>C++</button></li>
-          <li><button class="chip glass" type="button" data-cat="lang" data-note="Scripting gameplay and systems in Unity."><span class="chip__dot" aria-hidden="true"></span>C#</button></li>
-          <li><button class="chip glass" type="button" data-cat="lang" data-note="The language behind my Flutter apps."><span class="chip__dot" aria-hidden="true"></span>Dart</button></li>
-          <li><button class="chip glass" type="button" data-cat="web" data-note="Component-driven interfaces for FlowState, subtrack and FluxDictate." data-projects="FlowState|subtrack|FluxDictate"><span class="chip__dot" aria-hidden="true"></span>React</button></li>
-          <li><button class="chip glass" type="button" data-cat="web" data-note="The API layer behind FlowState." data-projects="FlowState"><span class="chip__dot" aria-hidden="true"></span>Node.js &amp; Express</button></li>
-          <li><button class="chip glass" type="button" data-cat="web" data-note="Stores FlowState's tasks, quotas and focus sessions." data-projects="FlowState"><span class="chip__dot" aria-hidden="true"></span>MongoDB</button></li>
-          <li><button class="chip glass" type="button" data-cat="web" data-note="WebSocket backend that streams live transcription." data-projects="FluxDictate"><span class="chip__dot" aria-hidden="true"></span>FastAPI</button></li>
-          <li><button class="chip glass" type="button" data-cat="web" data-note="REST APIs in Java, like my devConnect API."><span class="chip__dot" aria-hidden="true"></span>Spring Boot</button></li>
-          <li><button class="chip glass" type="button" data-cat="web" data-note="interYT lets you query any YouTube video; FlowState ships a focus-guard extension." data-projects="interYT|FlowState"><span class="chip__dot" aria-hidden="true"></span>Chrome Extensions</button></li>
-          <li><button class="chip glass" type="button" data-cat="web" data-note="Including this site: no frameworks, just care."><span class="chip__dot" aria-hidden="true"></span>HTML &amp; CSS</button></li>
-          <li><button class="chip glass" type="button" data-cat="games" data-note="Building games and interactive worlds, scripted in C#."><span class="chip__dot" aria-hidden="true"></span>Unity</button></li>
-          <li><button class="chip glass" type="button" data-cat="games" data-note="Making games in Unreal with C++."><span class="chip__dot" aria-hidden="true"></span>Unreal Engine</button></li>
-          <li><button class="chip glass" type="button" data-cat="ai" data-note="Designing environments and training agents with reinforcement learning, like a PPO player for ViZDoom." data-projects="DoomRay PPO"><span class="chip__dot" aria-hidden="true"></span>RL environments</button></li>
-          <li><button class="chip glass" type="button" data-cat="ai" data-note="Local, offline speech recognition in FluxDictate." data-projects="FluxDictate"><span class="chip__dot" aria-hidden="true"></span>Whisper</button></li>
-          <li><button class="chip glass" type="button" data-cat="ai" data-note="Q&amp;A, summaries and comment analysis in interYT; AI task breakdown in FlowState." data-projects="interYT|FlowState"><span class="chip__dot" aria-hidden="true"></span>Gemini API</button></li>
-          <li><button class="chip glass" type="button" data-cat="mobile" data-note="Cross-platform mobile apps from a single Dart codebase."><span class="chip__dot" aria-hidden="true"></span>Flutter</button></li>
+      <p class="skills__lead" data-split>The tools I reach for, <em>and where they've shipped.</em></p>
+      <div class="skills__intro reveal">
+        <p>Everything I build with, grouped into modules by area. Pick any tool to see what I've done with it in the readout, then jump straight to those projects.</p>
+        <ul class="skills__legend" aria-label="How to read the list">
+          <!-- <li><span class="legend__num">03</span> projects on this site that use it</li>
+          <li><span class="legend__num legend__num--none">--</span> no public project yet, but I've worked with it</li>
+          <li><span class="legend__sel">Python</span> currently shown in the readout</li> -->
         </ul>
-        <aside class="skill-card glass reveal" aria-label="Skill details">
-          <div class="skill-card__inner"></div>
+      </div>
+
+      <div class="skills__layout">
+        <div class="modules">
+          <div class="module glass reveal" data-cat="lang">
+            <p class="module__head"><span>MOD-01</span><b>Languages</b><span class="module__count">06</span></p>
+            <ul class="module__list">
+              <li><button class="tool" type="button" data-cat="lang" data-note="My daily driver, from Chrome extensions to full MERN apps." data-projects="FlowState|subtrack|interYT"><span class="tool__name">JavaScript</span><span class="tool__dots" aria-hidden="true"></span><span class="tool__count"></span></button></li>
+              <li><button class="tool" type="button" data-cat="lang" data-note="From a terminal fan game and an offline speech-to-text engine to an RL agent that plays Doom." data-projects="DoomRay PPO|FluxDictate|py-rng"><span class="tool__name">Python</span><span class="tool__dots" aria-hidden="true"></span><span class="tool__count"></span></button></li>
+              <li><button class="tool" type="button" data-cat="lang" data-note="Wrote a POSIX-style shell from scratch; now building APIs with Spring Boot." data-projects="Shell from scratch"><span class="tool__name">Java</span><span class="tool__dots" aria-hidden="true"></span><span class="tool__count"></span></button></li>
+              <li><button class="tool" type="button" data-cat="lang" data-note="Gameplay programming in Unreal Engine."><span class="tool__name">C++</span><span class="tool__dots" aria-hidden="true"></span><span class="tool__count"></span></button></li>
+              <li><button class="tool" type="button" data-cat="lang" data-note="Scripting gameplay and systems in Unity."><span class="tool__name">C#</span><span class="tool__dots" aria-hidden="true"></span><span class="tool__count"></span></button></li>
+              <li><button class="tool" type="button" data-cat="lang" data-note="The language behind my Flutter apps."><span class="tool__name">Dart</span><span class="tool__dots" aria-hidden="true"></span><span class="tool__count"></span></button></li>
+            </ul>
+          </div>
+          <div class="module glass reveal" data-cat="games">
+            <p class="module__head"><span>MOD-03</span><b>Game engines</b><span class="module__count">02</span></p>
+            <ul class="module__list">
+              <li><button class="tool" type="button" data-cat="games" data-note="Building games and interactive worlds, scripted in C#."><span class="tool__name">Unity</span><span class="tool__dots" aria-hidden="true"></span><span class="tool__count"></span></button></li>
+              <li><button class="tool" type="button" data-cat="games" data-note="Making games in Unreal with C++."><span class="tool__name">Unreal Engine</span><span class="tool__dots" aria-hidden="true"></span><span class="tool__count"></span></button></li>
+            </ul>
+          </div>
+          <div class="module glass reveal" data-cat="mobile">
+            <p class="module__head"><span>MOD-05</span><b>Mobile</b><span class="module__count">01</span></p>
+            <ul class="module__list">
+              <li><button class="tool" type="button" data-cat="mobile" data-note="Cross-platform mobile apps from a single Dart codebase."><span class="tool__name">Flutter</span><span class="tool__dots" aria-hidden="true"></span><span class="tool__count"></span></button></li>
+            </ul>
+          </div>
+          <div class="module glass reveal" data-cat="web">
+            <p class="module__head"><span>MOD-02</span><b>Web</b><span class="module__count">07</span></p>
+            <ul class="module__list">
+              <li><button class="tool" type="button" data-cat="web" data-note="Component-driven interfaces for FlowState, subtrack and FluxDictate." data-projects="FlowState|subtrack|FluxDictate"><span class="tool__name">React</span><span class="tool__dots" aria-hidden="true"></span><span class="tool__count"></span></button></li>
+              <li><button class="tool" type="button" data-cat="web" data-note="The API layer behind FlowState." data-projects="FlowState"><span class="tool__name">Node.js &amp; Express</span><span class="tool__dots" aria-hidden="true"></span><span class="tool__count"></span></button></li>
+              <li><button class="tool" type="button" data-cat="web" data-note="Stores FlowState's tasks, quotas and focus sessions." data-projects="FlowState"><span class="tool__name">MongoDB</span><span class="tool__dots" aria-hidden="true"></span><span class="tool__count"></span></button></li>
+              <li><button class="tool" type="button" data-cat="web" data-note="WebSocket backend that streams live transcription." data-projects="FluxDictate"><span class="tool__name">FastAPI</span><span class="tool__dots" aria-hidden="true"></span><span class="tool__count"></span></button></li>
+              <li><button class="tool" type="button" data-cat="web" data-note="REST APIs in Java, like my devConnect API."><span class="tool__name">Spring Boot</span><span class="tool__dots" aria-hidden="true"></span><span class="tool__count"></span></button></li>
+              <li><button class="tool" type="button" data-cat="web" data-note="interYT lets you query any YouTube video; FlowState ships a focus-guard extension." data-projects="interYT|FlowState"><span class="tool__name">Chrome Extensions</span><span class="tool__dots" aria-hidden="true"></span><span class="tool__count"></span></button></li>
+              <li><button class="tool" type="button" data-cat="web" data-note="Including this site: no frameworks, just care."><span class="tool__name">HTML &amp; CSS</span><span class="tool__dots" aria-hidden="true"></span><span class="tool__count"></span></button></li>
+            </ul>
+          </div>
+          <div class="module glass reveal" data-cat="ai">
+            <p class="module__head"><span>MOD-04</span><b>AI &amp; ML</b><span class="module__count">03</span></p>
+            <ul class="module__list">
+              <li><button class="tool" type="button" data-cat="ai" data-note="Designing environments and training agents with reinforcement learning, like a PPO player for ViZDoom." data-projects="DoomRay PPO"><span class="tool__name">RL environments</span><span class="tool__dots" aria-hidden="true"></span><span class="tool__count"></span></button></li>
+              <li><button class="tool" type="button" data-cat="ai" data-note="Local, offline speech recognition in FluxDictate." data-projects="FluxDictate"><span class="tool__name">Whisper</span><span class="tool__dots" aria-hidden="true"></span><span class="tool__count"></span></button></li>
+              <li><button class="tool" type="button" data-cat="ai" data-note="Q&amp;A, summaries and comment analysis in interYT; AI task breakdown in FlowState." data-projects="interYT|FlowState"><span class="tool__name">Gemini API</span><span class="tool__dots" aria-hidden="true"></span><span class="tool__count"></span></button></li>
+            </ul>
+          </div>
+        </div>
+
+        <aside class="readout crt reveal" aria-label="Tool details">
+          <div class="readout__bar" aria-hidden="true"><i></i><i></i><i></i><span class="readout__path">readout://toolkit</span></div>
+          <div class="readout__screen">
+            <p class="readout__meta"><span class="readout__cat"></span><span class="readout__idx"></span></p>
+            <p class="readout__name"></p>
+            <p class="readout__note"></p>
+            <div class="readout__signal"><span class="readout__signal-label">Projects</span><span class="readout__bars" aria-hidden="true"></span><span class="readout__signal-n"></span></div>
+            <p class="readout__label">Deployed in</p>
+            <ul class="readout__projects"></ul>
+          </div>
+          <p class="readout__hint">Hover or tap a tool to inspect it</p>
         </aside>
       </div>
     </section>
@@ -205,7 +240,7 @@
             <div><dt>GPU</dt><dd>RTX 4070 Laptop</dd></div>
             <div><dt>RAM</dt><dd>32 GB DDR5</dd></div>
             <div><dt>SSD</dt><dd>1 TB</dd></div>
-            <div><dt>OS</dt><dd>Arch · Fedora · Hyprland</dd></div>
+            <div><dt>OS</dt><dd>Arch · Windows · Fedora</dd></div>
           </dl>
           <p class="tile__note">Undervolting, thermals and BIOS tweaks: getting every last frame out of it.</p>
         </article>

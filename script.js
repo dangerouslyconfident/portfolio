@@ -846,69 +846,101 @@ const swapIn = (el) => {
   show(pinned);
 })();
 
-/* ---------- Toolkit: filter, detail card, magnetic chips ---------- */
+/* ---------- Toolkit: inventory modules + CRT readout ---------- */
 (function toolkit() {
   const section = document.querySelector(".skills");
   if (!section) return;
 
-  const items = [...section.querySelectorAll(".skills__grid li")];
-  const chips = items.map((li) => li.querySelector(".chip"));
-  items.forEach((li, i) => (li.dataset.cats = chips[i].dataset.cat));
-  const count = section.querySelector(".skills__count");
-  const card = section.querySelector(".skill-card__inner");
-  const total = chips.length;
+  const tools = [...section.querySelectorAll(".tool")];
+  const readout = section.querySelector(".readout");
+  const $ = (sel) => readout.querySelector(sel);
+  const el = {
+    path: $(".readout__path"), cat: $(".readout__cat"), idx: $(".readout__idx"), name: $(".readout__name"),
+    note: $(".readout__note"), bars: $(".readout__bars"), n: $(".readout__signal-n"),
+    label: $(".readout__label"), projects: $(".readout__projects"),
+  };
   const categories = { lang: "Language", web: "Web", games: "Game engine", ai: "AI & ML", mobile: "Mobile" };
   const byTitle = new Map(PROJECTS.map((p) => [p.title, p]));
-  let pinned = chips[0];
+  const maxBars = 5;
+  const projectsOf = (t) => (t.dataset.projects || "").split("|").filter(Boolean);
+  const slugify = (s) => s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+  // Fill in each row's project count
+  tools.forEach((t) => {
+    const n = projectsOf(t).length;
+    t.querySelector(".tool__count").textContent = n ? pad2(n) : "--";
+    t.classList.toggle("tool--none", !n);
+    t.setAttribute("aria-label", `${t.querySelector(".tool__name").textContent}, ${n ? `used in ${n} project${n > 1 ? "s" : ""}` : "no public project yet"}`);
+  });
+  section.querySelector(".skills__count").textContent = `${tools.length} tools · ${section.querySelectorAll(".module").length} modules`;
+
   let shown = null;
+  let typing = 0;
 
-  function show(chip) {
-    if (!chip || chip === shown) return;
-    shown = chip;
-    chips.forEach((c) => c.classList.toggle("is-active", c === chip));
+  const type = (node, text) => {
+    clearInterval(typing);
+    if (reduceMotion) return void (node.textContent = text);
+    let i = 0;
+    node.textContent = "";
+    node.classList.add("is-typing");
+    typing = setInterval(() => {
+      i += 2;
+      node.textContent = text.slice(0, i);
+      if (i >= text.length) {
+        clearInterval(typing);
+        node.classList.remove("is-typing");
+      }
+    }, 14);
+  };
 
-    const name = chip.textContent.trim();
-    const projects = (chip.dataset.projects || "").split("|").filter(Boolean);
-    const links = projects
-      .map((t) => {
-        const p = byTitle.get(t);
-        return `<li><a class="glass" href="${p ? projectUrl(p) : "#work"}">${esc(t)} <span aria-hidden="true">→</span></a></li>`;
-      })
-      .join("");
+  function show(tool) {
+    if (!tool || tool === shown) return;
+    shown = tool;
+    tools.forEach((t) => {
+      t.classList.toggle("is-active", t === tool);
+      t.setAttribute("aria-pressed", String(t === tool));
+    });
 
-    card.innerHTML = `
-      <div class="skill-card__top">
-        <span class="skill-card__cat">${categories[chip.dataset.cat]}</span>
-        <span class="skill-card__idx">${pad2(chips.indexOf(chip) + 1)} / ${pad2(total)}</span>
-      </div>
-      <p class="skill-card__name">${esc(name)}</p>
-      <p class="skill-card__note">${esc(chip.dataset.note)}</p>
-      ${projects.length
-        ? `<p class="skill-card__label">Seen in</p><ul class="skill-card__projects">${links}</ul>`
-        : `<p class="skill-card__label">Project write-up coming soon</p>`}
-      <span class="skill-card__ghost" aria-hidden="true">${esc(name.charAt(0))}</span>`;
-    swapIn(card);
+    const name = tool.querySelector(".tool__name").textContent;
+    const list = projectsOf(tool);
+    el.path.textContent = `readout://toolkit/${slugify(name)}`;
+    el.cat.textContent = categories[tool.dataset.cat] || "";
+    el.idx.textContent = `${pad2(tools.indexOf(tool) + 1)} / ${pad2(tools.length)}`;
+    el.name.textContent = name;
+    el.bars.innerHTML = Array.from({ length: maxBars }, (_, i) => `<i class="${i < list.length ? "on" : ""}"></i>`).join("");
+    el.n.textContent = pad2(list.length);
+    el.projects.innerHTML = list.length
+      ? list.map((t) => {
+          const p = byTitle.get(t);
+          const meta = p ? `${catLabel(p).toLowerCase()} · ${p.year}` : "";
+          return `<li><a href="${p ? projectUrl(p) : "#work"}"><span class="readout__arrow" aria-hidden="true">&gt;</span>${esc(t)}<small>${esc(meta)}</small></a></li>`;
+        }).join("")
+      : `<li class="readout__empty">No public project yet. Ask me about it.</li>`;
+    type(el.note, tool.dataset.note);
+    readout.classList.remove("is-flash");
+    void readout.offsetWidth; // restart the flash animation
+    readout.classList.add("is-flash");
   }
 
-  chips.forEach((chip) => {
-    chip.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && show(chip));
-    chip.addEventListener("focus", () => show(chip));
-    chip.addEventListener("click", () => {
-      pinned = chip;
-      show(chip);
+  // Selection only changes on a deliberate click / tap / key press, never on hover,
+  // so moving the mouse across other rows can't swap the readout by accident.
+  tools.forEach((tool, i) => {
+    tool.addEventListener("click", () => show(tool));
+    tool.addEventListener("keydown", (e) => {
+      const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (e.key === "Home" || e.key === "End" || step) {
+        e.preventDefault();
+        const next = e.key === "Home" ? tools[0] : e.key === "End" ? tools[tools.length - 1] : tools[(i + step + tools.length) % tools.length];
+        next.focus();
+        show(next);
+      }
     });
   });
-  section.querySelector(".skills__grid").addEventListener("pointerleave", () => show(pinned));
-  magnetic(chips);
 
-  setupFilter(section.querySelector(".tabs"), items, (visible, cat) => {
-    count.textContent = cat === "all" ? `${total} tools` : `${pad2(visible.length)} / ${pad2(total)}`;
-    pinned = visible[0]?.querySelector(".chip");
-    show(pinned);
-  });
+  const hint = readout.querySelector(".readout__hint");
+  if (hint) hint.textContent = matchMedia("(pointer: coarse)").matches ? "Tap any tool to inspect it" : "Click a tool to inspect it · ↑ ↓ to browse";
 
-  count.textContent = `${total} tools`;
-  show(pinned);
+  show(tools[0]);
 })();
 
 /* ---------- Living background: parallax sway + cursor glow ---------- */
