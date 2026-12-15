@@ -18,14 +18,14 @@ toggle.addEventListener("click", () => {
 /* ---------- Year + local time ---------- */
 document.querySelector(".year").textContent = new Date().getFullYear();
 
-const timeEl = document.querySelector(".local-time");
-if (timeEl) {
+const timeEls = document.querySelectorAll(".local-time");
+if (timeEls.length) {
   const fmt = new Intl.DateTimeFormat([], {
     hour: "2-digit",
     minute: "2-digit",
-    timeZone: timeEl.dataset.tz,
+    timeZone: timeEls[0].dataset.tz,
   });
-  const tick = () => (timeEl.textContent = fmt.format(new Date()));
+  const tick = () => timeEls.forEach((el) => (el.textContent = fmt.format(new Date())));
   tick();
   setInterval(tick, 15_000);
 }
@@ -35,7 +35,9 @@ const PROJECTS = window.PROJECTS || [];
 const CATS = window.PROJECT_CATEGORIES || {};
 const pad2 = (n) => String(n).padStart(2, "0");
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-const projectUrl = (p) => `project.html?p=${encodeURIComponent(p.slug)}`;
+// The slug goes in both the query and the hash: some static servers (e.g. `serve`)
+// redirect project.html to /project and drop the query, but browsers keep the hash.
+const projectUrl = (p) => `project.html?p=${encodeURIComponent(p.slug)}#${encodeURIComponent(p.slug)}`;
 const catLabel = (p) => p.cats.map((c) => CATS[c] || c).join(", ");
 
 // A screenshot slot: the real image if supplied, otherwise a labelled placeholder
@@ -64,7 +66,8 @@ if (workList) {
 // Project page
 const projectEl = document.querySelector("[data-project-page]");
 if (projectEl) {
-  const slug = new URLSearchParams(location.search).get("p");
+  const slug = new URLSearchParams(location.search).get("p") || decodeURIComponent(location.hash.slice(1));
+  window.addEventListener("hashchange", () => location.reload());
   const index = PROJECTS.findIndex((p) => p.slug === slug);
   const p = PROJECTS[index];
 
@@ -72,14 +75,32 @@ if (projectEl) {
     projectEl.classList.add("project--missing");
     projectEl.innerHTML = `<h1>Project not found</h1><a href="index.html#work">Back to all work</a>`;
   } else {
-    const defaults = window.PROJECT_DEFAULTS || { sections: [], gallery: [] };
-    const sections = p.sections || defaults.sections.map((heading) => ({ heading, body: null }));
-    const gallery = p.gallery || defaults.gallery.map((caption) => ({ src: null, caption }));
+    const defaults = window.PROJECT_DEFAULTS || { gallery: [] };
+    const gallery = p.gallery || (defaults.gallery || []).map((caption) => ({ src: null, caption }));
     const next = PROJECTS[(index + 1) % PROJECTS.length];
-    const links = [
-      p.links.live && `<a href="${esc(p.links.live)}" target="_blank" rel="noopener">Live site <span aria-hidden="true">↗</span></a>`,
-      p.links.repo && `<a href="${esc(p.links.repo)}" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>`,
-    ].filter(Boolean).join("");
+    const paras = (list) => (list || []).map((para) => `<p>${para}</p>`).join("");
+    const tags = (list) => `<ul class="pcard__tags">${(list || []).map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`;
+    const repoPath = (url) => url.replace(/^https?:\/\/(www\.)?github\.com\//, "").replace(/\/$/, "");
+
+    const facts = [
+      ["Role", p.role],
+      ["Year", p.year],
+      ["Category", catLabel(p)],
+      ["Status", p.status],
+      ["Credits", p.credits],
+    ].filter(([, v]) => v);
+
+    const sections = [
+      p.overview && { heading: "Overview", html: `<div class="project__body project__body--lead">${paras(p.overview)}</div>` },
+      p.features && p.features.length && {
+        heading: "Key features",
+        html: `<ul class="project__features">${p.features.map((f) => `<li><h3>${esc(f.title)}</h3><p>${f.text}</p></li>`).join("")}</ul>`,
+      },
+      ...(p.sections || []).map((s) => ({
+        heading: s.heading,
+        html: `<div class="project__body">${s.body && s.body.length ? paras(s.body) : `<p class="placeholder">Write-up coming soon.</p>`}</div>`,
+      })),
+    ].filter(Boolean);
 
     document.title = `${p.title} — Aakash Krishnasamy`;
     document.querySelector('meta[name="description"]')?.setAttribute("content", p.tagline);
@@ -92,28 +113,62 @@ if (projectEl) {
       <h1 class="project__title" data-split>${esc(p.title)}</h1>
       <p class="project__tagline reveal">${esc(p.tagline)}</p>
 
-      <dl class="project__meta glass reveal">
-        <div><dt>Role</dt><dd>${esc(p.role)}</dd></div>
-        <div><dt>Year</dt><dd>${p.year}</dd></div>
-        <div><dt>Stack</dt><dd>${p.stack.map(esc).join(", ")}</dd></div>
-        <div><dt>Links</dt><dd>${links || "—"}</dd></div>
-      </dl>
+      ${p.cover ? `<figure class="project__cover glass reveal">${shot(p, p.cover, "", p.title)}</figure>` : ""}
 
-      <figure class="project__cover glass reveal">${shot(p, p.cover, "Cover screenshot coming soon", p.title)}</figure>
+      <div class="project__layout">
+        <div class="project__main">
+          ${sections.map((s) => `
+            <section class="project__section reveal">
+              <h2>${esc(s.heading)}</h2>
+              ${s.html}
+            </section>`).join("")}
 
-      <div class="project__sections">
-        ${sections.map((s) => `
-          <section class="project__section reveal">
-            <h2>${esc(s.heading)}</h2>
-            <div class="project__body">${
-              s.body && s.body.length ? s.body.map((para) => `<p>${para}</p>`).join("") : `<p class="placeholder">Write-up coming soon.</p>`
-            }</div>
-          </section>`).join("")}
-      </div>
+          <section class="project__section project__section--shots reveal">
+            <h2>Screenshots</h2>
+            <div class="project__gallery">
+              ${gallery.map((g) => `
+                <figure>${shot(p, g.src, "Screenshot coming soon", g.caption)}<figcaption>${esc(g.caption)}</figcaption></figure>`).join("")}
+            </div>
+          </section>
+        </div>
 
-      <div class="project__gallery">
-        ${gallery.map((g) => `
-          <figure class="reveal">${shot(p, g.src, "Screenshot coming soon", g.caption)}<figcaption>${esc(g.caption)}</figcaption></figure>`).join("")}
+        <aside class="project__aside" aria-label="Project details">
+          <div class="pcard glass reveal">
+            <p class="pcard__label">Project</p>
+            <dl class="pcard__facts">
+              ${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}
+            </dl>
+          </div>
+
+          <div class="pcard glass reveal">
+            <p class="pcard__label">Stack &amp; skills</p>
+            <p class="pcard__sub">Built with</p>
+            ${tags(p.stack)}
+            ${p.skills && p.skills.length ? `<p class="pcard__sub">Skills used</p>${tags(p.skills)}` : ""}
+          </div>
+
+          ${p.links.repo || p.links.live ? `
+          <div class="pcard pcard--source glass reveal">
+            <p class="pcard__label">Source</p>
+            ${p.links.repo ? `
+            <a class="pcard__repo" href="${esc(p.links.repo)}" target="_blank" rel="noopener">
+              <span class="pcard__icon" aria-hidden="true">&lt;/&gt;</span>
+              <span class="pcard__repo-text">
+                <span class="pcard__repo-owner">${esc(repoPath(p.links.repo).split("/")[0])} /</span>
+                <span class="pcard__repo-path">${esc(repoPath(p.links.repo).split("/")[1] || "")}</span>
+                <span class="pcard__repo-cta">View on GitHub <span aria-hidden="true">↗</span></span>
+              </span>
+            </a>` : ""}
+            ${p.links.live ? `
+            <a class="pcard__repo" href="${esc(p.links.live)}" target="_blank" rel="noopener">
+              <span class="pcard__icon" aria-hidden="true">www</span>
+              <span class="pcard__repo-text">
+                <span class="pcard__repo-path">${esc(p.links.live.replace(/^https?:\/\//, ""))}</span>
+                <span class="pcard__repo-cta">Open live site <span aria-hidden="true">↗</span></span>
+              </span>
+            </a>` : ""}
+          </div>` : ""}
+        </aside>
       </div>
 
       <a class="project__next reveal" href="${projectUrl(next)}">
@@ -158,11 +213,13 @@ document.querySelectorAll(".glass, .work__link").forEach((el) => {
   });
 });
 
-/* ---------- Click to copy email ---------- */
+/* ---------- Contact: copy email + compose a pre-filled email ---------- */
 const copyWrap = document.querySelector(".copy");
 if (copyWrap) {
   const btn = copyWrap.querySelector(".contact__email");
+  const label = btn.querySelector(".ccard__btn-text") || btn;
   const status = copyWrap.querySelector(".copy__status");
+  const original = label.textContent;
   let timer = 0;
   btn.addEventListener("click", async () => {
     const email = btn.dataset.email;
@@ -174,8 +231,47 @@ if (copyWrap) {
       return;
     }
     copyWrap.classList.add("is-copied");
+    label.textContent = "Copied ✓";
     clearTimeout(timer);
-    timer = setTimeout(() => copyWrap.classList.remove("is-copied"), 1600);
+    timer = setTimeout(() => {
+      copyWrap.classList.remove("is-copied");
+      label.textContent = original;
+    }, 1800);
+  });
+}
+
+const compose = document.querySelector(".compose");
+if (compose) {
+  const note = compose.querySelector(".compose__note");
+  const defaultNote = note.textContent;
+  const to = "krishnasamyaakash@gmail.com";
+  compose.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const data = new FormData(compose);
+    const name = String(data.get("name") || "").trim();
+    const subject = String(data.get("subject") || "").trim() || (name ? `Hello from ${name}` : "Hello from your portfolio");
+    const message = String(data.get("message") || "").trim();
+    if (!message) {
+      compose.classList.add("is-error");
+      note.textContent = "Add a message first.";
+      compose.querySelector("textarea").focus();
+      return;
+    }
+    compose.classList.remove("is-error");
+    const body = name ? `${message}\n\n- ${name}` : message;
+    window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    note.textContent = "Handing off to your email app…";
+    compose.classList.add("is-sent");
+    setTimeout(() => {
+      compose.classList.remove("is-sent");
+      note.textContent = defaultNote;
+    }, 4000);
+  });
+  compose.addEventListener("input", () => {
+    if (compose.classList.contains("is-error")) {
+      compose.classList.remove("is-error");
+      note.textContent = defaultNote;
+    }
   });
 }
 
@@ -621,6 +717,16 @@ function setupFilter(tabsEl, items, onFilter) {
   const indicator = tabsEl.querySelector(".tabs__indicator");
   const active = () => tabs.find((t) => t.getAttribute("aria-pressed") === "true") || tabs[0];
 
+  // Fade the edges when the tab strip scrolls sideways (small screens)
+  const edges = () => {
+    const max = tabsEl.scrollWidth - tabsEl.clientWidth;
+    tabsEl.classList.toggle("more-left", tabsEl.scrollLeft > 4);
+    tabsEl.classList.toggle("more-right", max > 4 && tabsEl.scrollLeft < max - 4);
+  };
+  tabsEl.addEventListener("scroll", edges, { passive: true });
+  window.addEventListener("resize", edges);
+  requestAnimationFrame(edges);
+
   const moveIndicator = (tab, instant = false) => {
     indicator.style.transition = instant ? "none" : "";
     indicator.style.width = `${tab.offsetWidth}px`;
@@ -680,9 +786,12 @@ function magnetic(els, strengthX = 0.22, strengthY = 0.4) {
 
 const swapIn = (el) => {
   if (reduceMotion) return;
+  // Opacity + a small slide only: animating blur/transform on text makes Chrome
+  // re-rasterise glyphs when it ends, which can leave letters looking skewed.
+  el.getAnimations().forEach((an) => an.cancel());
   el.animate(
-    [{ opacity: 0, transform: "translateY(10px)", filter: "blur(6px)" }, { opacity: 1, transform: "none", filter: "none" }],
-    { duration: 450, easing: EASE }
+    [{ opacity: 0, transform: "translate3d(0, 8px, 0)" }, { opacity: 1, transform: "translate3d(0, 0, 0)" }],
+    { duration: 380, easing: EASE }
   );
 };
 
@@ -711,7 +820,7 @@ const swapIn = (el) => {
           <div class="work-card__top"><span>${esc(catLabel(p))} · ${p.year}</span><span>${pad2(i + 1)} / ${pad2(PROJECTS.length)}</span></div>
           <p class="work-card__title">${esc(p.title)}</p>
           <p class="work-card__tagline">${esc(p.tagline)}</p>
-          <ul class="tags">${p.stack.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
+          <ul class="tags">${p.stack.slice(0, 4).map((s) => `<li>${esc(s)}</li>`).join("")}${p.stack.length > 4 ? `<li>+${p.stack.length - 4}</li>` : ""}</ul>
           <span class="work-card__cta">View project <span aria-hidden="true">→</span></span>
         </div>
       </a>`;
@@ -897,7 +1006,7 @@ const swapIn = (el) => {
     ],
     gym: () => ["3–4 days a week.", "Hypertrophy, strength progression, recomp."],
     car: () => ["2007 Maruti Suzuki Alto. Manual.", '<span class="dim">try the gear stick next door →</span>'],
-    study: () => ["BSc Computer Science @ BITS Pilani"],
+    study: () => ["BSc Computer Science @ BITS Pilani", "CS & AI @ Scaler School of Technology"],
     ls: () => ["projects/  skills/  dotfiles/  games/"],
     exit: () => ["there is no exit. scroll instead."],
   };
@@ -932,9 +1041,17 @@ const swapIn = (el) => {
     else return;
     e.preventDefault();
   });
-  screen.addEventListener("click", () => {
+  // On touch screens, tapping the output should not pop up the keyboard
+  const touch = matchMedia("(pointer: coarse)").matches;
+  screen.addEventListener("click", (e) => {
+    if (touch && !e.target.closest(".term__form")) return;
     if (!window.getSelection().toString()) input.focus({ preventScroll: true });
   });
+
+  // Tappable shortcuts for people without a keyboard handy
+  tile.querySelectorAll(".term__quick button").forEach((btn) =>
+    btn.addEventListener("click", () => run(btn.textContent))
+  );
 
   // Boot: type "neofetch" once the terminal scrolls into view
   const boot = async () => {
