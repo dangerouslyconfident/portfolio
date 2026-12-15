@@ -260,27 +260,50 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
   overflow: hidden;
   pointer-events: none;
 }
-.ambient span {
+/*
+  Performance: each blob is a pre-softened radial gradient that reproduces a
+  blur(--soft) disc, instead of a shape run through filter: blur(). The old
+  approach re-blurred ~1000px layers every frame (the shape also morphed),
+  which kept the GPU/CPU busy even on an idle page. Now the blobs are static
+  textures that only move via transform, which the compositor handles cheaply.
+  Gradient stops follow a Gaussian edge profile (sigma = --soft).
+*/
+.ambient span,
+.ambient__glow {
+  --soft: 90px;
+  --size: 46vmax;
   position: absolute;
-  width: 46vmax;
+  width: calc(var(--size) + 5 * var(--soft));
   aspect-ratio: 1;
-  border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
-  filter: blur(90px);
-  opacity: var(--blob-opacity);
-  animation:
-    drift-a 19s ease-in-out infinite alternate,
-    morph 11s ease-in-out infinite alternate;
+  margin: calc(-2.5 * var(--soft));
+  background: radial-gradient(
+    ellipse 50% 44% at 50% 50%,
+    var(--c) calc(100% - 4.5 * var(--soft)),
+    color-mix(in srgb, var(--c) 84%, transparent) calc(100% - 3.5 * var(--soft)),
+    color-mix(in srgb, var(--c) 50%, transparent) calc(100% - 2.5 * var(--soft)),
+    color-mix(in srgb, var(--c) 16%, transparent) calc(100% - 1.5 * var(--soft)),
+    color-mix(in srgb, var(--c) 2.3%, transparent) calc(100% - 0.5 * var(--soft)),
+    transparent 100%
+  );
+  will-change: transform;
 }
-.ambient span:nth-child(1) { top: -14vmax; left: -10vmax; background: var(--blob-1); }
+.ambient span {
+  opacity: var(--blob-opacity);
+  animation: drift-a 19s ease-in-out infinite alternate;
+}
+.ambient span:nth-child(1) { --c: var(--blob-1); top: -14vmax; left: -10vmax; }
 .ambient span:nth-child(2) {
-  top: 30vh; right: -16vmax; background: var(--blob-2);
-  animation-name: drift-b, morph;
-  animation-duration: 23s, 13s;
+  --c: var(--blob-2);
+  top: 30vh; right: -16vmax;
+  animation-name: drift-b;
+  animation-duration: 23s;
 }
 .ambient span:nth-child(3) {
-  bottom: -20vmax; left: 25vw; background: var(--blob-3); width: 34vmax;
-  animation-name: drift-c, morph;
-  animation-duration: 17s, 9s;
+  --c: var(--blob-3);
+  --size: 34vmax;
+  bottom: -20vmax; left: 25vw;
+  animation-name: drift-c;
+  animation-duration: 17s;
 }
 @keyframes drift-a {
   0%   { transform: translate(0, 0) rotate(0deg) scale(1); }
@@ -299,22 +322,23 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
   40%  { transform: translate(18vw, -14vh) rotate(60deg) scale(1.2); }
   100% { transform: translate(-12vw, -6vh) rotate(-30deg) scale(0.9); }
 }
-@keyframes morph {
-  0%   { border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; }
-  50%  { border-radius: 65% 35% 38% 62% / 55% 62% 38% 45%; }
-  100% { border-radius: 37% 63% 51% 49% / 37% 35% 65% 63%; }
-}
 
 /* Soft light that trails the cursor */
 .ambient__glow {
-  position: absolute;
+  --c: var(--blob-1);
+  --soft: 80px;
+  --size: 30vmax;
   top: -15vmax;
   left: -15vmax;
-  width: 30vmax;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--blob-1);
-  filter: blur(80px);
+  background: radial-gradient(
+    circle closest-side,
+    var(--c) calc(100% - 4.5 * var(--soft)),
+    color-mix(in srgb, var(--c) 84%, transparent) calc(100% - 3.5 * var(--soft)),
+    color-mix(in srgb, var(--c) 50%, transparent) calc(100% - 2.5 * var(--soft)),
+    color-mix(in srgb, var(--c) 16%, transparent) calc(100% - 1.5 * var(--soft)),
+    color-mix(in srgb, var(--c) 2.3%, transparent) calc(100% - 0.5 * var(--soft)),
+    transparent 100%
+  );
   opacity: 0;
   transition: opacity 1.2s var(--ease);
 }
@@ -1696,24 +1720,35 @@ body::after {
 
 /* Background: dimmer phosphor bloom over a horizon grid */
 .ambient span { opacity: calc(var(--blob-opacity) * 0.6); }
-.ambient::before {
-  content: "";
+/* The tilted, fading plane stays static; only the lines inside it slide (via
+   transform), so the scrolling floor runs on the compositor with no repaints. */
+.ambient__grid {
   position: absolute;
   left: -50%;
   right: -50%;
   bottom: -6vh;
   height: 55vh;
-  background-image:
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 72px 72px;
+  overflow: hidden;
   transform: perspective(420px) rotateX(64deg);
   transform-origin: 50% 100%;
   -webkit-mask-image: linear-gradient(to top, #000 15%, transparent 90%);
   mask-image: linear-gradient(to top, #000 15%, transparent 90%);
+}
+.ambient__grid::before {
+  content: "";
+  position: absolute;
+  top: -72px; /* one extra cell so the slide never exposes an edge */
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 72px 72px;
+  will-change: transform;
   animation: grid-run 7s linear infinite;
 }
-@keyframes grid-run { to { background-position: 0 72px, 0 0; } }
+@keyframes grid-run { to { transform: translateY(72px); } }
 
 /* ==========================================================================
    Reveal on scroll
@@ -1764,7 +1799,7 @@ body::after {
     transition-duration: 0.01ms !important;
   }
   .js .reveal { opacity: 1; transform: none; }
-  .ambient::before, .ambient span, .nav__mark::after, .hero__title::after { animation: none !important; }
+  .ambient__grid::before, .ambient span, .nav__mark::after, .hero__title::after { animation: none !important; }
 }
 
 /* ==========================================================================
@@ -1819,7 +1854,7 @@ body::after {
 @media (max-width: 760px) {
   /* Lighter effects for phone GPUs */
   :root, [data-theme="light"] { --glass-blur: blur(12px) saturate(150%); }
-  .ambient span { filter: blur(60px); }
+  .ambient span { --soft: 60px; }
 
   /* Hero: start under the nav instead of floating mid-screen */
   .hero { min-height: auto; justify-content: flex-start; padding-block: 3.5rem 4.5rem; }
@@ -2307,3 +2342,15 @@ textarea.field__input { flex: 1; min-height: 7.5rem; }
 @media (max-width: 760px) {
   .skills__intro { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ==========================================================================
+   Performance: give every looping opacity/transform animation its own
+   compositor layer, so blinking cursors, pulsing dots and CRT flicker never
+   trigger repaints of the content around them.
+   ========================================================================== */
+.nav__mark::after,
+.hero__title::after,
+.compose__dot,
+.readout__note::after,
+.crt::after { will-change: opacity; }
+.status-dot::after { will-change: transform, opacity; }
