@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Project — Aakash Krishnasamy</title>
+  <meta name="description" content="A project by Aakash Krishnasamy." />
+  <meta name="theme-color" content="#f4f4f4" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='10' fill='%23111'/></svg>" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    // Apply saved theme before paint to avoid a flash
+    (function () {
+      document.documentElement.classList.add("js");
+      var t = localStorage.getItem("theme");
+      if (t) document.documentElement.dataset.theme = t;
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="ambient" aria-hidden="true"><span></span><span></span><span></span><i class="ambient__glow"></i></div>
+
+  <header class="nav glass">
+    <a href="index.html" class="nav__mark" aria-label="Home">AK</a>
+    <nav aria-label="Primary">
+      <ul class="nav__links">
+        <li><a href="index.html#work">Work</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="theme-toggle glass" type="button" aria-label="Toggle dark mode">
+      <span class="theme-toggle__dot"></span>
+    </button>
+  </header>
+
+  <main id="main">
+    <!-- Filled in from data/projects.js using the ?p= slug in the URL -->
+    <article class="project" id="top" data-project-page></article>
+  </main>
+
+  <footer class="footer">
+    <span>© <span class="year"></span> Aakash Krishnasamy</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <script src="data/projects.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
