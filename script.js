@@ -863,14 +863,27 @@ const swapIn = (el) => {
   const byTitle = new Map(PROJECTS.map((p) => [p.title, p]));
   const maxBars = 5;
   const projectsOf = (t) => (t.dataset.projects || "").split("|").filter(Boolean);
+  // Other public repos (not featured as projects) that still show a tool in use
+  const REPOS = {
+    mernlabt1: { name: "ShopKart", what: "MERN store", year: 2026 },
+    devConnectSB: { name: "DevConnect API", what: "Spring Boot API", year: 2026 },
+    justanotherbudgetingapp: { name: "PocketDepth", what: "budget tracker", year: 2026 },
+    midterm3project: { name: "Job portal", what: "React app", year: 2026 },
+    portfolio: { name: "This site", what: "source", year: 2026 },
+    verycoolportfolio: { name: "verycoolportfolio", what: "old portfolio", year: 2025 },
+    basictodoapp: { name: "Todo app", what: "vanilla JS", year: 2025 },
+    sysm: { name: "sysm", what: "system monitor", year: 2024 },
+  };
+  const reposOf = (t) => (t.dataset.repos || "").split("|").filter((r) => REPOS[r]);
+  const usesOf = (t) => projectsOf(t).length + reposOf(t).length;
   const slugify = (s) => s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
   // Fill in each row's project count
   tools.forEach((t) => {
-    const n = projectsOf(t).length;
+    const n = usesOf(t);
     t.querySelector(".tool__count").textContent = n ? pad2(n) : "--";
     t.classList.toggle("tool--none", !n);
-    t.setAttribute("aria-label", `${t.querySelector(".tool__name").textContent}, ${n ? `used in ${n} project${n > 1 ? "s" : ""}` : "no public project yet"}`);
+    t.setAttribute("aria-label", `${t.querySelector(".tool__name").textContent}, ${n ? `used in ${n} project${n > 1 ? "s" : ""} or repo${n > 1 ? "s" : ""}` : "no public project yet"}`);
   });
   section.querySelector(".skills__count").textContent = `${tools.length} tools · ${section.querySelectorAll(".module").length} modules`;
 
@@ -903,17 +916,23 @@ const swapIn = (el) => {
 
     const name = tool.querySelector(".tool__name").textContent;
     const list = projectsOf(tool);
+    const repos = reposOf(tool);
+    const total = list.length + repos.length;
     el.path.textContent = `readout://toolkit/${slugify(name)}`;
     el.cat.textContent = categories[tool.dataset.cat] || "";
     el.idx.textContent = `${pad2(tools.indexOf(tool) + 1)} / ${pad2(tools.length)}`;
     el.name.textContent = name;
-    el.bars.innerHTML = Array.from({ length: maxBars }, (_, i) => `<i class="${i < list.length ? "on" : ""}"></i>`).join("");
-    el.n.textContent = pad2(list.length);
-    el.projects.innerHTML = list.length
+    el.bars.innerHTML = Array.from({ length: maxBars }, (_, i) => `<i class="${i < total ? "on" : ""}"></i>`).join("");
+    el.n.textContent = pad2(total);
+    el.projects.innerHTML = total
       ? list.map((t) => {
           const p = byTitle.get(t);
           const meta = p ? `${catLabel(p).toLowerCase()} · ${p.year}` : "";
           return `<li><a href="${p ? projectUrl(p) : "#work"}"><span class="readout__arrow" aria-hidden="true">&gt;</span>${esc(t)}<small>${esc(meta)}</small></a></li>`;
+        }).join("") +
+        repos.map((r) => {
+          const R = REPOS[r];
+          return `<li><a class="is-repo" href="https://github.com/dangerouslyconfident/${r}" target="_blank" rel="noopener"><span class="readout__arrow" aria-hidden="true">&#8599;</span>${esc(R.name)}<small>${esc(R.what)} · ${R.year}</small></a></li>`;
         }).join("")
       : `<li class="readout__empty">No public project yet. Ask me about it.</li>`;
     type(el.note, tool.dataset.note);

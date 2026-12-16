@@ -2294,7 +2294,8 @@ textarea.field__input { flex: 1; min-height: 7.5rem; }
 }
 @media (max-width: 760px) {
   .skills .skills__layout { display: flex; flex-direction: column; gap: 1rem; }
-  .skills .readout { order: -1; top: 5.4rem; z-index: 5; min-height: 0; }
+  .skills .readout { order: -1; top: 5.4rem; z-index: 5; min-height: 0; width: 100%; min-width: 0; }
+  .readout__screen, .readout__projects { min-width: 0; max-width: 100%; }
   .readout__bar { padding-block: 0.6rem; }
   .readout__screen { padding: 0.9rem 1.1rem 0.4rem; }
   .readout__name { font-size: 2.3rem; }
