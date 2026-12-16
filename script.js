@@ -524,6 +524,280 @@ if (compose) {
   window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", recolor);
 })();
 
+/* ---------- Hero: particle laptop ---------- */
+// Same particle style as the signature name: a laptop drawn off-screen, sampled on a
+// grid, then rebuilt from particles. The cursor pushes them away, a click (or tap)
+// blasts them out, and a spring pulls them home. Nothing runs while it's at rest.
+(function laptop() {
+  const wrap = document.querySelector(".laptop");
+  if (!wrap) return;
+  const canvas = wrap.querySelector(".laptop__canvas");
+  const hint = wrap.querySelector(".laptop__hint");
+  const ctx = canvas.getContext("2d");
+  const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (hint) hint.textContent = fine ? "> hover to scatter · click to blast" : "> tap to blast";
+
+  // Design space: a 400 x 270 laptop with a 30px margin for particles to fly into
+  const DW = 460, DH = 330, M = 30;
+  const BODY = 0, SCREEN = 1, CURSOR = 2;
+
+  let W = 0, H = 0, size = 2, count = 0;
+  let hx, hy, x, y, vx, vy, sx, sy, delay, kind;
+  let fg = "#000", accent = "#f60";
+  let formed = false, running = false, cursorOn = true;
+  const mouse = { x: -1e4, y: -1e4, px: -1e4, py: -1e4, inside: false };
+
+  const readColors = () => {
+    const cs = getComputedStyle(document.documentElement);
+    fg = cs.getPropertyValue("--fg").trim();
+    accent = cs.getPropertyValue("--accent").trim();
+  };
+
+  // Body in red, screen text in green, blinking cursor in blue: one sampling pass
+  // then tells us which group each particle belongs to.
+  function art(o) {
+    o.lineJoin = "round";
+    o.translate(M, M);
+    // Lid + bezel
+    o.strokeStyle = "#f00";
+    o.lineWidth = 7;
+    o.beginPath(); o.roundRect(42, 6, 316, 204, 12); o.stroke();
+    o.lineWidth = 2.5;
+    o.beginPath(); o.roundRect(56, 20, 288, 176, 4); o.stroke();
+    o.fillStyle = "#f00";
+    o.beginPath(); o.arc(200, 13, 2.2, 0, Math.PI * 2); o.fill(); // webcam
+    // Screen: a tiny terminal
+    o.fillStyle = "#0f0";
+    o.font = `42px ${getComputedStyle(document.documentElement).getPropertyValue("--mono") || "monospace"}`;
+    o.textBaseline = "alphabetic";
+    o.strokeStyle = "#0f0";
+    o.lineWidth = 1.6; // thicken the pixel font so it survives sampling
+    [["$ whoami", 72], ["aakash", 116], ["$ build", 160]].forEach(([t, y]) => {
+      o.fillText(t, 74, y);
+      o.strokeText(t, 74, y);
+    });
+    o.fillStyle = "#00f";
+    o.fillRect(74 + o.measureText("$ build ").width, 132, 18, 30);
+    // Hinge + base (a shallow trapezoid seen from the front)
+    o.fillStyle = "#f00";
+    o.fillRect(34, 212, 332, 6);
+    o.strokeStyle = "#f00";
+    o.lineWidth = 5;
+    o.beginPath();
+    o.moveTo(34, 220); o.lineTo(366, 220); o.lineTo(398, 254); o.lineTo(2, 254); o.closePath();
+    o.stroke();
+    // Keyboard rows, narrowing towards the hinge
+    for (let r = 0; r < 3; r++) {
+      const y0 = 226 + r * 7;
+      const inset = 46 - r * 9;
+      const keys = 13 + r;
+      const span = 400 - inset * 2;
+      const kw = span / keys;
+      for (let k = 0; k < keys; k++) o.fillRect(inset + k * kw + 1.5, y0, kw - 3, 3.5);
+    }
+    o.fillRect(150, 247, 100, 3);  // trackpad lip
+    o.fillRect(0, 256, 400, 7);    // front edge
+  }
+
+  function build() {
+    const r = canvas.getBoundingClientRect();
+    if (!r.width) return;
+    W = Math.round(r.width);
+    H = Math.round(r.height);
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const off = document.createElement("canvas");
+    off.width = W;
+    off.height = H;
+    const o = off.getContext("2d", { willReadFrequently: true });
+    o.scale(W / DW, H / DH);
+    art(o);
+
+    const data = o.getImageData(0, 0, W, H).data;
+    const step = W > 380 ? 3 : 2;
+    size = Math.max(1.2, step - 0.8);
+    const half = step >> 1;
+    const pts = [];
+    for (let py = 0; py + half < H; py += step) {
+      for (let px = 0; px + half < W; px += step) {
+        const k = ((py + half) * W + px + half) * 4;
+        if (data[k + 3] < 110) continue;
+        const [R, G, B] = [data[k], data[k + 1], data[k + 2]];
+        pts.push(px, py, B > R && B > G ? CURSOR : G > R ? SCREEN : BODY);
+      }
+    }
+
+    count = pts.length / 3;
+    [hx, hy, x, y, vx, vy, sx, sy, delay] = Array.from({ length: 9 }, () => new Float32Array(count));
+    kind = new Uint8Array(count);
+    for (let i = 0; i < count; i++) {
+      hx[i] = x[i] = pts[i * 3];
+      hy[i] = y[i] = pts[i * 3 + 1];
+      kind[i] = pts[i * 3 + 2];
+      sx[i] = hx[i] + (Math.random() - 0.5) * W * 0.9;
+      sy[i] = hy[i] + (Math.random() - 0.5) * H * 0.9;
+      delay[i] = Math.random() * 0.35 + (1 - hy[i] / H) * 0.15;
+    }
+  }
+
+  function draw(alpha = 1) {
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalAlpha = alpha;
+    const body = new Path2D(), glow = new Path2D(), fast = new Path2D();
+    for (let i = 0; i < count; i++) {
+      if (kind[i] === CURSOR && !cursorOn) continue;
+      const moving = Math.abs(vx[i]) + Math.abs(vy[i]) > 1.6;
+      (moving ? fast : kind[i] === BODY ? body : glow).rect(x[i], y[i], size, size);
+    }
+    ctx.fillStyle = fg;
+    ctx.fill(body);
+    ctx.fillStyle = accent;
+    ctx.fill(glow);
+    ctx.fill(fast);
+  }
+
+  // Assemble from a scattered cloud once, shortly after the page powers on
+  function form() {
+    if (reduceMotion) {
+      formed = true;
+      wrap.classList.add("is-formed");
+      return draw();
+    }
+    const ease = (t) => 1 - Math.pow(1 - t, 3);
+    const t0 = performance.now() + 500;
+    const frame = (now) => {
+      const p = Math.max(0, (now - t0) / 1600);
+      for (let i = 0; i < count; i++) {
+        const e = ease(Math.min(1, Math.max(0, (p - delay[i]) / 0.5)));
+        x[i] = sx[i] + (hx[i] - sx[i]) * e;
+        y[i] = sy[i] + (hy[i] - sy[i]) * e;
+      }
+      draw(Math.min(1, p * 2.5));
+      if (p < 1) return requestAnimationFrame(frame);
+      formed = true;
+      wrap.classList.add("is-formed");
+    };
+    requestAnimationFrame(frame);
+  }
+
+  // Cursor pushes particles away; a spring pulls them home
+  function tick() {
+    const rect = canvas.getBoundingClientRect();
+    const mx = mouse.x - rect.left;
+    const my = mouse.y - rect.top;
+    const mvx = Math.max(-40, Math.min(40, mouse.x - mouse.px));
+    const mvy = Math.max(-40, Math.min(40, mouse.y - mouse.py));
+    mouse.px = mouse.x;
+    mouse.py = mouse.y;
+    const R = Math.max(50, W * 0.14);
+    const R2 = R * R;
+    let moving = 0;
+    for (let i = 0; i < count; i++) {
+      if (mouse.inside) {
+        const dx = x[i] - mx;
+        const dy = y[i] - my;
+        const d2 = dx * dx + dy * dy;
+        if (d2 < R2 && d2 > 0.01) {
+          const d = Math.sqrt(d2);
+          const f = 1 - d / R;
+          vx[i] += (dx / d) * f * 1.4 + mvx * f * f * 0.3;
+          vy[i] += (dy / d) * f * 1.4 + mvy * f * f * 0.3;
+        }
+      }
+      vx[i] = (vx[i] + (hx[i] - x[i]) * 0.04) * 0.9;
+      vy[i] = (vy[i] + (hy[i] - y[i]) * 0.04) * 0.9;
+      x[i] += vx[i];
+      y[i] += vy[i];
+      if (Math.abs(vx[i]) + Math.abs(vy[i]) > 0.03 || Math.abs(x[i] - hx[i]) + Math.abs(y[i] - hy[i]) > 0.2) moving++;
+    }
+    draw();
+    if (!mouse.inside && moving === 0) {
+      running = false;
+      return;
+    }
+    requestAnimationFrame(tick);
+  }
+  const run = () => {
+    if (!running && formed && !reduceMotion) {
+      running = true;
+      requestAnimationFrame(tick);
+    }
+  };
+
+  if (fine) {
+    window.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse" || !formed) return;
+      const r = canvas.getBoundingClientRect();
+      const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+      if (inside && !mouse.inside) {
+        mouse.px = e.clientX;
+        mouse.py = e.clientY;
+      }
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+      mouse.inside = inside;
+      if (inside) run();
+    }, { passive: true });
+    document.addEventListener("pointerleave", () => (mouse.inside = false));
+  }
+
+  // Click / tap: a shockwave from that point
+  canvas.addEventListener("pointerdown", (e) => {
+    if (!formed || reduceMotion) return;
+    const r = canvas.getBoundingClientRect();
+    const cx = e.clientX - r.left;
+    const cy = e.clientY - r.top;
+    const reach = W * 0.75;
+    for (let i = 0; i < count; i++) {
+      const dx = x[i] - cx;
+      const dy = y[i] - cy;
+      const d = Math.sqrt(dx * dx + dy * dy) || 1;
+      if (d > reach) continue;
+      const f = Math.pow(1 - d / reach, 0.6) * (26 + Math.random() * 22);
+      vx[i] += (dx / d) * f;
+      vy[i] += (dy / d) * f;
+    }
+    run();
+  });
+
+  // Blinking terminal cursor (two cheap redraws a second, only while on screen)
+  let visible = true;
+  new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(canvas);
+  if (!reduceMotion) {
+    setInterval(() => {
+      if (!formed || !visible || document.hidden) return;
+      cursorOn = !cursorOn;
+      if (!running) draw();
+    }, 530);
+  }
+
+  const fonts = document.fonts ? document.fonts.load(`42px "VT323"`).then(() => document.fonts.ready) : Promise.resolve();
+  fonts.then(() => {
+    readColors();
+    build();
+    form();
+  });
+
+  let resizeTimer = 0, lastW = 0;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      if (Math.round(canvas.getBoundingClientRect().width) === lastW) return;
+      lastW = Math.round(canvas.getBoundingClientRect().width);
+      build();
+      draw();
+    }, 200);
+  });
+
+  new MutationObserver(() => {
+    readColors();
+    if (formed) draw();
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+})();
+
 /* ---------- Letter-by-letter headings ---------- */
 document.querySelectorAll("[data-split]").forEach((el) => {
   if (reduceMotion) return el.classList.add("is-split", "is-in");
@@ -795,7 +1069,7 @@ const swapIn = (el) => {
   );
 };
 
-/* ---------- Work: click a project to preview it in the card ---------- */
+/* ---------- Work: hover a project to preview it in the card ---------- */
 (function work() {
   const section = document.getElementById("work");
   if (!section || !workList) return;
@@ -827,22 +1101,11 @@ const swapIn = (el) => {
     swapIn(card);
   }
 
-  // Click-only preview: hovering never swaps the card. With the card visible (desktop),
-  // the first click on a row previews it and a second click opens the project.
-  // Without the card (mobile), a tap opens the project straight away.
-  const cardEl = section.querySelector(".work-card");
-  const cardVisible = () => cardEl && getComputedStyle(cardEl).display !== "none";
   links.forEach((link) => {
-    link.addEventListener("click", (e) => {
-      if (link === shown || !cardVisible() || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
-      e.preventDefault();
-      show(link);
-    });
-    // Keyboard focus previews too (mouse focus is left to the click handler above)
-    link.addEventListener("focus", () => link.matches(":focus-visible") && show(link));
+    link.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && show(link));
+    link.addEventListener("focus", () => show(link));
   });
-  const hint = section.querySelector(".work-card__hint");
-  if (hint) hint.textContent = "Click a project to preview it · click again to open";
+  workList.addEventListener("pointerleave", () => show(pinned));
 
   const setCount = (n, cat) =>
     (count.textContent = cat === "all" ? `${pad2(n)} projects` : `${pad2(n)} / ${pad2(PROJECTS.length)}`);
@@ -1083,9 +1346,9 @@ const swapIn = (el) => {
     ],
     games: () => [
       "01  Metal Gear Solid V: The Phantom Pain",
-      "02  Red Dead Redemption 2",
-      "03  Grand Theft Auto",
-      '<span class="dim">into mechanics, world design and QA</span>',
+      "02  Detroit : Become Human",
+      "03  The Last Of Us",
+      '<span class="dim">into mechanics, world design and story</span>',
     ],
     gym: () => ["3–4 days a week.", "Hypertrophy, strength progression, recomp."],
     car: () => ["2007 Maruti Suzuki Alto. Manual.", '<span class="dim">try the gear stick next door →</span>'],
