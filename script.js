@@ -795,7 +795,7 @@ const swapIn = (el) => {
   );
 };
 
-/* ---------- Work: hover a project to preview it in the card ---------- */
+/* ---------- Work: click a project to preview it in the card ---------- */
 (function work() {
   const section = document.getElementById("work");
   if (!section || !workList) return;
@@ -827,11 +827,22 @@ const swapIn = (el) => {
     swapIn(card);
   }
 
+  // Click-only preview: hovering never swaps the card. With the card visible (desktop),
+  // the first click on a row previews it and a second click opens the project.
+  // Without the card (mobile), a tap opens the project straight away.
+  const cardEl = section.querySelector(".work-card");
+  const cardVisible = () => cardEl && getComputedStyle(cardEl).display !== "none";
   links.forEach((link) => {
-    link.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && show(link));
-    link.addEventListener("focus", () => show(link));
+    link.addEventListener("click", (e) => {
+      if (link === shown || !cardVisible() || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      e.preventDefault();
+      show(link);
+    });
+    // Keyboard focus previews too (mouse focus is left to the click handler above)
+    link.addEventListener("focus", () => link.matches(":focus-visible") && show(link));
   });
-  workList.addEventListener("pointerleave", () => show(pinned));
+  const hint = section.querySelector(".work-card__hint");
+  if (hint) hint.textContent = "Click a project to preview it · click again to open";
 
   const setCount = (n, cat) =>
     (count.textContent = cat === "all" ? `${pad2(n)} projects` : `${pad2(n)} / ${pad2(PROJECTS.length)}`);
@@ -1007,6 +1018,27 @@ const swapIn = (el) => {
   }
   window.addEventListener("scroll", wake, { passive: true });
   wake();
+})();
+
+/* ---------- Low-rate idle loops ---------- */
+// The background drift (blobs + grid floor) and the pulsing status dots loop forever,
+// and every frame they change forces the frosted-glass panels to re-blur. They're slow
+// or tiny, so step them at ~20fps instead of 60: same motion, a third of the repaints.
+(function idleLoops() {
+  if (reduceMotion) return;
+  const FPS = 20;
+  const drift = [
+    ...(document.querySelector(".ambient")?.getAnimations({ subtree: true }) || []),
+    ...[...document.querySelectorAll(".status-dot")].flatMap((d) => d.getAnimations({ subtree: true })),
+  ];
+  if (!drift.length) return;
+  drift.forEach((a) => a.pause());
+  const base = drift.map((a) => a.currentTime || 0);
+  const start = performance.now();
+  setInterval(() => {
+    const t = performance.now() - start;
+    drift.forEach((a, i) => (a.currentTime = base[i] + t));
+  }, 1000 / FPS);
 })();
 
 /* ---------- Off the clock: terminal ---------- */

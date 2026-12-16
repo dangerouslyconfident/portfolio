@@ -504,7 +504,6 @@ main,
   transform: translate(2px, -2px);
 }
 
-
 /* ==========================================================================
    About
    ========================================================================== */
@@ -529,7 +528,6 @@ main,
   color: var(--muted);
   max-width: 46ch;
 }
-
 
 /* ==========================================================================
    Work: list + preview card
@@ -936,122 +934,11 @@ main,
   margin-top: 2rem;
 }
 
-.skills__grid {
-  display: flex;
-  flex-wrap: wrap;
-  align-content: flex-start;
-  gap: 0.65rem;
-}
-
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  padding: 0.65rem 1.15rem;
-  border-radius: 999px;
-  color: var(--fg);
-  font: inherit;
-  font-size: 0.9375rem;
-  cursor: pointer;
-  transition: transform 0.45s var(--ease), background-color 0.35s var(--ease),
-    color 0.35s var(--ease), border-color 0.35s var(--ease);
-}
-.chip::marker { content: none; }
-.chip__dot {
-  width: 0.4rem;
-  height: 0.4rem;
-  border-radius: 50%;
-  background: var(--muted);
-  transition: background-color 0.35s var(--ease), transform 0.35s var(--ease);
-}
-.chip.is-active {
-  background: var(--fg);
-  border-color: var(--fg);
-  color: var(--bg);
-}
-.chip.is-active .chip__dot {
-  background: var(--accent-2);
-  transform: scale(1.3);
-}
-
-.skill-card {
-  position: sticky;
-  top: 6rem;
-  min-height: 19rem;
-  padding: clamp(1.5rem, 3vw, 2.25rem);
-  border-radius: 28px;
-  overflow: hidden;
-}
-.skill-card__top {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.75rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.skill-card__cat { display: inline-flex; align-items: center; gap: 0.5rem; }
-.skill-card__cat::before {
-  content: "";
-  width: 0.45rem;
-  height: 0.45rem;
-  border-radius: 50%;
-  background: var(--accent-2);
-}
-.skill-card__idx { font-variant-numeric: tabular-nums; }
-.skill-card__name {
-  margin-top: 1.5rem;
-  font-family: var(--serif);
-  font-size: clamp(2.5rem, 4.5vw, 3.75rem);
-  line-height: 1;
-  letter-spacing: -0.02em;
-}
-.skill-card__note {
-  margin-top: 1rem;
-  max-width: 34ch;
-  color: var(--muted);
-}
-.skill-card__label {
-  margin-top: 1.75rem;
-  font-size: 0.75rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.skill-card__projects {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 0.75rem;
-}
-.skill-card__projects a {
-  display: inline-flex;
-  gap: 0.35rem;
-  padding: 0.45rem 0.9rem;
-  border-radius: 999px;
-  font-size: 0.8125rem;
-  transition: transform 0.4s var(--ease);
-}
-.skill-card__projects a:hover { transform: translateY(-2px); }
-.skill-card__projects a span { color: var(--accent); }
-
 /* Big faint initial behind the card content */
-.skill-card__ghost {
-  position: absolute;
-  right: 1.5rem;
-  bottom: -3.25rem;
-  z-index: -1;
-  font-family: var(--serif);
-  font-size: 14rem;
-  line-height: 1;
-  color: var(--fg);
-  opacity: 0.06;
-  pointer-events: none;
-}
 
 @media (max-width: 760px) {
   .skills__layout { grid-template-columns: 1fr; }
-  .skill-card { position: relative; top: 0; min-height: 0; }
+  
 }
 
 /* ==========================================================================
@@ -1482,23 +1369,6 @@ main,
   color: var(--muted);
 }
 
-.socials {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: clamp(2.5rem, 5vw, 4rem);
-  font-size: 0.875rem;
-}
-.socials a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.65rem 1.25rem;
-  border-radius: 999px;
-  transition: transform 0.5s var(--ease);
-}
-.socials a:hover { transform: translateY(-2px); }
-
 /* ==========================================================================
    Footer
    ========================================================================== */
@@ -1549,16 +1419,10 @@ body::after {
 .work-card__cta,
 .shot__label,
 .project__eyebrow,
-.project__meta dt,
 .project__next small,
 .project__back,
-.skill-card__top,
-.skill-card__label,
 .tile__label,
 .specs dt,
-.copy__hint,
-.copy__stamp,
-.socials,
 .sig__line,
 .footer {
   font-family: var(--ui);
@@ -1570,7 +1434,6 @@ body::after {
 .nav__links,
 .hero__meta,
 .tabs__tab,
-.socials,
 .footer { font-size: 0.78rem; }
 
 /* Section labels read like prompts */
@@ -1607,16 +1470,14 @@ body::after {
 }
 
 /* Accents glow like phosphor */
-.status-dot,
-.chip__dot { box-shadow: 0 0 8px var(--accent); }
+.status-dot{ box-shadow: 0 0 8px var(--accent); }
 .rotator,
 .work__link.is-current .work__arrow,
 .contact__email:hover span,
 .marquee em { text-shadow: var(--glow); }
 .local-time { color: var(--accent); text-shadow: var(--glow); }
 .about__lead em,
-.me__lead em,
-.contact__lead em { color: var(--accent); text-shadow: var(--glow); }
+.me__lead em{ color: var(--accent); text-shadow: var(--glow); }
 
 /* Glass gets a faint phosphor rim */
 .glass { box-shadow: var(--glass-shadow), inset 0 0 0 0.5px rgb(95 245 210 / 0.08); }
@@ -1649,13 +1510,12 @@ body::after {
 }
 
 /* Square off pills and soft cards */
-.nav, .nav.glass, .eyebrow, .tabs, .tabs__tab, .tabs__indicator, .chip, .tags li,
-.gym__tags li, .work-card__cta, .shot__label, .project__back, .copy__stamp,
-.socials a, .theme-toggle, .shifter__buttons button, .skill-card__projects a,
+.nav, .nav.glass, .eyebrow, .tabs, .tabs__tab, .tabs__indicator, .tags li,
+.gym__tags li, .work-card__cta, .shot__label, .project__back, .theme-toggle, .shifter__buttons button,
 .work__link, .marquee { border-radius: var(--r); }
-.work-card, .skill-card, .tile, .project__meta, .project__cover, .shot,
+.work-card, .tile, .project__cover, .shot,
 .project__cover .shot { border-radius: var(--r-lg); }
-.status-dot, .status-dot::after, .chip__dot, .skill-card__cat::before,
+.status-dot, .status-dot::after,
 .tile__label::before, .marquee__group i, .term__bar i, .theme-toggle__dot { border-radius: 1px; }
 
 /* HUD corner brackets on every glass panel */
@@ -1674,8 +1534,7 @@ body::after {
   background-repeat: no-repeat;
   background-origin: border-box;
 }
-.chip, .eyebrow, .socials a, .tags li, .project__back, .theme-toggle,
-.skill-card__projects a, .copy__stamp, .work-card__cta { --s: 5px; }
+ .eyebrow, .tags li, .project__back, .theme-toggle, .work-card__cta { --s: 5px; }
 
 /* Terminal tiles share the same bezel language */
 .crt { border-radius: var(--r-lg); border-color: rgb(95 245 210 / 0.22); }
@@ -1686,25 +1545,16 @@ body::after {
   box-shadow: 0 0 14px rgb(95 245 210 / 0.45);
 }
 .tabs__tab[aria-pressed="true"] { color: var(--bg); }
-.chip.is-active {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--bg);
-  box-shadow: 0 0 18px -2px rgb(95 245 210 / 0.5);
-}
-.chip.is-active .chip__dot { background: var(--bg); box-shadow: none; }
-.chip:hover:not(.is-active) { border-color: var(--bracket); }
+
 .shifter__buttons button[aria-pressed="true"] {
   background: var(--accent);
   border-color: var(--accent);
   color: var(--bg);
   box-shadow: 0 0 10px rgb(95 245 210 / 0.5);
 }
-.socials a:hover,
-.project__back:hover,
-.skill-card__projects a:hover { border-color: var(--accent); color: var(--accent); }
+
+.project__back:hover{ border-color: var(--accent); color: var(--accent); }
 [data-theme="light"] .tabs__indicator,
-[data-theme="light"] .chip.is-active,
 [data-theme="light"] .shifter__buttons button[aria-pressed="true"] { box-shadow: none; }
 
 /* Theme toggle: half-lit square, like a panel switch */
@@ -1786,7 +1636,6 @@ body::after {
 
   .about__grid { grid-template-columns: 1fr; }
 
-
   .nav__links { gap: 1.25rem; }
   .nav { gap: 1rem; padding-left: 1.1rem; }
   .work__link { margin-inline: -0.75rem; padding-inline: 0.75rem; }
@@ -1864,31 +1713,23 @@ body::after {
   .nav__links a { padding-block: 0.85rem; }
   .theme-toggle { width: 2.75rem; height: 2.75rem; }
   .tabs__tab { padding: 0.75rem 1rem; }
-  .socials a { padding: 0.85rem 1.25rem; }
+  
   .footer a { display: inline-block; padding-block: 0.75rem; margin-block: -0.75rem; }
   .shifter__buttons { gap: 0.35rem; }
   .shifter__buttons button { width: 2.5rem; height: 2.5rem; font-size: 0.875rem; }
 
   /* Toolkit: the card sits above the chips and stays in view while you tap */
   .skills__layout { display: flex; flex-direction: column; gap: 1.25rem; }
-  .skill-card {
-    order: -1;
-    align-self: stretch;
-    position: sticky;
-    top: 5.4rem;
-    z-index: 5;
-    min-height: 0;
-    padding: 1.1rem 1.25rem 1.25rem;
-  }
-  .skill-card__ghost { display: none; }
-  .skill-card__name { margin-top: 0.5rem; font-size: 1.9rem; }
-  .skill-card__note { margin-top: 0.35rem; font-size: 0.875rem; line-height: 1.5; }
-  .skill-card__label { display: none; }
-  .skill-card__projects { margin-top: 0.85rem; gap: 0.4rem; }
-  .skill-card__projects a { padding: 0.55rem 0.75rem; font-size: 0.78rem; }
+  
+  
+  
+  
+  
+  
+  
   .term__quick { -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
-  .chip { padding: 0.6rem 0.9rem; font-size: 0.875rem; }
-  .skills__grid { gap: 0.5rem; }
+  
+  
 
   /* Off the clock */
   .me__lead { font-size: clamp(1.9rem, 8vw, 2.5rem); }
@@ -2355,3 +2196,15 @@ textarea.field__input { flex: 1; min-height: 7.5rem; }
 .readout__note::after,
 .crt::after { will-change: opacity; }
 .status-dot::after { will-change: transform, opacity; }
+
+/* Work: click-only preview, the selected row stays lit while hovering others */
+.work:hover .work__link.is-current { color: var(--fg); }
+.work-card__hint {
+  margin: 0.4rem 1rem 0.2rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--line);
+  font-family: var(--ui);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
