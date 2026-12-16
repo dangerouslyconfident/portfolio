@@ -1105,7 +1105,7 @@ const swapIn = (el) => {
     link.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && show(link));
     link.addEventListener("focus", () => show(link));
   });
-  workList.addEventListener("pointerleave", () => show(pinned));
+  // No reset on pointerleave: the last project hovered stays in the card
 
   const setCount = (n, cat) =>
     (count.textContent = cat === "all" ? `${pad2(n)} projects` : `${pad2(n)} / ${pad2(PROJECTS.length)}`);
