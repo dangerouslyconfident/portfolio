@@ -1081,6 +1081,7 @@ const swapIn = (el) => {
   const bySlug = new Map(PROJECTS.map((p, i) => [p.slug, { p, i }]));
   let pinned = links[0];
   let shown = null;
+  let intent = 0;
 
   function show(link) {
     if (!link || link === shown) return;
@@ -1102,9 +1103,17 @@ const swapIn = (el) => {
   }
 
   links.forEach((link) => {
-    link.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && show(link));
     link.addEventListener("focus", () => show(link));
   });
+  // Hover intent: a row takes over the card only once the pointer comes to rest on it,
+  // so sweeping across other rows on the way to the card never swaps it.
+  workList.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse") return;
+    clearTimeout(intent);
+    const link = e.target.closest(".work__link");
+    if (link && link !== shown) intent = setTimeout(() => show(link), 80);
+  });
+  workList.addEventListener("pointerleave", () => clearTimeout(intent));
   // No reset on pointerleave: the last project hovered stays in the card
 
   const setCount = (n, cat) =>
