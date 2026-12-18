@@ -1,0 +1,17 @@
+---
+const items = ["Full-stack apps", "Games in Unity & Unreal", "RL environments", "Browser extensions", "Flutter apps", "AI tools"];
+---
+
+<div class="marquee glass" aria-hidden="true">
+  <div class="marquee__viewport">
+    <div class="marquee__track">
+      <div class="marquee__group">
+        {items.map((item) => <Fragment><span>{item}</span><i></i></Fragment>)}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import "../scripts/marquee";
+</script>

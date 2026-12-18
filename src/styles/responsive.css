@@ -1,0 +1,36 @@
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 760px) {
+  .work__link {
+    grid-template-columns: 2rem 1fr auto;
+    grid-template-areas:
+      "idx title arrow"
+      ".   desc  year";
+    row-gap: 0.25rem;
+  }
+  .work-layout { grid-template-columns: 1fr; }
+  .work-card { display: none; }
+  .work__desc { display: block; }
+  .work__index { grid-area: idx; }
+  .work__title { grid-area: title; }
+  .work__desc  { grid-area: desc; }
+  .work__year  { grid-area: year; }
+  .work__arrow { grid-area: arrow; }
+
+  .about__grid { grid-template-columns: 1fr; }
+
+  .nav__links { gap: 1.25rem; }
+  .nav { gap: 1rem; padding-left: 1.1rem; }
+  .work__link { margin-inline: -0.75rem; padding-inline: 0.75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .js .reveal { opacity: 1; transform: none; }
+  .ambient__grid::before, .ambient span, .nav__mark::after, .hero__title::after { animation: none !important; }
+}

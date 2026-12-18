@@ -1,0 +1,21 @@
+/* ==========================================================================
+   Letter-by-letter headings
+   ========================================================================== */
+.split-word { display: inline-block; white-space: nowrap; }
+.split-char { display: inline-block; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-split]:not(.is-split) { opacity: 0; }
+  .js [data-split] .split-char {
+    opacity: 0;
+    transform: translateY(0.4em) rotate(5deg);
+    filter: blur(6px);
+    transition: opacity 0.7s var(--ease), transform 1s var(--ease), filter 0.7s var(--ease);
+    transition-delay: calc(var(--i) * 14ms);
+  }
+  .js [data-split].is-in .split-char {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}

@@ -1,0 +1,11 @@
+/* ==========================================================================
+   Old-school pixel cursors (mouse and trackpad only)
+   ========================================================================== */
+@media (pointer: fine) {
+  html { cursor: url("../assets/cursor/arrow.svg") 0 0, default; }
+  :is(a, button, label, summary, [role="button"], .chip, .tabs__tab, .contact__email,
+      .shifter__gate text, .theme-toggle, .work__link) {
+    cursor: url("../assets/cursor/hand.svg") 5 0, pointer;
+  }
+  :is(input, textarea, .term__screen) { cursor: text; }
+}

@@ -1,0 +1,92 @@
+---
+import { SITE } from "../data/site";
+const [user, domain] = SITE.email.split("@");
+---
+
+<section class="section contact" id="contact" aria-labelledby="contact-title">
+  <div class="section__head reveal">
+    <h2 id="contact-title" class="section__label">Contact</h2>
+    <span class="section__count">Transmissions open</span>
+  </div>
+
+  <p class="contact__title" data-split>Have something worth building? <em>Let's talk.</em></p>
+
+  <div class="contact__grid">
+    <!-- Composer: builds a pre-filled email in the visitor's own mail app -->
+    <form class="compose glass reveal" novalidate data-to={SITE.email}>
+      <div class="compose__bar">
+        <span class="compose__dot" aria-hidden="true"></span>
+        <span>New transmission</span>
+        <span class="compose__to">to: {SITE.email}</span>
+      </div>
+      <div class="compose__fields">
+        <label class="field">
+          <span class="field__label">01 / Your name</span>
+          <input class="field__input" name="name" type="text" autocomplete="name" placeholder="Ada Lovelace" />
+        </label>
+        <label class="field">
+          <span class="field__label">02 / What's it about?</span>
+          <input class="field__input" name="subject" type="text" placeholder="Internship, collaboration, hackathon…" />
+        </label>
+        <label class="field field--grow">
+          <span class="field__label">03 / Message</span>
+          <textarea class="field__input" data-native-scroll name="message" rows="5" placeholder="Tell me a little about the idea…" required></textarea>
+        </label>
+      </div>
+      <div class="compose__foot">
+        <p class="compose__note" aria-live="polite">Opens in your email app. Nothing is stored here.</p>
+        <button class="compose__send" type="submit">Send transmission <span aria-hidden="true">↗</span></button>
+      </div>
+    </form>
+
+    <div class="contact__side">
+      <!-- Email -->
+      <div class="ccard glass reveal copy">
+        <p class="ccard__label">Email</p>
+        <p class="ccard__email">{user}<wbr />@{domain}</p>
+        <div class="ccard__actions">
+          <button class="ccard__btn contact__email" type="button" data-email={SITE.email}>
+            <span class="ccard__btn-text">Copy address</span>
+          </button>
+          <a class="ccard__btn" href={`mailto:${SITE.email}`}>Open mail <span aria-hidden="true">↗</span></a>
+        </div>
+        <span class="sr-only copy__status" role="status" aria-live="polite"></span>
+      </div>
+
+      <!-- Channels -->
+      <div class="ccard glass reveal">
+        <p class="ccard__label">Channels</p>
+        <ul class="channels">
+          <li>
+            <a href={`https://github.com/${SITE.github}`} target="_blank" rel="noopener">
+              <span class="channels__icon" aria-hidden="true">&lt;/&gt;</span>
+              <span class="channels__text"><b>GitHub</b><span>@{SITE.github}</span></span>
+              <span class="channels__arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href={`https://www.linkedin.com/in/${SITE.linkedin}/`} target="_blank" rel="noopener">
+              <span class="channels__icon" aria-hidden="true">in</span>
+              <span class="channels__text"><b>LinkedIn</b><span>in/{SITE.linkedin}</span></span>
+              <span class="channels__arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Status -->
+      <div class="ccard ccard--status glass reveal">
+        <p class="ccard__label">Status</p>
+        <dl class="status">
+          <div><dt>Availability</dt><dd><span class="status-dot" aria-hidden="true"></span>Open to internships &amp; collaborations</dd></div>
+          <div><dt>Based in</dt><dd>{SITE.location}</dd></div>
+          <div><dt>Local time</dt><dd><span class="local-time" data-tz={SITE.timeZone}>--:--</span> IST</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import "../scripts/contact";
+</script>

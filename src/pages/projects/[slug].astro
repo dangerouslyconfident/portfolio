@@ -1,0 +1,152 @@
+---
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Shot from "../../components/Shot.astro";
+import { SITE } from "../../data/site";
+import { pad2 } from "../../lib/format";
+import { url } from "../../lib/paths";
+import { catLabel, getProjects, projectUrl, repoPath, type Project } from "../../lib/projects";
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project, index) => ({
+    params: { slug: project.id },
+    props: { project, index, total: projects.length, next: projects[(index + 1) % projects.length]! },
+  }));
+}
+
+interface Props {
+  project: Project;
+  index: number;
+  total: number;
+  next: Project;
+}
+
+const { project: p, index, total, next } = Astro.props;
+const { Content } = await render(p);
+const d = p.data;
+
+const facts = (
+  [
+    ["Role", d.role],
+    ["Year", d.year],
+    ["Category", catLabel(p)],
+    ["Status", d.status],
+    ["Credits", d.credits],
+  ] as const
+).filter(([, v]) => v);
+
+// Placeholder frames until real screenshots are added
+const gallery = d.gallery ?? ["Main screen", "Detail view", "In action"].map((caption) => ({ caption, src: undefined }));
+const [owner, repo] = d.links.repo ? repoPath(d.links.repo) : ["", ""];
+const hasSource = d.links.repo || d.links.live || d.links.download;
+---
+
+<Base title={`${d.title} — ${SITE.name}`} description={d.tagline}>
+  <article class="project" id="top">
+    <a class="project__back glass reveal" href={`${url()}#work`}><span aria-hidden="true">←</span> All work</a>
+    <p class="project__eyebrow reveal">
+      <span>{pad2(index + 1)} / {pad2(total)}</span><span>{catLabel(p)}</span><span>{d.year}</span>
+    </p>
+    <h1 class="project__title" data-split>{d.title}</h1>
+    <p class="project__tagline reveal">{d.tagline}</p>
+
+    {
+      d.cover && (
+        <figure class="project__cover glass reveal">
+          <Shot tone={d.tone} image={d.cover} alt={d.cover.alt ?? d.title} label="" widths={[640, 1280]} sizes="(max-width: 1260px) 100vw, 1200px" />
+        </figure>
+      )
+    }
+
+    <div class="project__layout">
+      <div class="project__main">
+        <Content />
+
+        <section class="project__section project__section--shots reveal">
+          <h2>Screenshots</h2>
+          <div class="project__gallery">
+            {
+              gallery.map((g, i) => (
+                <figure>
+                  <Shot
+                    tone={d.tone}
+                    image={g.src ? g : undefined}
+                    alt={g.caption ?? ""}
+                    widths={i === 0 ? [640, 1280] : [480, 960]}
+                    sizes={i === 0 ? "(max-width: 900px) 100vw, 780px" : "(max-width: 900px) 100vw, 390px"}
+                  />
+                  <figcaption>{g.caption}</figcaption>
+                </figure>
+              ))
+            }
+          </div>
+        </section>
+      </div>
+
+      <aside class="project__aside" aria-label="Project details">
+        <div class="pcard glass reveal">
+          <p class="pcard__label">Project</p>
+          <dl class="pcard__facts">
+            {facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+          </dl>
+        </div>
+
+        <div class="pcard glass reveal">
+          <p class="pcard__label">Stack &amp; skills</p>
+          <p class="pcard__sub">Built with</p>
+          <ul class="pcard__tags">{d.stack.map((t) => <li>{t}</li>)}</ul>
+          {
+            d.skills.length > 0 && (
+              <Fragment>
+                <p class="pcard__sub">Skills used</p>
+                <ul class="pcard__tags">{d.skills.map((t) => <li>{t}</li>)}</ul>
+              </Fragment>
+            )
+          }
+        </div>
+
+        {
+          hasSource && (
+            <div class="pcard pcard--source glass reveal">
+              <p class="pcard__label">Source</p>
+              {d.links.repo && (
+                <a class="pcard__repo" href={d.links.repo} target="_blank" rel="noopener">
+                  <span class="pcard__icon" aria-hidden="true">&lt;/&gt;</span>
+                  <span class="pcard__repo-text">
+                    <span class="pcard__repo-owner">{owner} /</span>
+                    <span class="pcard__repo-path">{repo}</span>
+                    <span class="pcard__repo-cta">View on GitHub <span aria-hidden="true">↗</span></span>
+                  </span>
+                </a>
+              )}
+              {d.links.download && (
+                <a class="pcard__repo" href={d.links.download} target="_blank" rel="noopener">
+                  <span class="pcard__icon" aria-hidden="true">exe</span>
+                  <span class="pcard__repo-text">
+                    <span class="pcard__repo-path">Latest release</span>
+                    <span class="pcard__repo-cta">Download for Windows <span aria-hidden="true">↗</span></span>
+                  </span>
+                </a>
+              )}
+              {d.links.live && (
+                <a class="pcard__repo" href={d.links.live} target="_blank" rel="noopener">
+                  <span class="pcard__icon" aria-hidden="true">www</span>
+                  <span class="pcard__repo-text">
+                    <span class="pcard__repo-path">{d.links.live.replace(/^https?:\/\//, "")}</span>
+                    <span class="pcard__repo-cta">Open live site <span aria-hidden="true">↗</span></span>
+                  </span>
+                </a>
+              )}
+            </div>
+          )
+        }
+      </aside>
+    </div>
+
+    <a class="project__next reveal" href={projectUrl(next)}>
+      <small>Next project</small>
+      <strong>{next.data.title} <span aria-hidden="true">→</span></strong>
+    </a>
+  </article>
+</Base>

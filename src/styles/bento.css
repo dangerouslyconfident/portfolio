@@ -1,0 +1,290 @@
+/* ==========================================================================
+   Off the clock (personal bento)
+   ========================================================================== */
+.me__lead {
+  max-width: 22ch;
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+.me__lead em { color: var(--muted); }
+
+.bento {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: minmax(200px, auto);
+  gap: 1rem;
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.5rem;
+  border-radius: 28px;
+  transition: transform 0.6s var(--ease);
+  transform-style: preserve-3d;
+}
+.tile--term { grid-column: span 2; grid-row: span 2; }
+.tile--rig  { grid-column: span 2; }
+.tile--car  { grid-column: span 2; }
+.tile--vfd  { container-type: inline-size; }
+
+.tile__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.tile__label::before {
+  content: "";
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--accent-2);
+}
+.tile__title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+.tile__note {
+  margin-top: auto;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+/* Rig spec sheet */
+.specs { display: grid; gap: 0.35rem; margin-block: 0.5rem 1rem; font-size: 0.9rem; }
+.specs div {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.2rem 0;
+  transition: transform 0.4s var(--ease);
+}
+.specs div::after {
+  /* dotted leader between label and value */
+  content: "";
+  order: 1;
+  flex: 1;
+  border-bottom: 1px dotted var(--line);
+}
+.specs dt { width: 2.5rem; color: var(--muted); font-size: 0.75rem; letter-spacing: 0.1em; }
+.specs dd { order: 2; }
+.specs div:hover { transform: translateX(4px); }
+.specs div:hover dt { color: var(--accent); }
+
+/* Games */
+.games { display: grid; gap: 0.7rem; margin: 0.5rem 0 1rem; padding: 0; list-style: none; }
+.games li {
+  display: flex;
+  gap: 0.75rem;
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  line-height: 1.15;
+  transition: transform 0.4s var(--ease), color 0.3s var(--ease);
+}
+.games span {
+  flex-shrink: 0;
+  padding-top: 0.3em;
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+.games li:hover { transform: translateX(4px); }
+.games li:hover span { color: var(--accent); }
+
+/* Gym */
+.gym__big {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--serif);
+  font-size: clamp(3.5rem, 6vw, 4.75rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+}
+.gym__big small {
+  margin-top: 0.5rem;
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+.gym__tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: auto; }
+.gym__tags li {
+  padding: 0.25rem 0.65rem;
+  border: 1px solid color-mix(in srgb, var(--fg) 16%, transparent);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+/* Car + gear shifter */
+.tile--car { flex-direction: row; gap: 1.5rem; }
+.car__text { display: flex; flex-direction: column; gap: 0.6rem; flex: 1; }
+.car__gear { font-size: 0.875rem; color: var(--muted); }
+.car__gear b {
+  display: inline-block;
+  min-width: 1.2em;
+  margin-left: 0.3rem;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 2.25rem;
+  color: var(--fg);
+  vertical-align: -0.15em;
+}
+.shifter { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; flex-shrink: 0; }
+.shifter__gate { width: 170px; overflow: visible; }
+.shifter__gate path {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+.shifter__gate text {
+  font-family: var(--sans);
+  font-size: 13px;
+  text-anchor: middle;
+  fill: var(--muted);
+  cursor: pointer;
+}
+.shifter__knob circle {
+  fill: var(--fg);
+  stroke: var(--accent-2);
+  stroke-width: 3;
+  filter: drop-shadow(0 4px 6px rgb(0 0 0 / 0.3));
+}
+.shifter__buttons { display: flex; gap: 0.25rem; }
+.shifter__buttons button {
+  width: 1.8rem;
+  height: 1.8rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
+}
+.shifter__buttons button:hover { color: var(--fg); border-color: var(--fg); }
+.shifter__buttons button[aria-pressed="true"] { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+
+/* Study */
+.study__list { display: grid; gap: 0.7rem; margin-top: 0.9rem; }
+.study__list li { display: grid; gap: 0.1rem; padding-left: 0.8rem; border-left: 1px solid var(--accent); }
+.study__list b { font-weight: 500; font-size: 0.9375rem; }
+.study__list span { font-family: var(--ui); font-size: 0.75rem; color: var(--muted); }
+
+/* CRT / VFD tiles: always dark, turquoise glow */
+.crt {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(120% 100% at 50% 0%, #06221d, var(--crt-bg) 70%);
+  border: 1px solid rgb(95 245 210 / 0.18);
+  box-shadow: inset 0 0 60px rgb(0 0 0 / 0.6), 0 20px 50px -20px rgb(0 0 0 / 0.5);
+  color: var(--crt);
+}
+.crt::after {
+  /* scanlines + vignette */
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(to bottom, rgb(0 0 0 / 0.22) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at center, transparent 55%, rgb(0 0 0 / 0.45));
+  animation: crt-flicker 6s steps(1) infinite;
+}
+@keyframes crt-flicker {
+  0%, 96%, 100% { opacity: 1; }
+  97% { opacity: 0.85; }
+  98% { opacity: 1; }
+  99% { opacity: 0.9; }
+}
+.crt .tile__label { color: var(--crt-dim); }
+.crt .tile__label::before { background: var(--crt); box-shadow: 0 0 8px var(--crt); }
+.crt .tile__note { color: var(--crt-dim); }
+
+/* Terminal */
+.tile--term { padding: 0; font-family: var(--mono); font-size: 1.2rem; line-height: 1.25; }
+.term__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.85rem 1.1rem;
+  border-bottom: 1px solid rgb(95 245 210 / 0.12);
+  color: var(--crt-dim);
+  font-size: 1rem;
+}
+.term__bar i { width: 0.6rem; height: 0.6rem; border-radius: 50%; border: 1px solid var(--crt-dim); }
+.term__bar span { margin-left: auto; margin-right: auto; padding-right: 2rem; }
+.term__screen {
+  flex: 1;
+  min-height: 0;
+  max-height: 26rem;
+  padding: 1rem 1.25rem 1.25rem;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--crt-dim) transparent;
+  text-shadow: 0 0 6px rgb(95 245 210 / 0.55);
+  cursor: text;
+}
+.term__out { white-space: pre-wrap; word-break: break-word; }
+.term__out .dim { color: var(--crt-dim); }
+.term__out .hi { color: #e8fff9; }
+.term__out .key { display: inline-block; width: 5.5ch; color: var(--crt-dim); }
+.term__form { display: flex; gap: 0.6ch; }
+.term__prompt { flex-shrink: 0; color: var(--crt-dim); }
+.term__prompt b { font-weight: 400; color: var(--crt); }
+.term__input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--crt);
+  font: inherit;
+  text-shadow: inherit;
+  caret-color: var(--crt);
+}
+.term__input::placeholder { color: rgb(95 245 210 / 0.3); }
+
+/* VFD clock */
+.vfd {
+  position: relative;
+  margin-top: 0.5rem;
+  font-family: var(--mono);
+  font-size: 27cqi; /* scales with the tile's width */
+  line-height: 1;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.vfd__ghost { color: rgb(95 245 210 / 0.07); }
+.vfd__time {
+  position: absolute;
+  inset: 0;
+  color: var(--crt);
+  text-shadow: 0 0 4px var(--crt), 0 0 18px rgb(95 245 210 / 0.6);
+}
+
+@media (max-width: 1000px) {
+  .bento { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .bento { grid-template-columns: 1fr; }
+  .tile--term, .tile--rig, .tile--car { grid-column: auto; }
+  .tile--term { grid-row: auto; }
+  .tile--car { flex-direction: column; }
+}

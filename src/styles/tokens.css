@@ -1,0 +1,62 @@
+/* ==========================================================================
+   Tokens — phosphor terminal. Dark is the default; light is "printout".
+   ========================================================================== */
+:root {
+  --bg: #031311;
+  --bg-2: #061e1a;
+  --fg: #d6fff4;
+  --muted: #6fa89a;
+  --line: #12382f;
+  --accent: #5ff5d2;
+  --accent-2: #2fd9b4;
+  --glow: 0 0 6px rgb(95 245 210 / 0.55), 0 0 22px rgb(95 245 210 / 0.25);
+  --scan-opacity: 1;
+
+  --serif: "Instrument Serif", "Times New Roman", serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ui: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --mono: "VT323", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --crt: #5ff5d2;
+  --crt-dim: #2a9e86;
+  --crt-bg: #031311;
+
+  --pad: clamp(1.25rem, 4vw, 3rem);
+  --max: 1200px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Liquid glass, tinted like a phosphor screen */
+  --glass-bg: rgb(95 245 210 / 0.045);
+  --glass-border: rgb(95 245 210 / 0.14);
+  --glass-hi: rgb(160 255 232 / 0.22);
+  --glass-sheen: rgb(160 255 232 / 0.07);
+  --glass-glow: rgb(95 245 210 / 0.14);
+  --glass-shadow: 0 10px 40px -10px rgb(0 0 0 / 0.7);
+  --glass-blur: blur(20px) saturate(160%);
+  --blob-opacity: 0.2;
+  --blob-1: #5ff5d2;
+  --blob-2: #0b5446;
+  --blob-3: #1aa88f;
+}
+
+[data-theme="light"] {
+  --bg: #e6f0ec;
+  --bg-2: #dbe8e3;
+  --fg: #05241e;
+  --muted: #4d7268;
+  --line: #c4d8d1;
+  --accent: #0a8f76;
+  --accent-2: #12a88b;
+  --glow: none;
+  --scan-opacity: 0.35;
+  --glass-bg: rgb(255 255 255 / 0.4);
+  --glass-border: rgb(255 255 255 / 0.75);
+  --glass-hi: rgb(255 255 255 / 0.9);
+  --glass-sheen: rgb(255 255 255 / 0.5);
+  --glass-glow: rgb(255 255 255 / 0.45);
+  --glass-shadow: 0 10px 40px -12px rgb(3 40 33 / 0.22);
+  --glass-blur: blur(20px) saturate(170%);
+  --blob-opacity: 0.32;
+  --blob-1: #5ff5d2;
+  --blob-2: #9cbfb6;
+  --blob-3: #2fd9b4;
+}

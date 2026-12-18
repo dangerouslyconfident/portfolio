@@ -1,0 +1,59 @@
+/* ==========================================================================
+   Mobile
+   ========================================================================== */
+@media (max-width: 760px) {
+  /* Lighter effects for phone GPUs */
+  :root, [data-theme="light"] { --glass-blur: blur(12px) saturate(150%); }
+  .ambient span { --soft: 60px; }
+
+  /* Hero: start under the nav instead of floating mid-screen */
+  .hero { min-height: auto; justify-content: flex-start; padding-block: 3.5rem 4.5rem; }
+  .hero__title::after { width: 0.36em; }
+
+  /* Comfortable tap targets (~44px) */
+  .nav__links a { padding-block: 0.85rem; }
+  .theme-toggle { width: 2.75rem; height: 2.75rem; }
+  .tabs__tab { padding: 0.75rem 1rem; }
+  
+  .footer a { display: inline-block; padding-block: 0.75rem; margin-block: -0.75rem; }
+  .shifter__buttons { gap: 0.35rem; }
+  .shifter__buttons button { width: 2.5rem; height: 2.5rem; font-size: 0.875rem; }
+
+  /* Toolkit: the card sits above the chips and stays in view while you tap */
+  .skills__layout { display: flex; flex-direction: column; gap: 1.25rem; }
+  
+  
+  
+  
+  
+  
+  
+  .term__quick { -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+  
+  
+
+  /* Off the clock */
+  .me__lead { font-size: clamp(1.9rem, 8vw, 2.5rem); }
+  .tile { padding: 1.4rem; }
+  .tile--term { padding: 0; }
+  .term__screen { max-height: 20rem; min-height: 14rem; }
+  .shifter { align-self: center; }
+}
+
+@media (max-width: 380px) {
+  .nav { gap: 0.5rem; padding-left: 0.9rem; }
+  .nav__links { gap: 0.9rem; }
+  .eyebrow { font-size: 0.72rem; }
+}
+
+/* Never let a tile's content force the grid wider than the screen */
+.bento { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.bento > * { min-width: 0; }
+@media (max-width: 1000px) { .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .bento { grid-template-columns: minmax(0, 1fr); } }
+.theme-toggle { flex-shrink: 0; }
+@media (max-width: 380px) {
+  .nav__links { font-size: 0.72rem; gap: 0.75rem; }
+  .shifter { max-width: 100%; }
+  .shifter__buttons { flex-wrap: wrap; justify-content: center; }
+}

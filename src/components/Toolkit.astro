@@ -1,0 +1,110 @@
+---
+import ToolUses from "./ToolUses.astro";
+import { MODULES, TOOL_CATEGORIES } from "../data/toolkit";
+import { pad2, slugify } from "../lib/format";
+import { getProjects } from "../lib/projects";
+
+const bySlug = new Map((await getProjects()).map((p) => [p.id, p]));
+
+// Resolve every tool's projects now, so a typo in a slug fails the build
+const modules = MODULES.map((m) => ({
+  ...m,
+  label: TOOL_CATEGORIES[m.cat],
+  tools: m.tools.map((t) => {
+    const projects = (t.projects ?? []).map((slug) => {
+      const p = bySlug.get(slug);
+      if (!p) throw new Error(`Toolkit: "${t.name}" lists unknown project "${slug}"`);
+      return p;
+    });
+    const repos = t.repos ?? [];
+    const total = projects.length + repos.length;
+    return { ...t, slug: slugify(t.name), projects, repos, total };
+  }),
+}));
+const tools = modules.flatMap((m) => m.tools.map((t) => ({ ...t, label: m.label })));
+const first = tools[0]!;
+const MAX_BARS = 5;
+const usedIn = (n: number) => (n ? `used in ${n} project${n > 1 ? "s" : ""} or repo${n > 1 ? "s" : ""}` : "no public project yet");
+---
+
+<section class="section skills" id="skills" aria-labelledby="skills-title">
+  <div class="section__head reveal">
+    <h2 id="skills-title" class="section__label">Toolkit</h2>
+    <span class="section__count skills__count">{tools.length} tools · {modules.length} modules</span>
+  </div>
+
+  <p class="skills__lead" data-split>The tools I reach for, <em>and where they've shipped.</em></p>
+  <div class="skills__intro reveal">
+    <p>
+      Everything I build with, grouped into modules by area. Pick any tool to see what I've done with it in the
+      readout, then jump straight to those projects.
+    </p>
+    <ul class="skills__legend" aria-label="How to read the list"></ul>
+  </div>
+
+  <div class="skills__layout">
+    <div class="modules">
+      {
+        modules.map((m) => (
+          <div class="module glass reveal" data-cat={m.cat} data-label={m.label}>
+            <p class="module__head">
+              <span>{m.id}</span>
+              <b>{m.name}</b>
+              <span class="module__count">{pad2(m.tools.length)}</span>
+            </p>
+            <ul class="module__list">
+              {m.tools.map((t) => (
+                <li>
+                  <button
+                    class:list={["tool", { "tool--none": !t.total, "is-active": t === first }]}
+                    type="button"
+                    data-cat={m.cat}
+                    data-slug={t.slug}
+                    data-total={t.total}
+                    data-note={t.note}
+                    aria-pressed={t === first ? "true" : "false"}
+                    aria-label={`${t.name}, ${usedIn(t.total)}`}
+                  >
+                    <span class="tool__name">{t.name}</span>
+                    <span class="tool__dots" aria-hidden="true" />
+                    <span class="tool__count">{t.total ? pad2(t.total) : "--"}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+
+    <aside class="readout crt reveal" aria-label="Tool details">
+      <div class="readout__bar" aria-hidden="true">
+        <i></i><i></i><i></i><span class="readout__path">readout://toolkit/{first.slug}</span>
+      </div>
+      <div class="readout__screen">
+        <p class="readout__meta"><span class="readout__cat">{first.label}</span><span class="readout__idx">01 / {pad2(tools.length)}</span></p>
+        <p class="readout__name">{first.name}</p>
+        <p class="readout__note">{first.note}</p>
+        <div class="readout__signal">
+          <span class="readout__signal-label">Projects</span><span class="readout__bars" aria-hidden="true"
+            >{Array.from({ length: MAX_BARS }, (_, b) => <i class={b < first.total ? "on" : ""} />)}</span
+          ><span class="readout__signal-n">{pad2(first.total)}</span>
+        </div>
+        <p class="readout__label">Deployed in</p>
+        <ul class="readout__projects"><ToolUses projects={first.projects} repos={first.repos} /></ul>
+      </div>
+      <p class="readout__hint">Hover or tap a tool to inspect it</p>
+      {
+        tools.map((t) => (
+          <template data-tool={t.slug}>
+            <ToolUses projects={t.projects} repos={t.repos} />
+          </template>
+        ))
+      }
+    </aside>
+  </div>
+</section>
+
+<script>
+  import "../scripts/toolkit";
+</script>

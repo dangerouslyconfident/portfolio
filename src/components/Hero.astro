@@ -1,0 +1,28 @@
+---
+import { SITE } from "../data/site";
+const openTo = ["internships", "collaborations", "hackathons", "side projects"];
+---
+
+<section class="hero" id="top">
+  <p class="eyebrow glass reveal">
+    <span class="status-dot" aria-hidden="true"></span>
+    <span class="sr-only">Open to internships, collaborations, hackathons and side projects</span>
+    <span aria-hidden="true">Open to <span class="rotator" data-words={openTo.join("|")}>{openTo[0]}</span></span>
+  </p>
+  <h1 class="hero__title" data-split>
+    {SITE.name} builds <em>useful</em> little things for the web and beyond.
+  </h1>
+  <div class="laptop" aria-hidden="true">
+    <canvas class="laptop__canvas"></canvas>
+    <p class="laptop__hint"></p>
+  </div>
+  <div class="hero__meta reveal">
+    <p>Full-stack apps, games, mobile apps &amp; AI tools.</p>
+    <p>{SITE.location} — <time class="local-time" data-tz={SITE.timeZone}>--:--</time> local</p>
+  </div>
+</section>
+
+<script>
+  import "../scripts/rotator";
+  import "../scripts/laptop";
+</script>

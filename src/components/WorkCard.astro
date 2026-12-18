@@ -1,0 +1,28 @@
+---
+/* The preview card shown beside the project list. */
+import Shot from "./Shot.astro";
+import { pad2 } from "../lib/format";
+import { catLabel, projectUrl, type Project } from "../lib/projects";
+
+interface Props {
+  project: Project;
+  index: number;
+  total: number;
+}
+const { project: p, index, total } = Astro.props;
+const { stack } = p.data;
+---
+
+<a class="work-card__link" href={projectUrl(p)} tabindex="-1">
+  <Shot tone={p.data.tone} image={p.data.thumb ?? p.data.cover} alt={p.data.title} widths={[480, 840]} sizes="(max-width: 960px) 90vw, 440px" />
+  <div class="work-card__body">
+    <div class="work-card__top"><span>{catLabel(p)} · {p.data.year}</span><span>{pad2(index + 1)} / {pad2(total)}</span></div>
+    <p class="work-card__title">{p.data.title}</p>
+    <p class="work-card__tagline">{p.data.tagline}</p>
+    <ul class="tags">
+      {stack.slice(0, 4).map((s) => <li>{s}</li>)}
+      {stack.length > 4 && <li>+{stack.length - 4}</li>}
+    </ul>
+    <span class="work-card__cta">View project <span aria-hidden="true">→</span></span>
+  </div>
+</a>

@@ -1,0 +1,24 @@
+---
+import { url } from "../lib/paths";
+
+interface Props {
+  home: boolean;
+}
+const { home } = Astro.props;
+// On the home page the links scroll in place; elsewhere they lead back to it
+const to = (id: string) => (home ? `#${id}` : `${url()}#${id}`);
+---
+
+<header class="nav glass">
+  <a href={home ? "#top" : url()} class="nav__mark" aria-label="Home">AK</a>
+  <nav aria-label="Primary">
+    <ul class="nav__links">
+      <li><a href={to("work")}>Work</a></li>
+      <li><a href={to("about")}>About</a></li>
+      <li><a href={to("contact")}>Contact</a></li>
+    </ul>
+  </nav>
+  <button class="theme-toggle glass" type="button" aria-label="Toggle dark mode">
+    <span class="theme-toggle__dot"></span>
+  </button>
+</header>

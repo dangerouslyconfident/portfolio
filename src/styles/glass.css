@@ -1,0 +1,152 @@
+/* ==========================================================================
+   Liquid glass
+   ========================================================================== */
+.glass {
+  position: relative;
+  isolation: isolate;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 var(--glass-hi),
+    inset 0 -1px 1px rgb(255 255 255 / 0.12),
+    var(--glass-shadow);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+/* Specular sheen across the top-left edge */
+.glass::before,
+.work__link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    var(--glass-sheen) 0%,
+    transparent 38%,
+    transparent 72%,
+    rgb(255 255 255 / 0.08) 100%
+  );
+}
+.work__link::before { opacity: 0; transition: opacity 0.4s var(--ease); }
+.work__link:hover::before { opacity: 1; }
+
+/* Light that follows the pointer */
+.glass::after,
+.work__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    180px circle at var(--mx, 50%) var(--my, 50%),
+    var(--glass-glow),
+    transparent 65%
+  );
+  transition: opacity 0.4s var(--ease);
+}
+.glass:hover::after,
+.work__link:hover::after { opacity: 1; }
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass,
+  .work__link:hover { background: color-mix(in srgb, var(--bg) 92%, transparent); }
+}
+
+/* Soft colour fields behind everything, so the glass has something to bend */
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+/*
+  Performance: each blob is a pre-softened radial gradient that reproduces a
+  blur(--soft) disc, instead of a shape run through filter: blur(). The old
+  approach re-blurred ~1000px layers every frame (the shape also morphed),
+  which kept the GPU/CPU busy even on an idle page. Now the blobs are static
+  textures that only move via transform, which the compositor handles cheaply.
+  Gradient stops follow a Gaussian edge profile (sigma = --soft).
+*/
+.ambient span,
+.ambient__glow {
+  --soft: 90px;
+  --size: 46vmax;
+  position: absolute;
+  width: calc(var(--size) + 5 * var(--soft));
+  aspect-ratio: 1;
+  margin: calc(-2.5 * var(--soft));
+  background: radial-gradient(
+    ellipse 50% 44% at 50% 50%,
+    var(--c) calc(100% - 4.5 * var(--soft)),
+    color-mix(in srgb, var(--c) 84%, transparent) calc(100% - 3.5 * var(--soft)),
+    color-mix(in srgb, var(--c) 50%, transparent) calc(100% - 2.5 * var(--soft)),
+    color-mix(in srgb, var(--c) 16%, transparent) calc(100% - 1.5 * var(--soft)),
+    color-mix(in srgb, var(--c) 2.3%, transparent) calc(100% - 0.5 * var(--soft)),
+    transparent 100%
+  );
+  will-change: transform;
+}
+.ambient span {
+  opacity: var(--blob-opacity);
+  animation: drift-a 19s ease-in-out infinite alternate;
+}
+.ambient span:nth-child(1) { --c: var(--blob-1); top: -14vmax; left: -10vmax; }
+.ambient span:nth-child(2) {
+  --c: var(--blob-2);
+  top: 30vh; right: -16vmax;
+  animation-name: drift-b;
+  animation-duration: 23s;
+}
+.ambient span:nth-child(3) {
+  --c: var(--blob-3);
+  --size: 34vmax;
+  bottom: -20vmax; left: 25vw;
+  animation-name: drift-c;
+  animation-duration: 17s;
+}
+@keyframes drift-a {
+  0%   { transform: translate(0, 0) rotate(0deg) scale(1); }
+  33%  { transform: translate(14vw, 10vh) rotate(50deg) scale(1.18); }
+  66%  { transform: translate(-4vw, 22vh) rotate(-25deg) scale(0.9); }
+  100% { transform: translate(8vw, -6vh) rotate(20deg) scale(1.08); }
+}
+@keyframes drift-b {
+  0%   { transform: translate(0, 0) rotate(0deg) scale(1); }
+  30%  { transform: translate(-16vw, -8vh) rotate(-40deg) scale(1.12); }
+  70%  { transform: translate(-6vw, 16vh) rotate(30deg) scale(0.88); }
+  100% { transform: translate(-20vw, 6vh) rotate(-10deg) scale(1.15); }
+}
+@keyframes drift-c {
+  0%   { transform: translate(0, 0) rotate(0deg) scale(1); }
+  40%  { transform: translate(18vw, -14vh) rotate(60deg) scale(1.2); }
+  100% { transform: translate(-12vw, -6vh) rotate(-30deg) scale(0.9); }
+}
+
+/* Soft light that trails the cursor */
+.ambient__glow {
+  --c: var(--blob-1);
+  --soft: 80px;
+  --size: 30vmax;
+  top: -15vmax;
+  left: -15vmax;
+  background: radial-gradient(
+    circle closest-side,
+    var(--c) calc(100% - 4.5 * var(--soft)),
+    color-mix(in srgb, var(--c) 84%, transparent) calc(100% - 3.5 * var(--soft)),
+    color-mix(in srgb, var(--c) 50%, transparent) calc(100% - 2.5 * var(--soft)),
+    color-mix(in srgb, var(--c) 16%, transparent) calc(100% - 1.5 * var(--soft)),
+    color-mix(in srgb, var(--c) 2.3%, transparent) calc(100% - 0.5 * var(--soft)),
+    transparent 100%
+  );
+  opacity: 0;
+  transition: opacity 1.2s var(--ease);
+}
+.ambient.has-glow .ambient__glow { opacity: calc(var(--blob-opacity) * 0.8); }

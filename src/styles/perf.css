@@ -1,0 +1,11 @@
+/* ==========================================================================
+   Performance: give every looping opacity/transform animation its own
+   compositor layer, so blinking cursors, pulsing dots and CRT flicker never
+   trigger repaints of the content around them.
+   ========================================================================== */
+.nav__mark::after,
+.hero__title::after,
+.compose__dot,
+.readout__note::after,
+.crt::after { will-change: opacity; }
+.status-dot::after { will-change: transform, opacity; }

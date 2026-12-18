@@ -1,0 +1,107 @@
+/* ==========================================================================
+   Retro-futurist UI: squared HUD panels, corner brackets, inverted-video
+   selection, a horizon grid. Overrides the softer shapes above.
+   ========================================================================== */
+:root {
+  --r: 3px;
+  --r-lg: 6px;
+  --grid: rgb(95 245 210 / 0.13);
+  --bracket: rgb(95 245 210 / 0.7);
+}
+[data-theme="light"] {
+  --grid: rgb(10 143 118 / 0.16);
+  --bracket: rgb(10 143 118 / 0.75);
+  --glass-hi: rgb(255 255 255 / 0.6);
+  --glass-sheen: rgb(255 255 255 / 0.28);
+}
+
+/* Square off pills and soft cards */
+.nav, .nav.glass, .eyebrow, .tabs, .tabs__tab, .tabs__indicator, .tags li,
+.gym__tags li, .work-card__cta, .shot__label, .project__back, .theme-toggle, .shifter__buttons button,
+.work__link, .marquee { border-radius: var(--r); }
+.work-card, .tile, .project__cover, .shot,
+.project__cover .shot { border-radius: var(--r-lg); }
+.status-dot, .status-dot::after,
+.tile__label::before, .marquee__group i, .term__bar i, .theme-toggle__dot { border-radius: 1px; }
+
+/* HUD corner brackets on every glass panel */
+.glass {
+  --s: 10px;
+  background:
+    linear-gradient(var(--bracket) 0 0) top left / var(--s) 1px,
+    linear-gradient(var(--bracket) 0 0) top left / 1px var(--s),
+    linear-gradient(var(--bracket) 0 0) top right / var(--s) 1px,
+    linear-gradient(var(--bracket) 0 0) top right / 1px var(--s),
+    linear-gradient(var(--bracket) 0 0) bottom left / var(--s) 1px,
+    linear-gradient(var(--bracket) 0 0) bottom left / 1px var(--s),
+    linear-gradient(var(--bracket) 0 0) bottom right / var(--s) 1px,
+    linear-gradient(var(--bracket) 0 0) bottom right / 1px var(--s),
+    var(--glass-bg);
+  background-repeat: no-repeat;
+  background-origin: border-box;
+}
+ .eyebrow, .tags li, .project__back, .theme-toggle, .work-card__cta { --s: 5px; }
+
+/* Terminal tiles share the same bezel language */
+.crt { border-radius: var(--r-lg); border-color: rgb(95 245 210 / 0.22); }
+
+/* Selection = inverted video in phosphor */
+.tabs__indicator {
+  background: var(--accent);
+  box-shadow: 0 0 14px rgb(95 245 210 / 0.45);
+}
+.tabs__tab[aria-pressed="true"] { color: var(--bg); }
+
+.shifter__buttons button[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+  box-shadow: 0 0 10px rgb(95 245 210 / 0.5);
+}
+
+.project__back:hover{ border-color: var(--accent); color: var(--accent); }
+[data-theme="light"] .tabs__indicator,
+[data-theme="light"] .shifter__buttons button[aria-pressed="true"] { box-shadow: none; }
+
+/* Theme toggle: half-lit square, like a panel switch */
+.theme-toggle__dot { border-color: var(--accent); background: linear-gradient(90deg, var(--accent) 50%, transparent 50%); }
+
+/* Section rules get an accent segment and bracketed counters */
+.section__head {
+  background: linear-gradient(var(--accent) 0 0) left bottom / 3rem 1px no-repeat;
+}
+.section__count::before { content: "["; color: var(--accent); margin-right: 0.35em; }
+.section__count::after { content: "]"; color: var(--accent); margin-left: 0.35em; }
+.footer { border-top-style: dashed; }
+
+/* Background: dimmer phosphor bloom over a horizon grid */
+.ambient span { opacity: calc(var(--blob-opacity) * 0.6); }
+/* The tilted, fading plane stays static; only the lines inside it slide (via
+   transform), so the scrolling floor runs on the compositor with no repaints. */
+.ambient__grid {
+  position: absolute;
+  left: -50%;
+  right: -50%;
+  bottom: -6vh;
+  height: 55vh;
+  overflow: hidden;
+  transform: perspective(420px) rotateX(64deg);
+  transform-origin: 50% 100%;
+  -webkit-mask-image: linear-gradient(to top, #000 15%, transparent 90%);
+  mask-image: linear-gradient(to top, #000 15%, transparent 90%);
+}
+.ambient__grid::before {
+  content: "";
+  position: absolute;
+  top: -72px; /* one extra cell so the slide never exposes an edge */
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 72px 72px;
+  will-change: transform;
+  animation: grid-run 7s linear infinite;
+}
+@keyframes grid-run { to { transform: translateY(72px); } }

@@ -1,0 +1,39 @@
+---
+/* The "Deployed in" list for one tool: featured projects first, then other repos. */
+import { REPOS, type RepoKey } from "../data/toolkit";
+import { SITE } from "../data/site";
+import { catLabel, projectUrl, type Project } from "../lib/projects";
+
+interface Props {
+  projects: Project[];
+  repos: RepoKey[];
+}
+const { projects, repos } = Astro.props;
+---
+
+{
+  projects.length + repos.length === 0 ? (
+    <li class="readout__empty">No public project yet. Ask me about it.</li>
+  ) : (
+    <Fragment>
+      {projects.map((p) => (
+        <li>
+          <a href={projectUrl(p)}>
+            <span class="readout__arrow" aria-hidden="true">&gt;</span>
+            {p.data.title}
+            <small>{catLabel(p).toLowerCase()} · {p.data.year}</small>
+          </a>
+        </li>
+      ))}
+      {repos.map((key) => (
+        <li>
+          <a class="is-repo" href={`https://github.com/${SITE.github}/${key}`} target="_blank" rel="noopener">
+            <span class="readout__arrow" aria-hidden="true">↗</span>
+            {REPOS[key].name}
+            <small>{REPOS[key].what} · {REPOS[key].year}</small>
+          </a>
+        </li>
+      ))}
+    </Fragment>
+  )
+}

@@ -1,0 +1,13 @@
+---
+import Base from "../layouts/Base.astro";
+import { SITE } from "../data/site";
+import { url } from "../lib/paths";
+---
+
+<Base title={`Not found — ${SITE.name}`} description="This page doesn't exist.">
+  <article class="project project--missing" id="top">
+    <h1>Signal lost</h1>
+    <p>command not found: this page doesn't exist.</p>
+    <a href={url()}>Back to the home page</a>
+  </article>
+</Base>

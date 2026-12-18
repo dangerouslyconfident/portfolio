@@ -1,0 +1,61 @@
+---
+import WorkCard from "./WorkCard.astro";
+import { CATEGORIES } from "../data/site";
+import { pad2 } from "../lib/format";
+import { getProjects, projectUrl } from "../lib/projects";
+
+const projects = await getProjects();
+const total = projects.length;
+const tabs = [["all", "All"], ...Object.entries(CATEGORIES)];
+---
+
+<section class="section" id="work" aria-labelledby="work-title">
+  <div class="section__head reveal">
+    <h2 id="work-title" class="section__label">Selected work</h2>
+    <span class="section__count work__count">{pad2(total)} projects</span>
+  </div>
+
+  <div class="tabs glass reveal" role="group" aria-label="Filter projects">
+    <span class="tabs__indicator" aria-hidden="true"></span>
+    {
+      tabs.map(([key, label], i) => (
+        <button class="tabs__tab" type="button" data-filter={key} aria-pressed={i === 0 ? "true" : "false"}>
+          {label}
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="work-layout">
+    <ul class="work">
+      {
+        projects.map((p, i) => (
+          <li class="work__item reveal" data-cats={p.data.cats.join(" ")}>
+            <a href={projectUrl(p)} class:list={["work__link", { "is-current": i === 0 }]} data-slug={p.id}>
+              <span class="work__index">{pad2(i + 1)}</span>
+              <span class="work__title">{p.data.title}</span>
+              <span class="work__desc">{p.data.tagline}</span>
+              <span class="work__year">{p.data.year}</span>
+              <span class="work__arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <aside class="work-card glass reveal" aria-hidden="true">
+      <div class="work-card__inner">{projects[0] && <WorkCard project={projects[0]} index={0} total={total} />}</div>
+    </aside>
+  </div>
+
+  {
+    projects.map((p, i) => (
+      <template data-card={p.id}>
+        <WorkCard project={p} index={i} total={total} />
+      </template>
+    ))
+  }
+</section>
+
+<script>
+  import "../scripts/work";
+</script>

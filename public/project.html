@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Redirecting…</title>
+  <meta name="robots" content="noindex" />
+  <script>
+    // Old project links looked like project.html?p=<slug>#<slug>; projects now live at projects/<slug>/
+    var slug = new URLSearchParams(location.search).get("p") || decodeURIComponent(location.hash.slice(1));
+    location.replace(/^[a-z0-9-]+$/.test(slug) ? "projects/" + slug + "/" : "./#work");
+  </script>
+  <meta http-equiv="refresh" content="0; url=./#work" />
+</head>
+<body></body>
+</html>

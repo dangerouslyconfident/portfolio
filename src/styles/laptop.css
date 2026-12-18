@@ -1,0 +1,36 @@
+/* Hero: particle laptop (same particle style as the signature name) */
+.hero { position: relative; }
+.laptop {
+  display: none;
+  align-self: center;
+  width: min(100%, 320px);
+  margin-block: -1rem;
+}
+.js .laptop { display: block; }
+.laptop__canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 460 / 330;
+  touch-action: pan-y;
+}
+.laptop__hint {
+  margin-top: -0.6rem;
+  font-family: var(--ui);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-align: center;
+  color: var(--muted);
+  opacity: 0;
+  transition: opacity 0.8s var(--ease);
+}
+.laptop.is-formed .laptop__hint { opacity: 1; }
+@media (min-width: 1280px) {
+  .laptop {
+    position: absolute;
+    right: -2rem;
+    top: 50%;
+    width: clamp(300px, 25vw, 400px);
+    margin: 0;
+    transform: translateY(-50%);
+  }
+}

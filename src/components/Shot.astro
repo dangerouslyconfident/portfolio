@@ -1,0 +1,34 @@
+---
+/* A screenshot frame: the real image when there is one, otherwise a labelled placeholder. */
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  tone: string;
+  image?: { src: ImageMetadata; position?: string | undefined } | undefined;
+  alt?: string;
+  label?: string;
+  widths: number[];
+  sizes: string;
+}
+
+const { tone, image, alt = "", label = "Screenshot coming soon", widths, sizes } = Astro.props;
+---
+
+<div class="shot" style={`--tone: ${tone}`}>
+  {
+    image ? (
+      <Image
+        src={image.src}
+        alt={alt}
+        widths={widths}
+        sizes={sizes}
+        format="webp"
+        loading="lazy"
+        style={image.position ? `object-position: ${image.position}` : undefined}
+      />
+    ) : (
+      <span class="shot__label">{label}</span>
+    )
+  }
+</div>

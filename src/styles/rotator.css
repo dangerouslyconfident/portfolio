@@ -1,0 +1,25 @@
+/* ==========================================================================
+   Rotating word
+   ========================================================================== */
+.rotator {
+  display: inline-grid;
+  vertical-align: bottom;
+  overflow: hidden;
+  color: var(--fg);
+  transition: width 0.5s var(--ease);
+}
+.rotator > span {
+  grid-area: 1 / 1;
+  justify-self: start;
+  white-space: nowrap;
+  transition: transform 0.6s var(--ease), opacity 0.6s var(--ease);
+}
+.rotator > span.is-enter {
+  transform: translateY(100%);
+  opacity: 0;
+  transition: none;
+}
+.rotator > span.is-out {
+  transform: translateY(-100%);
+  opacity: 0;
+}

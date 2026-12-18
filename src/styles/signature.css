@@ -1,0 +1,35 @@
+/* ==========================================================================
+   Signature
+   ========================================================================== */
+.signature {
+  padding-block: clamp(3rem, 8vw, 6rem) clamp(2rem, 4vw, 3rem);
+  text-align: center;
+}
+
+.sig {
+  position: relative;
+}
+
+.sig__name {
+  display: inline-block;
+  font-family: var(--serif);
+  font-size: 11vw; /* JS fits it to the column width */
+  line-height: 1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  user-select: none;
+}
+.sig.is-live .sig__name { color: transparent; }
+
+.sig__canvas {
+  position: absolute;
+  pointer-events: none;
+}
+
+.sig__line {
+  margin-top: 1.25rem;
+  font-size: 0.8125rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}

@@ -1,0 +1,110 @@
+/* ==========================================================================
+   Retro layer: CRT scanlines, phosphor glow, terminal labels
+   ========================================================================== */
+/* Scanlines over the whole page */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--scan-opacity);
+}
+body::before {
+  z-index: 90;
+  background: repeating-linear-gradient(to bottom, rgb(0 0 0 / 0.16) 0 1px, transparent 1px 3px);
+}
+/* Tube vignette */
+body::after {
+  z-index: 89;
+  background: radial-gradient(130% 110% at 50% 45%, transparent 60%, rgb(0 0 0 / 0.42));
+}
+[data-theme="light"] body::after {
+  background: radial-gradient(130% 110% at 50% 45%, transparent 60%, rgb(3 40 33 / 0.25));
+}
+
+/* Terminal-style labels and small UI text */
+.section__label,
+.section__count,
+.eyebrow,
+.nav__links,
+.hero__meta,
+.tabs__tab,
+.work__index,
+.work__year,
+.work-card__top,
+.work-card__cta,
+.shot__label,
+.project__eyebrow,
+.project__next small,
+.project__back,
+.tile__label,
+.specs dt,
+.sig__line,
+.footer {
+  font-family: var(--ui);
+  font-feature-settings: "zero" 0;
+}
+.section__label,
+.section__count,
+.eyebrow,
+.nav__links,
+.hero__meta,
+.tabs__tab,
+.footer { font-size: 0.78rem; }
+
+/* Section labels read like prompts */
+.section__label::before {
+  content: "> ";
+  color: var(--accent);
+  text-shadow: var(--glow);
+}
+
+/* The AK mark becomes a glowing cursor-tipped prompt */
+.nav__mark {
+  font-family: var(--mono);
+  font-size: 1.75rem;
+  color: var(--accent);
+  text-shadow: var(--glow);
+}
+.nav__mark::after {
+  content: "_";
+  animation: blink 1.1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Block cursor after the hero headline */
+.hero__title::after {
+  content: "";
+  display: inline-block;
+  width: 0.42em;
+  height: 0.78em;
+  margin-left: 0.12em;
+  vertical-align: -0.04em;
+  background: var(--accent);
+  box-shadow: var(--glow);
+  animation: blink 1.1s steps(1) infinite;
+}
+
+/* Accents glow like phosphor */
+.status-dot{ box-shadow: 0 0 8px var(--accent); }
+.rotator,
+.work__link.is-current .work__arrow,
+.contact__email:hover span,
+.marquee em { text-shadow: var(--glow); }
+.local-time { color: var(--accent); text-shadow: var(--glow); }
+.about__lead em,
+.me__lead em{ color: var(--accent); text-shadow: var(--glow); }
+
+/* Glass gets a faint phosphor rim */
+.glass { box-shadow: var(--glass-shadow), inset 0 0 0 0.5px rgb(95 245 210 / 0.08); }
+
+/* Gentle power-on when the page loads */
+/* clip-path, not transform, so scripts measuring layout on load are unaffected */
+@keyframes power-on {
+  0%   { opacity: 0; filter: brightness(3) saturate(0); clip-path: inset(50vh 0 calc(100% - 50vh - 2px) 0); }
+  35%  { opacity: 1; filter: brightness(2) saturate(0.4); clip-path: inset(50vh 0 calc(100% - 50vh - 2px) 0); }
+  75%  { filter: brightness(1.25); clip-path: inset(0 0 0 0); }
+  100% { filter: none; clip-path: none; }
+}
+.js .hero { animation: power-on 0.9s var(--ease); }

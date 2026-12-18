@@ -1,0 +1,60 @@
+/* ==========================================================================
+   Toolkit (interactive skills)
+   ========================================================================== */
+.tabs {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  margin-top: 2rem;
+  margin-bottom: 0.5rem;
+  padding: 0.3rem;
+  border-radius: 999px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+
+.tabs__tab {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  padding: 0.55rem 1.1rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: color 0.4s var(--ease);
+}
+.tabs__tab:hover { color: var(--fg); }
+.tabs__tab[aria-pressed="true"] { color: var(--bg); }
+
+.tabs__indicator {
+  position: absolute;
+  top: 0.3rem;
+  bottom: 0.3rem;
+  left: 0;
+  z-index: 0;
+  width: 0;
+  border-radius: 999px;
+  background: var(--fg);
+  box-shadow: 0 4px 14px -4px rgb(0 0 0 / 0.3);
+  transition: transform 0.55s var(--ease), width 0.55s var(--ease);
+}
+
+.skills__layout {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+  margin-top: 2rem;
+}
+
+/* Big faint initial behind the card content */
+
+@media (max-width: 760px) {
+  .skills__layout { grid-template-columns: 1fr; }
+  
+}

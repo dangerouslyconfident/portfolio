@@ -1,0 +1,15 @@
+---
+import { SITE } from "../data/site";
+---
+
+<!-- Signature: the name forms from particles as you scroll in -->
+<section class="signature" aria-label="Signature">
+  <div class="sig">
+    <p class="sig__name" aria-hidden="true">{SITE.name}</p>
+  </div>
+  <p class="sig__line">{SITE.role} &nbsp;·&nbsp; {SITE.location}</p>
+</section>
+
+<script>
+  import "../scripts/signature";
+</script>

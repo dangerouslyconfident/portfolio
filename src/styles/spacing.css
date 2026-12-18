@@ -1,0 +1,39 @@
+/* ==========================================================================
+   Spacing rhythm: one set of gaps shared by every section
+   ========================================================================== */
+:root {
+  --space-section: clamp(4rem, 8vw, 6.5rem);  /* top/bottom of each section */
+  --space-head: clamp(2rem, 4vw, 3.5rem);     /* section header -> first block */
+  --space-block: clamp(2rem, 4vw, 3.5rem);    /* heading -> its content */
+}
+.section { padding-block: var(--space-section); }
+.section__head { margin-bottom: 0; }
+
+/* Header -> first block */
+.tabs,
+.about__grid,
+.me__lead,
+.skills__lead,
+.contact__title { margin-top: var(--space-head); }
+.about__grid { padding-block: 0; }
+
+/* Heading -> content */
+.bento,
+.contact__grid,
+.skills .skills__layout { margin-top: var(--space-block); }
+.skills__intro { margin-top: 1.25rem; }
+.tabs { margin-bottom: 0; }
+.work-layout { margin-top: 2rem; }
+
+/* Hero: even steps between eyebrow, headline, laptop and meta on small screens */
+@media (max-width: 1279px) {
+  .laptop { margin-block: -0.25rem 0; }
+}
+
+/* Contact -> signature and footer */
+.signature { padding-block: clamp(2rem, 5vw, 4rem) clamp(2rem, 4vw, 3rem); }
+
+/* Project pages use the same rhythm */
+.project { padding-block: clamp(2.5rem, 6vw, 4.5rem) var(--space-section); }
+.project__layout { margin-top: var(--space-head); }
+.project__next { margin-top: var(--space-section); }
