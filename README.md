@@ -1,6 +1,6 @@
 # portfolio
 
-My personal site: a retro-futurist, CRT-styled portfolio with liquid-glass panels, particle effects and a working terminal. Live at **[dangerouslyconfident.github.io/portfolio](https://dangerouslyconfident.github.io/portfolio/)**.
+My personal site: a retro-futurist, CRT-styled portfolio with liquid-glass panels, particle effects and a working terminal. Live at **[aakashk.is-a.dev](https://aakashk.is-a.dev)**.
 
 Built with **Astro** and **TypeScript**. Every page is pre-rendered to static HTML, and the only JavaScript shipped is the hand-written interactivity (about 13 KB gzipped, split per page). There is no UI framework and no CSS framework.
 
