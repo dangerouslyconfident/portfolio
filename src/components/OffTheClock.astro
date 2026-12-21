@@ -1,8 +1,18 @@
 ---
 import { GAMES, SITE } from "../data/site";
 import { pad2 } from "../lib/format";
+import { catLabel, getProjects, projectUrl } from "../lib/projects";
 
-const quick = ["help", "whoami", "neofetch", "games", "car", "study", "clear"];
+// The terminal is a small command line for the site itself; the facts about
+// me live in the cards around it, so the two never repeat each other.
+const quick = ["help", "projects", "contact", "theme", "ls", "clear"];
+const projects = (await getProjects()).map((p) => ({
+  slug: p.id,
+  title: p.data.title,
+  year: p.data.year,
+  cats: catLabel(p).toLowerCase(),
+  href: projectUrl(p),
+}));
 const gears = ["1", "2", "3", "4", "5", "R", "N"];
 ---
 
@@ -13,12 +23,12 @@ const gears = ["1", "2", "3", "4", "5", "R", "N"];
   </div>
 
   <p class="me__lead" data-split>
-    I'd rather <em>build it, break it</em> and understand it than take the ready-made answer.
+    What I get up to when I'm <em>not</em> writing code.
   </p>
 
   <div class="bento">
     <!-- Terminal -->
-    <article class="tile tile--term crt reveal" aria-label="Interactive terminal">
+    <article class="tile tile--term crt reveal" aria-label="Interactive terminal" data-projects={JSON.stringify(projects)}>
       <div class="term__bar" aria-hidden="true"><i></i><i></i><i></i><span>aakash@stealth16: ~</span></div>
       <div class="term__screen" data-native-scroll>
         <div class="term__out" aria-live="polite"></div>
@@ -78,7 +88,7 @@ const gears = ["1", "2", "3", "4", "5", "R", "N"];
           <text x="40" y="11">1</text><text x="40" y="149">2</text>
           <text x="100" y="11">3</text><text x="100" y="149">4</text>
           <text x="160" y="11">5</text><text x="160" y="149">R</text>
-          <g class="shifter__knob"><circle r="13"></circle></g>
+          <g class="shifter__knob"><circle class="shifter__grip" r="26"></circle><circle r="13"></circle></g>
         </svg>
         <div class="shifter__buttons" role="group" aria-label="Pick a gear">
           {gears.map((g) => <button type="button" data-gear={g} aria-pressed={g === "N" ? "true" : undefined}>{g}</button>)}
@@ -88,13 +98,14 @@ const gears = ["1", "2", "3", "4", "5", "R", "N"];
 
     <!-- Study -->
     <article class="tile tile--study glass reveal">
-      <p class="tile__label">Studying</p>
-      <h3 class="tile__title">CS &amp; AI</h3>
+      <p class="tile__label">Learning</p>
+      <h3 class="tile__title">How I learn</h3>
       <ul class="study__list">
-        <li><b>BSc Computer Science</b><span>BITS Pilani</span></li>
-        <li><b>Computer Science &amp; AI</b><span>Scaler School of Technology</span></li>
+        <li><b>Dry runs</b><span>trace it by hand before trusting it</span></li>
+        <li><b>Diagrams</b><span>see how the pieces fit first</span></li>
+        <li><b>Small steps</b><span>one working piece at a time</span></li>
       </ul>
-      <p class="tile__note">How I learn: dry runs, diagrams and one step at a time. Understand it, don't copy it.</p>
+      <p class="tile__note">Understand it, don't copy it.</p>
     </article>
 
     <!-- VFD clock -->

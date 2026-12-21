@@ -3,10 +3,10 @@ title: touchi
 order: 1
 year: 2026
 cats: [systems]
-tagline: Edge gestures for any Windows laptop with a precision touchpad, written in C++20.
+tagline: Edge gestures for any laptop touchpad, on Windows and now Linux, written in C++20.
 role: Design & development
-status: v0.2.0, installer and portable builds
-stack: ["C++20", "Win32", "Raw Input (HID)", "Direct2D", "DirectWrite", "Core Audio", "WMI", "DDC/CI", "CMake", "Inno Setup", "GitHub Actions"]
+status: v0.3.0, Windows installer and portable builds, Linux from source
+stack: ["C++20", "Win32", "Raw Input (HID)", "Direct2D", "DirectWrite", "Core Audio", "WMI", "DDC/CI", "evdev & uinput (Linux)", "CMake", "Inno Setup", "GitHub Actions"]
 skills: ["Systems programming", "Low-level input handling", "Multithreading", "Custom UI rendering", "Unit testing", "Release automation"]
 links:
   repo: https://github.com/dangerouslyconfident/touchi
@@ -35,6 +35,8 @@ gallery:
 touchi brings edge gestures to every Windows laptop with a precision touchpad. Slide a finger along an edge of the pad to change the volume or screen brightness, seek through a video, switch tabs, zoom or press any key combination you like. Premium laptops from Huawei and ASUS do this through their own drivers; touchi does it for any precision touchpad, as a single self-contained executable.
 
 It lives in the notification area, leaves normal pointing, clicks and two-finger gestures untouched, and ships as a per-user installer that needs no admin rights or as a portable zip.
+
+Version 0.3.0 adds Linux. There it runs as a background service set up in a text file: it reads the touchpad through evdev and presses keys on a virtual keyboard, so the desktop's own volume and brightness popups do the rest, on Wayland and X11 alike. Linux support is new and has so far been tested on a virtual touchpad in CI.
 
 ## Key features
 

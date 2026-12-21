@@ -4,8 +4,9 @@
 @media (pointer: fine) {
   html { cursor: url("../assets/cursor/arrow.svg") 0 0, default; }
   :is(a, button, label, summary, [role="button"], .chip, .tabs__tab, .contact__email,
-      .shifter__gate text, .theme-toggle, .work__link) {
+      .shifter__gate text, .shifter__knob, .theme-toggle, .work__link) {
     cursor: url("../assets/cursor/hand.svg") 5 0, pointer;
   }
+  .is-shifting, .is-shifting * { cursor: url("../assets/cursor/hand.svg") 5 0, grabbing; }
   :is(input, textarea, .term__screen) { cursor: text; }
 }

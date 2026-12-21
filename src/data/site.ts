@@ -22,7 +22,7 @@ export const CATEGORIES = {
 export type Category = keyof typeof CATEGORIES;
 export const CATEGORY_KEYS = Object.keys(CATEGORIES) as [Category, ...Category[]];
 
-/** Shared by the "Favourite games" tile and the terminal's `games` command. */
+/** Listed on the "Favourite games" tile. */
 export const GAMES = [
   "Metal Gear Solid V: The Phantom Pain",
   "Detroit : Become Human",

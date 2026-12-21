@@ -1,5 +1,5 @@
-/* Off the clock: a tiny interactive terminal. */
-import { GAMES } from "../data/site";
+/* Off the clock: a tiny interactive terminal that works as a command line for the site. */
+import { SITE } from "../data/site";
 import { pad2 } from "../lib/format";
 import { coarsePointer, onceVisible, reduceMotion } from "./env";
 
@@ -18,32 +18,78 @@ if (tile) {
   const kv = (k: string, v: string) => `<span class="key">${k}</span>${v}`;
   const dim = (s: string) => `<span class="dim">${s}</span>`;
 
-  const commands: Record<string, () => string[]> = {
-    help: () => [dim("available commands:"), "  whoami   rig   linux   games", "  gym      car   study   clear"],
-    whoami: () => ["Aakash Krishnasamy: CS student at BITS Pilani,", "developer and full-time tinkerer."],
+  const link = (href: string, text: string, external = false) =>
+    `<a href="${esc(href)}"${external ? ' target="_blank" rel="noopener"' : ""}>${esc(text)}</a>`;
+
+  // The cards around the terminal hold the personal facts; the terminal is a
+  // command line for the site itself, so nothing here repeats a card.
+  interface Entry { slug: string; title: string; year: number; cats: string; href: string }
+  const projects: Entry[] = JSON.parse(tile.dataset.projects ?? "[]");
+  const sections: Record<string, string> = {
+    work: "work", projects: "work", about: "about", toolkit: "skills", skills: "skills",
+    "off-the-clock": "me", me: "me", contact: "contact",
+  };
+
+  const go = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+  };
+  const find = (q: string) => {
+    const n = Number(q);
+    if (Number.isInteger(n) && n >= 1) return projects[n - 1];
+    const s = q.toLowerCase();
+    return projects.find((p) => p.slug === s || p.title.toLowerCase().startsWith(s));
+  };
+
+  const commands: Record<string, (args: string[]) => string[]> = {
+    help: () => [
+      dim("available commands:"),
+      "  projects   open &lt;n&gt;   contact   theme",
+      "  ls         cd &lt;dir&gt;   neofetch  whoami",
+      "  clear",
+    ],
+    whoami: () => ["aakash: developer, student and full-time tinkerer."],
     neofetch: () => [
       '<span class="hi">aakash</span>@<span class="hi">stealth16</span>',
       dim("----------------------"),
       kv("OS", "Arch Linux / Fedora"),
       kv("WM", "Hyprland (Wayland)"),
-      kv("CPU", "Intel Core Ultra 9 185H"),
-      kv("GPU", "RTX 4070 Laptop"),
-      kv("RAM", "32 GB DDR5"),
       kv("Dots", "hand-written, no prefab"),
+      kv("Theme", "phosphor turquoise"),
+      kv("Site", "Astro + TypeScript"),
     ],
-    rig: () => [
-      "MSI Stealth 16 A1VGG",
-      kv("CPU", "Core Ultra 9 185H"),
-      kv("GPU", "RTX 4070 Laptop"),
-      kv("RAM", "32 GB DDR5 · 1 TB SSD"),
-      dim("hobbies: undervolting, thermals, BIOS tweaks"),
+    projects: () => {
+      const width = Math.max(...projects.map((p) => p.title.length));
+      return [
+        ...projects.map(
+          (p, i) => `${pad2(i + 1)}  ${link(p.href, p.title)}${" ".repeat(width - p.title.length + 2)}${dim(`${p.cats} · ${p.year}`)}`,
+        ),
+        dim("open &lt;n&gt; to read one"),
+      ];
+    },
+    open: ([q]) => {
+      if (!q) return ["usage: open &lt;number or name&gt;"];
+      const p = find(q);
+      if (!p) return [`open: no project called ${esc(q)}`, dim("try projects")];
+      setTimeout(() => (location.href = p.href), 450);
+      return [`opening ${esc(p.title)}…`];
+    },
+    contact: () => [
+      kv("Mail", link(`mailto:${SITE.email}`, SITE.email)),
+      kv("Git", link(`https://github.com/${SITE.github}`, `github.com/${SITE.github}`, true)),
+      kv("In", link(`https://www.linkedin.com/in/${SITE.linkedin}/`, `linkedin.com/in/${SITE.linkedin}`, true)),
     ],
-    linux: () => ["Arch and Fedora, Hyprland on Wayland.", "Configs built from scratch. No borrowed dotfiles."],
-    games: () => [...GAMES.map((g, i) => `${pad2(i + 1)}  ${esc(g)}`), dim("into mechanics, world design and story")],
-    gym: () => ["3–4 days a week.", "Hypertrophy, strength progression, recomp."],
-    car: () => ["2007 Maruti Suzuki Alto. Manual.", dim("try the gear stick next door →")],
-    study: () => ["BSc Computer Science @ BITS Pilani", "CS & AI @ Scaler School of Technology"],
-    ls: () => ["projects/  skills/  dotfiles/  games/"],
+    theme: () => {
+      document.querySelector<HTMLButtonElement>(".theme-toggle")?.click();
+      return [`theme: ${document.documentElement.dataset.theme === "light" ? "light (printout)" : "dark (phosphor)"}`];
+    },
+    ls: () => ["work/  about/  toolkit/  off-the-clock/  contact/", dim("cd &lt;dir&gt; to jump there")],
+    cd: ([dir = "~"]) => {
+      const d = dir.replace(/\/$/, "").toLowerCase();
+      const id = d === "~" || d === ".." || d === "/" ? "top" : sections[d];
+      if (!id) return [`cd: ${esc(dir)}: no such directory`, dim("try ls")];
+      go(id);
+      return [];
+    },
     exit: () => ["there is no exit. scroll instead."],
   };
 
@@ -98,12 +144,13 @@ if (tile) {
     const cmd = raw.trim();
     echo(cmd);
     if (!cmd) return;
-    const name = cmd.split(/\s+/)[0]!.toLowerCase();
+    const [first = "", ...args] = cmd.split(/\s+/);
+    const name = first.toLowerCase();
     if (name === "clear") return void (out.innerHTML = "");
     if (name === "sudo") return print(["nice try."]);
     if (name === "snake") return void snake();
     const fn = commands[name];
-    print(fn ? fn() : [`command not found: ${esc(name)}`, dim("type help")]);
+    print(fn ? fn(args) : [`command not found: ${esc(name)}`, dim("type help")]);
   };
 
   form.addEventListener("submit", (e) => {
@@ -144,7 +191,7 @@ if (tile) {
         await wait(70 + Math.random() * 60);
       }
       await wait(250);
-      print(commands.neofetch!());
+      print(commands.neofetch!([]));
     }
     print(["", `${dim("type")} help ${dim("to look around")}`]);
   };

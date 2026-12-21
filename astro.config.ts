@@ -6,7 +6,7 @@ import projectSections from "./src/lib/project-sections";
 // GitHub Pages: the deploy workflow passes the origin and base path reported by
 // actions/configure-pages, so one build works both at github.io/portfolio and on a
 // custom domain served from the root. Locally the site runs from "/".
-const site = process.env.SITE_URL || "https://dangerouslyconfident.github.io";
+const site = process.env.SITE_URL || "https://aakashk.is-a.dev";
 const base = process.env.BASE_PATH || "/";
 
 export default defineConfig({

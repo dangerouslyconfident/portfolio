@@ -157,12 +157,17 @@
   fill: var(--muted);
   cursor: pointer;
 }
+/* Dragging the knob must not scroll the page (touch-action is ignored on shapes inside an SVG) */
+.shifter__gate { touch-action: none; }
 .shifter__knob circle {
   fill: var(--fg);
   stroke: var(--accent-2);
   stroke-width: 3;
   filter: drop-shadow(0 4px 6px rgb(0 0 0 / 0.3));
 }
+/* A larger, invisible target so the knob is easy to grab with a finger */
+.shifter__knob .shifter__grip { fill: transparent; stroke: none; filter: none; }
+.is-shifting .shifter__knob circle:not(.shifter__grip) { stroke: var(--accent); }
 .shifter__buttons { display: flex; gap: 0.25rem; }
 .shifter__buttons button {
   width: 1.8rem;
@@ -244,6 +249,8 @@
 .term__out .dim { color: var(--crt-dim); }
 .term__out .hi { color: #e8fff9; }
 .term__out .term__art { white-space: pre; }
+.term__out a { color: inherit; text-decoration: underline; text-decoration-color: var(--crt-dim); text-underline-offset: 3px; }
+.term__out a:hover, .term__out a:focus-visible { color: #e8fff9; text-decoration-color: currentColor; }
 .term__out .key { display: inline-block; width: 5.5ch; color: var(--crt-dim); }
 .term__form { display: flex; gap: 0.6ch; }
 .term__prompt { flex-shrink: 0; color: var(--crt-dim); }

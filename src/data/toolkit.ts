@@ -56,6 +56,11 @@ export const MODULES: Module[] = [
         repos: ["mernlabt1", "justanotherbudgetingapp", "midterm3project", "verycoolportfolio", "basictodoapp"],
       },
       {
+        name: "TypeScript",
+        note: "Strict TypeScript across this site, from the build-time content schemas to every client script.",
+        repos: ["portfolio"],
+      },
+      {
         name: "Python",
         note: "From a terminal fan game and an offline speech-to-text engine to an RL agent that plays Doom.",
         projects: ["doomray", "fluxdictate", "py-rng"],
@@ -69,7 +74,7 @@ export const MODULES: Module[] = [
       },
       {
         name: "C++",
-        note: "Native Windows tooling like touchi's touchpad gesture engine, plus gameplay programming in Unreal Engine.",
+        note: "Native tooling like touchi, a touchpad gesture engine for Windows and Linux, plus gameplay programming in Unreal Engine.",
         projects: ["touchi"],
       },
       { name: "C#", note: "Scripting gameplay and systems in Unity." },
@@ -101,6 +106,11 @@ export const MODULES: Module[] = [
         note: "Component-driven interfaces for FlowState, subtrack and FluxDictate.",
         projects: ["flowstate", "subtrack", "fluxdictate"],
         repos: ["mernlabt1", "midterm3project"],
+      },
+      {
+        name: "Astro",
+        note: "Builds this site: pre-rendered pages, typed content collections and only the JavaScript each page needs.",
+        repos: ["portfolio"],
       },
       { name: "Node.js & Express", note: "The API layer behind FlowState.", projects: ["flowstate"], repos: ["mernlabt1"] },
       {

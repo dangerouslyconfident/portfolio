@@ -31,6 +31,8 @@ interface Props {
 
 const { title = `${SITE.name} — ${SITE.role}`, description = SITE.description, home = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+// Link previews (WhatsApp, LinkedIn, Discord...) show public/og.png, a capture of the hero
+const ogImage = new URL(`${import.meta.env.BASE_URL.replace(/\/?$/, "/")}og.png`, Astro.site);
 const favicon = `data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='10' fill='%235ff5d2'/></svg>`;
 ---
 
@@ -48,7 +50,11 @@ const favicon = `data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' view
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={SITE.description} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" href={favicon} />
     {[serifFont, sansFont, pixelFont].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
