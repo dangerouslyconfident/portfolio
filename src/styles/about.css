@@ -22,3 +22,75 @@
   color: var(--muted);
   max-width: 46ch;
 }
+
+/* Experience: a dated log under the bio, ruled like the Work list */
+.xp { margin-top: var(--space-block); }
+
+.xp__label {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--ui);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.xp__list { list-style: none; margin: 0; padding: 0; }
+
+.xp__item {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr) auto;
+  grid-template-areas: "when main status";
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+  padding-block: clamp(1.25rem, 2.4vw, 1.75rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.xp__when,
+.xp__org,
+.xp__status {
+  font-family: var(--ui);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.xp__when { grid-area: when; }
+.xp__main { grid-area: main; }
+
+.xp__role {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.xp__org { margin-top: 0.35rem; }
+.xp__summary { margin-top: 0.75rem; max-width: 62ch; color: var(--muted); }
+
+.xp__status {
+  grid-area: status;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  color: var(--accent);
+}
+.xp__status::before {
+  content: "";
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 1px;
+  background: var(--accent);
+  box-shadow: var(--glow);
+}
+
+@media (max-width: 640px) {
+  .xp__item {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "when status" "main main";
+  }
+}

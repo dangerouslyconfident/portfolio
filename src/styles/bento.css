@@ -243,6 +243,7 @@
 .term__out { white-space: pre-wrap; word-break: break-word; }
 .term__out .dim { color: var(--crt-dim); }
 .term__out .hi { color: #e8fff9; }
+.term__out .term__art { white-space: pre; }
 .term__out .key { display: inline-block; width: 5.5ch; color: var(--crt-dim); }
 .term__form { display: flex; gap: 0.6ch; }
 .term__prompt { flex-shrink: 0; color: var(--crt-dim); }

@@ -78,3 +78,68 @@
   transition: transform 0.6s var(--ease);
 }
 :root:not([data-theme="light"]) .theme-toggle__dot { transform: rotate(180deg); }
+
+/* Phones: five links don't fit, so they fold into a menu button */
+.nav__toggle { display: none; }
+
+@media (max-width: 600px) {
+  .js .nav__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: auto;
+    min-height: 2.75rem;
+    padding: 0 0.9rem;
+    border: 1px solid var(--glass-border);
+    border-radius: var(--r);
+    background: transparent;
+    color: var(--fg);
+    font-family: var(--ui);
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: border-color 0.3s var(--ease);
+  }
+  .js .nav__toggle::before {
+    content: ">";
+    color: var(--accent);
+    transition: transform 0.3s var(--ease);
+  }
+  .js .nav.is-open .nav__toggle { border-color: var(--accent); }
+  .js .nav.is-open .nav__toggle::before { transform: rotate(90deg); }
+
+  /* The nav is itself a blurred panel, and a blur nested inside another blur
+     can't see the page behind it, so the menu gets a solid fill */
+  .js .nav__menu {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    right: 0;
+    padding: 0.25rem 1.1rem;
+    border: 1px solid var(--glass-border);
+    border-radius: var(--r-lg);
+    background: var(--bg);
+    box-shadow: var(--glass-shadow);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-0.4rem);
+    transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), visibility 0s 0.25s;
+  }
+  .js .nav.is-open .nav__menu {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
+  }
+  .js .nav__links {
+    flex-direction: column;
+    gap: 0;
+    margin: 0;
+    font-size: 0.875rem;
+  }
+  .js .nav__links li + li { border-top: 1px solid var(--line); }
+  .js .nav__links a { display: block; color: var(--fg); }
+  .js .nav__links a::after { content: none; }
+
+  /* Without JavaScript the links stay inline and scroll sideways */
+  html:not(.js) .nav__menu { min-width: 0; overflow-x: auto; }
+}

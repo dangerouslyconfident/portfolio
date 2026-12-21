@@ -7,18 +7,31 @@ interface Props {
 const { home } = Astro.props;
 // On the home page the links scroll in place; elsewhere they lead back to it
 const to = (id: string) => (home ? `#${id}` : `${url()}#${id}`);
+const links = [
+  ["work", "Work"],
+  ["about", "About"],
+  ["skills", "Toolkit"],
+  ["me", "Off the clock"],
+  ["contact", "Contact"],
+] as const;
 ---
 
 <header class="nav glass">
   <a href={home ? "#top" : url()} class="nav__mark" aria-label="Home">AK</a>
-  <nav aria-label="Primary">
+  <nav aria-label="Primary" id="nav-menu" class="nav__menu">
     <ul class="nav__links">
-      <li><a href={to("work")}>Work</a></li>
-      <li><a href={to("about")}>About</a></li>
-      <li><a href={to("contact")}>Contact</a></li>
+      {links.map(([id, label]) => <li><a href={to(id)}>{label}</a></li>)}
     </ul>
   </nav>
+  <!-- Phones: the links fold into a menu (see nav.css) -->
+  <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+    Menu
+  </button>
   <button class="theme-toggle glass" type="button" aria-label="Toggle dark mode">
     <span class="theme-toggle__dot"></span>
   </button>
 </header>
+
+<script>
+  import "../scripts/nav-menu";
+</script>

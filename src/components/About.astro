@@ -1,3 +1,7 @@
+---
+import { EXPERIENCE } from "../data/experience";
+---
+
 <section class="section about" id="about" aria-labelledby="about-title">
   <div class="section__head reveal">
     <h2 id="about-title" class="section__label">About</h2>
@@ -5,19 +9,42 @@
 
   <div class="about__grid">
     <p class="about__lead" data-split>
-      I learn by building — <em>one small, useful thing</em> at a time.
+      If I can <em>build it myself</em>, I usually do.
     </p>
     <div class="about__body reveal">
       <p>
-        I'm a developer from Bengaluru who started shipping projects on GitHub in 2024. Since then
-        I've built browser extensions, full-stack MERN apps, an offline speech-to-text engine and
-        a shell from scratch — plus games in Unity and Unreal, mobile apps in Flutter and
-        environments for reinforcement learning.
+        I'm a developer from Bengaluru. I study computer science at BITS Pilani, and CS &amp; AI
+        at Scaler School of Technology.
       </p>
       <p>
-        Right now I'm going deeper into Java and Spring Boot, and still looking for the next
-        thing that's worth building.
+        Most of what I know comes from making things and fixing them when they break. I put my
+        first project on GitHub in 2024. Since then I've written a shell from scratch, an offline
+        speech-to-text engine, a few games, and touchi, which adds edge gestures to laptop
+        touchpads.
       </p>
+      <p>Lately I've been doing freelance web work and getting deeper into Java and Spring Boot.</p>
     </div>
+  </div>
+
+  <div class="xp reveal">
+    <h3 class="xp__label">Experience</h3>
+    <ol class="xp__list">
+      {
+        EXPERIENCE.map((x) => (
+          <li class="xp__item">
+            <span class="xp__when">{x.when}</span>
+            <div class="xp__main">
+              <h4 class="xp__role">{x.role}</h4>
+              <p class="xp__org">
+                {x.org}
+                {x.place && <span> · {x.place}</span>}
+              </p>
+              <p class="xp__summary">{x.summary}</p>
+            </div>
+            {x.status && <span class="xp__status">{x.status}</span>}
+          </li>
+        ))
+      }
+    </ol>
   </div>
 </section>

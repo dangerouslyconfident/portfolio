@@ -52,6 +52,47 @@ if (tile) {
     screen.scrollTop = screen.scrollHeight;
   };
   const echo = (cmd: string) => print([`${dim("aakash@stealth16:~$")} ${esc(cmd)}`]);
+  const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+  // Hidden command (not in help): rain over a perimeter fence, a searchlight
+  // sweeping the yard, and a familiar line. 30 columns wide so it fits phones.
+  const NIGHT = [
+    " '    ,    '    ,    '    ,",
+    "    _|_  '    ,    '    ,    '",
+    " ' |[*]|=-.._    ,    '    ,",
+    "   |___|  '  ``-.._  '    ,",
+    " ,  |X|    ,    '  ``-._   '",
+    "    |X|  '    ,    '    `\\  ,",
+    " '  |X|    ,    '    , .::::.",
+    " ___|X|_______________::::::::",
+    " /\\/\\/\\/\\/\\/\\/\\/\\/\\/\\/\\/\\/\\/\\/",
+    " \\/\\/\\/\\/\\/\\/\\/\\/\\/\\/\\/\\/\\/\\/\\",
+  ];
+  const LINE = "Kept you waiting, huh?";
+  let busy = false;
+
+  const snake = async () => {
+    const art = NIGHT.map((l) => `<span class="term__art">${esc(l)}</span>`);
+    if (reduceMotion) return print([...art, "", `<span class="hi">${LINE}</span>`]);
+    busy = true;
+    for (const l of art) {
+      print([l]);
+      await wait(45);
+    }
+    await wait(350);
+    print([""]);
+    const said = document.createElement("span");
+    said.className = "hi";
+    const row = document.createElement("div");
+    row.append(said);
+    out.append(row);
+    for (const ch of LINE) {
+      said.textContent += ch;
+      screen.scrollTop = screen.scrollHeight;
+      await wait(ch === "," ? 260 : 55);
+    }
+    busy = false;
+  };
 
   const run = (raw: string) => {
     const cmd = raw.trim();
@@ -60,12 +101,14 @@ if (tile) {
     const name = cmd.split(/\s+/)[0]!.toLowerCase();
     if (name === "clear") return void (out.innerHTML = "");
     if (name === "sudo") return print(["nice try."]);
+    if (name === "snake") return void snake();
     const fn = commands[name];
     print(fn ? fn() : [`command not found: ${esc(name)}`, dim("type help")]);
   };
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
+    if (busy) return;
     if (input.value.trim()) history.push(input.value);
     hIndex = history.length;
     run(input.value);
@@ -89,7 +132,6 @@ if (tile) {
   );
 
   // Boot: type "neofetch" once the terminal scrolls into view
-  const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
   const boot = async () => {
     if (reduceMotion) {
       run("neofetch");
