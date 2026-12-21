@@ -10,6 +10,20 @@ skills: ["Game design", "Probability systems", "State management", "Save / load 
 links:
   repo: https://github.com/dangerouslyconfident/py-rng
 tone: "linear-gradient(120deg, #4f8f80, #020b09)"
+cover:
+  src: ../../assets/projects/py-rng/mainmenu.png
+  alt: "py-rng's main menu in the terminal, with an ASCII-art title above the list of actions"
+  position: 50% 0%
+gallery:
+  - src: ../../assets/projects/py-rng/roll.png
+    caption: "A roll, with the weather changing mid-run"
+    position: 50% 0%
+  - src: ../../assets/projects/py-rng/inventory.png
+    caption: "The inventory, with a count for every rarity"
+    position: 50% 0%
+  - src: ../../assets/projects/py-rng/inv3.png
+    caption: "Rarer tiers further down the inventory"
+    position: 50% 0%
 ---
 
 ## Overview

@@ -12,6 +12,17 @@ skills: ["Browser extension development", "LLM integration", "Prompt design", "R
 links:
   repo: https://github.com/dangerouslyconfident/interYT
 tone: "radial-gradient(circle at 40% 60%, #a8ffe9, #0b5446 80%)"
+cover:
+  src: ../../assets/projects/interyt/popup-tabs.png
+  alt: "interYT's popup, showing its Q&A, Comments and Tools tabs"
+  position: 50% 0%
+gallery:
+  - src: ../../assets/projects/interyt/qa.png
+    caption: "Ask a question about the video's transcript"
+  - src: ../../assets/projects/interyt/tools.png
+    caption: "Summaries, related videos, export and sharing"
+  - src: ../../assets/projects/interyt/comments.png
+    caption: "Fetch and summarise the top comments"
 ---
 
 ## Overview

@@ -10,6 +10,9 @@ skills: ["Speech recognition", "Real-time streaming", "Voice activity detection"
 links:
   repo: https://github.com/dangerouslyconfident/devforge
 tone: "linear-gradient(160deg, #8fd9c6, #061e1a)"
+cover:
+  src: ../../assets/projects/fluxdictate/live-dictation.png
+  alt: "FluxDictate's live dictation screen, waiting for speech"
 ---
 
 ## Overview

@@ -11,6 +11,20 @@ skills: ["Full-stack architecture", "REST API design", "Authentication & securit
 links:
   repo: https://github.com/dangerouslyconfident/flowState
 tone: "radial-gradient(circle at 30% 30%, #5ff5d2, #031311 75%)"
+cover:
+  src: ../../assets/projects/flowstate/dashboard.png
+  alt: "FlowState's dashboard: today's focus stats, the next tasks and an AI suggestion panel"
+  position: 50% 0%
+gallery:
+  - src: ../../assets/projects/flowstate/tasks.png
+    caption: "Tasks sorted into an Eisenhower matrix"
+    position: 50% 0%
+  - src: ../../assets/projects/flowstate/focus.png
+    caption: "The focus timer, with soundscapes and a linked task"
+    position: 50% 0%
+  - src: ../../assets/projects/flowstate/analytics.png
+    caption: "Analytics: streak, focus time and daily quota"
+    position: 50% 0%
 ---
 
 ## Overview

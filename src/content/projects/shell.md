@@ -11,6 +11,16 @@ skills: ["Systems programming", "Parsing & tokenisation", "Process management", 
 links:
   repo: https://github.com/dangerouslyconfident/ccbuildyourownshell
 tone: "radial-gradient(circle at 70% 35%, #1aa88f, #02100e 70%)"
+cover:
+  src: ../../assets/projects/shell/session.png
+  alt: "A session in the Java shell: echo with quotes, type, pwd, cd and error messages"
+gallery:
+  - src: ../../assets/projects/shell/quoting.png
+    caption: "Single quotes, double quotes and backslash escapes"
+  - src: ../../assets/projects/shell/builtins.png
+    caption: "type: builtins first, then a search of PATH"
+  - src: ../../assets/projects/shell/errors.png
+    caption: "Errors, output redirected to a file, and cd .."
 ---
 
 ## Overview
