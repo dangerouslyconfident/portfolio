@@ -2,6 +2,9 @@
 dist/
 .astro/
 
+# built from resume/resume.typ (npm run resume, and in CI)
+public/resume.pdf
+
 # dependencies
 node_modules/
 

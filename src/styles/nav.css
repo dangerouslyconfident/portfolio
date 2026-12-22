@@ -80,11 +80,11 @@
 }
 :root:not([data-theme="light"]) .theme-toggle__dot { transform: rotate(180deg); }
 
-/* Phones and small tablets: the six links need about 650px on one line,
-   so below 700px they fold into a menu button */
+/* Phones and small tablets: the links (seven once there are notes) need about
+   720px on one line, so at 760px and below they fold into a menu button */
 .nav__toggle { display: none; }
 
-@media (max-width: 700px) {
+@media (max-width: 760px) {
   .js .nav__toggle {
     display: inline-flex;
     align-items: center;

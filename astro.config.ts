@@ -16,6 +16,9 @@ export default defineConfig({
   // Project pages are fetched the moment a link is hovered, so they open instantly
   prefetch: { prefetchAll: false, defaultStrategy: "hover" },
   markdown: {
+    // Code in notes is coloured through CSS variables (see notes.css), so it
+    // follows the phosphor palette in both themes
+    shikiConfig: { theme: "css-variables" },
     // Project write-ups become the sectioned layout of the project page.
     // Quotes are left exactly as written.
     processor: satteri({

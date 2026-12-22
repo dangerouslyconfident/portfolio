@@ -1,0 +1,190 @@
+/* ==========================================================================
+   Notes: the list at /notes/ and each note's page
+   ========================================================================== */
+.notes,
+.note { padding-block: clamp(2.5rem, 6vw, 4.5rem) var(--space-section); }
+
+/* --- The list --- */
+.notes__list { margin-top: var(--space-head); padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.notes__list li { border-bottom: 1px solid var(--line); }
+
+.notes__link {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.5rem 1.5rem;
+  margin-inline: -1.25rem;
+  padding: clamp(1.25rem, 2.4vw, 1.75rem) 1.25rem;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  transition: background-color 0.4s var(--ease), border-color 0.4s var(--ease), box-shadow 0.4s var(--ease);
+}
+.notes__link:hover {
+  background: var(--glass-bg);
+  border-color: var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-hi), var(--glass-shadow);
+}
+.notes__date,
+.notes__time {
+  font-family: var(--ui);
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.notes__main { display: grid; gap: 0.45rem; }
+.notes__title {
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  transition: transform 0.5s var(--ease);
+}
+.notes__link:hover .notes__title { transform: translateX(0.5rem); }
+.notes__summary { max-width: 60ch; font-size: 0.9375rem; line-height: 1.6; color: var(--muted); }
+
+.notes__draft {
+  display: inline-block;
+  margin-left: 0.6rem;
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--r);
+  font-family: var(--ui);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  vertical-align: middle;
+  color: var(--accent);
+}
+
+@media (max-width: 640px) {
+  .notes__link { grid-template-columns: minmax(0, 1fr) auto; }
+  .notes__main { grid-column: 1 / -1; grid-row: 2; }
+}
+
+/* --- A note --- */
+.note__title {
+  max-width: 18ch;
+  margin-top: 1rem;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 7vw, 5.5rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.note .project__tagline { max-width: 52ch; }
+
+/* The write-up itself: plain Markdown, set for reading */
+.prose {
+  max-width: 68ch;
+  margin-top: var(--space-head);
+  padding-top: var(--space-block);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+.prose > * + * { margin-top: 1.15em; }
+.prose h2 {
+  margin-top: 2.2em;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 3vw, 2.3rem);
+  line-height: 1.15;
+  color: var(--fg);
+}
+.prose h3 {
+  margin-top: 1.9em;
+  font-family: var(--ui);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--fg);
+}
+.prose h2 + *,
+.prose h3 + * { margin-top: 0.7em; }
+.prose strong { font-weight: 500; color: var(--fg); }
+.prose a {
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.2em;
+  transition: color 0.3s var(--ease);
+}
+.prose a:hover { color: var(--accent); }
+.prose ul,
+.prose ol { display: grid; gap: 0.4em; padding-left: 1.3em; }
+.prose ul { list-style: square; }
+.prose ol { list-style: decimal; }
+.prose li::marker { color: var(--accent); }
+.prose blockquote {
+  margin-inline: 0;
+  padding: 0.2em 0 0.2em 1.2em;
+  border-left: 2px solid var(--accent);
+  color: var(--fg);
+  font-style: italic;
+}
+.prose code {
+  padding: 0.05em 0.35em;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  font-family: var(--ui);
+  font-size: 0.85em;
+  color: var(--accent);
+}
+.prose pre {
+  overflow-x: auto;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+/* Syntax colours for Shiki's css-variables theme, drawn from the palette */
+.prose {
+  --astro-code-background: color-mix(in srgb, var(--bg) 70%, #000);
+  --astro-code-foreground: var(--fg);
+  --astro-code-token-keyword: var(--accent);
+  --astro-code-token-string: var(--accent-2);
+  --astro-code-token-string-expression: var(--accent-2);
+  --astro-code-token-constant: color-mix(in srgb, var(--accent) 55%, var(--fg));
+  --astro-code-token-function: color-mix(in srgb, var(--fg) 75%, var(--accent));
+  --astro-code-token-parameter: var(--fg);
+  --astro-code-token-punctuation: var(--muted);
+  --astro-code-token-comment: var(--muted);
+  --astro-code-token-link: var(--accent);
+}
+[data-theme="light"] .prose { --astro-code-background: color-mix(in srgb, var(--bg) 60%, #fff); }
+.prose pre code { padding: 0; border: 0; font-size: inherit; color: var(--fg); }
+.prose img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--r-lg); }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin-block: 2.5em; }
+
+/* Older / newer */
+.note__more {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 2rem;
+  margin-top: var(--space-section);
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+.note__step small {
+  font-size: 0.8125rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.note__step strong {
+  display: block;
+  margin-top: 0.5rem;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+  line-height: 1.1;
+  transition: color 0.3s var(--ease);
+}
+.note__step:hover strong { color: var(--accent); }
+.note__step--newer { grid-column: 2; text-align: right; }
+@media (max-width: 640px) {
+  .note__more { grid-template-columns: minmax(0, 1fr); }
+  .note__step--newer { grid-column: auto; text-align: left; }
+}

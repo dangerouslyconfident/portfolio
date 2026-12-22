@@ -13,7 +13,7 @@ const { project: p, index, total } = Astro.props;
 const { stack } = p.data;
 ---
 
-<a class="work-card__link" href={projectUrl(p)} tabindex="-1">
+<a class="work-card__link" href={projectUrl(p)} tabindex="-1" data-cover={p.data.cover ? "" : undefined}>
   <Shot tone={p.data.tone} image={p.data.thumb ?? p.data.cover} alt={p.data.title} widths={[480, 840]} sizes="(max-width: 960px) 90vw, 440px" />
   <div class="work-card__body">
     <div class="work-card__top"><span>{catLabel(p)} · {p.data.year}</span><span>{pad2(index + 1)} / {pad2(total)}</span></div>

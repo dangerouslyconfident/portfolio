@@ -20,19 +20,24 @@ import "../styles/global.css";
 
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
+import Palette from "../components/Palette.astro";
 import { SITE } from "../data/site";
+import { feedUrl, getNotes } from "../lib/notes";
 
 interface Props {
   title?: string;
   description?: string;
   /** The home page links to its own sections; other pages link back to them. */
   home?: boolean;
+  /** For the 404 page: no canonical URL, and kept out of search results */
+  noindex?: boolean;
 }
 
-const { title = `${SITE.name} — ${SITE.role}`, description = SITE.description, home = false } = Astro.props;
+const { title = `${SITE.name} — ${SITE.role}`, description = SITE.description, home = false, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // Link previews (WhatsApp, LinkedIn, Discord...) show public/og.png, a capture of the hero
 const ogImage = new URL(`${import.meta.env.BASE_URL.replace(/\/?$/, "/")}og.png`, Astro.site);
+const hasNotes = (await getNotes()).length > 0;
 const favicon = `data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='10' fill='%235ff5d2'/></svg>`;
 ---
 
@@ -40,16 +45,19 @@ const favicon = `data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' view
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <!-- Page transitions opt-in (see transitions.css). Inlined first thing: in the
+         bundled stylesheet Chrome sometimes reads it too late and skips the transition. -->
+    <style is:inline>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta name="theme-color" content="#e6f0ec" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#031311" media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    {!noindex && <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -58,11 +66,38 @@ const favicon = `data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' view
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" href={favicon} />
     {[serifFont, sansFont, pixelFont].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+    {hasNotes && <link rel="alternate" type="application/rss+xml" title={`${SITE.name}: notes`} href={feedUrl()} />}
     <link rel="sitemap" href={`${import.meta.env.BASE_URL.replace(/\/?$/, "/")}sitemap-index.xml`} />
     <script is:inline>
       // Apply the saved theme before paint to avoid a flash
       document.documentElement.classList.add("js");
       document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";
+    </script>
+    <script is:inline>
+      // Page transitions (see transitions.css). Leaving the home page for a project,
+      // the preview card's screenshot is named "project-shot" so it grows into that
+      // project's cover; coming back, the cover shrinks into the card if the card
+      // still shows that project. This runs in <head> so it's ready for the new
+      // page's first frame.
+      (() => {
+        const cardShot = (href) => {
+          const link = href && document.querySelector(".work-card__link[data-cover]");
+          return link && new URL(link.href).pathname === new URL(href).pathname ? link.querySelector(".shot") : null;
+        };
+        const name = (el, vt) => {
+          if (!el) return;
+          el.style.viewTransitionName = "project-shot";
+          vt.finished.finally(() => (el.style.viewTransitionName = ""));
+        };
+        addEventListener("pageswap", (e) => {
+          if (e.viewTransition) name(cardShot(e.activation?.entry?.url), e.viewTransition);
+        });
+        addEventListener("pagereveal", (e) => {
+          if (!e.viewTransition) return;
+          document.documentElement.classList.add("vt");
+          name(cardShot(window.navigation?.activation?.from?.url), e.viewTransition);
+        });
+      })();
     </script>
   </head>
   <body>
@@ -77,6 +112,8 @@ const favicon = `data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' view
     </main>
 
     <Footer />
+
+    <Palette home={home} />
 
     <script>
       import "../scripts/theme";

@@ -1,0 +1,62 @@
+---
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import { SITE } from "../../data/site";
+import { formatDate, getNotes, notesUrl, noteUrl, readingTime, type Note } from "../../lib/notes";
+
+export async function getStaticPaths() {
+  const notes = await getNotes();
+  // Newest first, so the next note along is the older one
+  return notes.map((note, i) => ({
+    params: { slug: note.id },
+    props: { note, newer: notes[i - 1], older: notes[i + 1] },
+  }));
+}
+
+interface Props {
+  note: Note;
+  newer?: Note | undefined;
+  older?: Note | undefined;
+}
+
+const { note, newer, older } = Astro.props;
+const { Content } = await render(note);
+const d = note.data;
+---
+
+<Base title={`${d.title} — ${SITE.name}`} description={d.summary}>
+  <article class="note" id="top">
+    <a class="project__back glass reveal" href={notesUrl()}><span aria-hidden="true">←</span> All notes</a>
+    <p class="project__eyebrow reveal">
+      <time datetime={d.date.toISOString().slice(0, 10)}>{formatDate(d.date)}</time>
+      <span>{readingTime(note)} min read</span>
+      {d.tags.map((t) => <span>{t}</span>)}
+      {d.draft && <span class="notes__draft">Draft</span>}
+    </p>
+    <h1 class="note__title" data-split>{d.title}</h1>
+    <p class="project__tagline reveal">{d.summary}</p>
+
+    <div class="prose reveal">
+      <Content />
+    </div>
+
+    {
+      (newer || older) && (
+        <nav class="note__more" aria-label="More notes">
+          {older && (
+            <a class="note__step reveal" href={noteUrl(older)}>
+              <small>Older</small>
+              <strong>{older.data.title}</strong>
+            </a>
+          )}
+          {newer && (
+            <a class="note__step note__step--newer reveal" href={noteUrl(newer)}>
+              <small>Newer</small>
+              <strong>{newer.data.title}</strong>
+            </a>
+          )}
+        </nav>
+      )
+    }
+  </article>
+</Base>

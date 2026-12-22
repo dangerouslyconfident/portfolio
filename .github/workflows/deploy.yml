@@ -2,10 +2,14 @@ name: Deploy to GitHub Pages
 
 # Builds the Astro site and publishes it to GitHub Pages on every push to main.
 # Requires Settings > Pages > Build and deployment > Source: "GitHub Actions".
+# Once a week it also rebuilds just to check that every link still works,
+# without deploying; if one has broken, the run fails and GitHub emails you.
 
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "23 3 * * 1" # Mondays, 08:53 in India
   workflow_dispatch:
 
 permissions:
@@ -36,18 +40,47 @@ jobs:
 
       - run: npm ci
 
+      # The resume is written in Typst (resume/resume.typ) and compiled on every
+      # build, so the PDF on the site always matches its source
+      - name: Build resume PDF
+        env:
+          TYPST_VERSION: v0.15.1
+        run: |
+          curl -sSfL "https://github.com/typst/typst/releases/download/$TYPST_VERSION/typst-x86_64-unknown-linux-musl.tar.xz" \
+            | tar -xJ -C "$RUNNER_TEMP" --strip-components=1 typst-x86_64-unknown-linux-musl/typst
+          "$RUNNER_TEMP/typst" compile resume/resume.typ public/resume.pdf
+
       - name: Type-check and build
         run: npm run build
         env:
           SITE_URL: ${{ steps.pages.outputs.origin }}
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
 
+      # A link to a page, file or section of this site that doesn't exist is a
+      # bug here, so it stops the deploy
+      - name: Check links within the site
+        run: npm run check:links
+        env:
+          SITE_URL: ${{ steps.pages.outputs.origin }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+
+      # Other sites can be down for a while, so on a push this only reports (look
+      # for the warning and the list in the run summary). The weekly run fails.
+      - name: Check links to other sites
+        run: npm run check:links -- --external
+        env:
+          SITE_URL: ${{ steps.pages.outputs.origin }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        continue-on-error: ${{ github.event_name != 'schedule' }}
+
       - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'schedule'
         with:
           path: dist
 
   deploy:
     needs: build
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

@@ -9,6 +9,8 @@
     "build": "astro check && astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "resume": "typst compile resume/resume.typ public/resume.pdf",
+    "check:links": "node tools/check-links.mjs",
     "astro": "astro"
   },
   "dependencies": {

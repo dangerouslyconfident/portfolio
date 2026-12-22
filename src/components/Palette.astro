@@ -1,0 +1,110 @@
+---
+/*
+  Command palette: Ctrl+K (or Cmd+K, or "/") opens a search box that jumps to any
+  section, project or note, or runs a small action. The options are rendered here at
+  build time; src/scripts/palette.ts only filters and activates them.
+*/
+import { SITE } from "../data/site";
+import { url } from "../lib/paths";
+import { getProjects, projectUrl, catLabel } from "../lib/projects";
+import { getNotes, notesUrl, noteUrl, formatDate } from "../lib/notes";
+
+interface Props {
+  home: boolean;
+}
+const { home } = Astro.props;
+
+interface Option {
+  title: string;
+  sub?: string;
+  kind: string;
+  href?: string;
+  external?: boolean;
+  action?: "copy-email" | "theme";
+  /** Extra words to match on, beyond the title and subtitle */
+  keys?: string;
+}
+
+const to = (id: string) => (home ? `#${id}` : `${url()}#${id}`);
+const projects = await getProjects();
+const notes = await getNotes();
+
+const options: Option[] = [
+  ...(home ? [] : [{ title: "Home", kind: "Page", href: url(), keys: "top start index" }]),
+  { title: "Work", sub: "Selected projects", kind: "Section", href: to("work"), keys: "projects portfolio" },
+  { title: "About", sub: "Who I am and what I've done", kind: "Section", href: to("about"), keys: "experience bio education" },
+  { title: "Toolkit", sub: "Languages, frameworks and tools", kind: "Section", href: to("skills"), keys: "skills stack tech" },
+  { title: "Off the clock", sub: "The rig, games, training, the car and the terminal", kind: "Section", href: to("me"), keys: "hobbies terminal games rig laptop gym car me" },
+  { title: "Contact", sub: "Email, GitHub and LinkedIn", kind: "Section", href: to("contact"), keys: "email hire message talk" },
+  ...projects.map((p) => ({
+    title: p.data.title,
+    sub: p.data.tagline,
+    kind: "Project",
+    href: projectUrl(p),
+    keys: `${catLabel(p)} ${p.data.year} ${p.data.stack.join(" ")}`,
+  })),
+  ...(notes.length ? [{ title: "All notes", sub: `${notes.length} ${notes.length === 1 ? "note" : "notes"}`, kind: "Page", href: notesUrl(), keys: "blog writing posts" }] : []),
+  ...notes.map((n) => ({
+    title: n.data.title,
+    sub: `${formatDate(n.data.date)} · ${n.data.summary}`,
+    kind: "Note",
+    href: noteUrl(n),
+    keys: `${n.data.tags.join(" ")} blog writing`,
+  })),
+  { title: "Resume", sub: "One page, PDF", kind: "File", href: url(SITE.resume), external: true, keys: "cv pdf download" },
+  { title: "Copy email address", sub: SITE.email, kind: "Action", action: "copy-email", keys: "mail contact clipboard" },
+  { title: "Switch theme", sub: "Dark phosphor or light printout", kind: "Action", action: "theme", keys: "dark light mode colour color" },
+  { title: "GitHub", sub: `github.com/${SITE.github}`, kind: "Link", href: `https://github.com/${SITE.github}`, external: true, keys: "code repos source" },
+  { title: "LinkedIn", sub: `in/${SITE.linkedin}`, kind: "Link", href: `https://www.linkedin.com/in/${SITE.linkedin}/`, external: true, keys: "profile" },
+];
+
+const search = (o: Option) => [o.title, o.sub, o.kind, o.keys].filter(Boolean).join(" ").toLowerCase();
+---
+
+<dialog class="palette" aria-label="Jump to" data-email={SITE.email}>
+  <div class="palette__box">
+    <div class="palette__bar">
+      <span class="palette__prompt" aria-hidden="true">&gt;</span>
+      <input
+        class="palette__input"
+        type="text"
+        role="combobox"
+        aria-label="Jump to a section, project or note"
+        aria-expanded="true"
+        aria-controls="palette-list"
+        aria-autocomplete="list"
+        placeholder="Search the site…"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <button class="palette__esc" type="button" aria-label="Close">esc</button>
+    </div>
+    <ul class="palette__list" id="palette-list" role="listbox" aria-label="Results" data-native-scroll>
+      {
+        options.map((o, i) => (
+          <li
+            class="palette__item"
+            id={`palette-${i}`}
+            role="option"
+            aria-selected="false"
+            data-search={search(o)}
+            data-href={o.href}
+            data-external={o.external ? "" : undefined}
+            data-action={o.action}
+          >
+            <span class="palette__title">{o.title}</span>
+            {o.sub && <span class="palette__sub">{o.sub}</span>}
+            <span class="palette__kind">{o.kind}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="palette__empty" hidden>No matches. Try a project name or "resume".</p>
+    <p class="palette__foot" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></p>
+    <span class="sr-only palette__status" role="status" aria-live="polite"></span>
+  </div>
+</dialog>
+
+<script>
+  import "../scripts/palette";
+</script>

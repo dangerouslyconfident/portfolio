@@ -1,6 +1,7 @@
 ---
 import { SITE } from "../data/site";
 import { url } from "../lib/paths";
+import { getNotes, notesUrl } from "../lib/notes";
 
 interface Props {
   home: boolean;
@@ -15,6 +16,9 @@ const links = [
   ["me", "Off the clock"],
   ["contact", "Contact"],
 ] as const;
+// Notes get a link once the first one is published
+const hasNotes = (await getNotes()).length > 0;
+const onNotes = Astro.url.pathname.startsWith(notesUrl());
 ---
 
 <header class="nav glass">
@@ -22,6 +26,7 @@ const links = [
   <nav aria-label="Primary" id="nav-menu" class="nav__menu">
     <ul class="nav__links">
       {links.map(([id, label]) => <li><a href={to(id)}>{label}</a></li>)}
+      {hasNotes && <li><a href={notesUrl()} aria-current={onNotes ? "page" : undefined}>Notes</a></li>}
       <li><a href={url(SITE.resume)} target="_blank" rel="noopener">Resume <span aria-hidden="true">↗</span></a></li>
     </ul>
   </nav>

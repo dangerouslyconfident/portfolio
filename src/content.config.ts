@@ -49,4 +49,23 @@ const projects = defineCollection({
     }),
 });
 
-export const collections = { projects };
+/*
+  One Markdown file per note in src/content/notes/, named like the URL it gets
+  (how-touchi-works.md -> /notes/how-touchi-works/). Files starting with "_" are
+  skipped, so _template.md is never published. Drafts show up in `npm run dev`
+  but are left out of the built site.
+*/
+const notes = defineCollection({
+  loader: glob({ pattern: "**/[^_]*.md", base: "./src/content/notes" }),
+  schema: z.object({
+    title: z.string(),
+    /** Publication date, e.g. 2026-12-22 */
+    date: z.coerce.date(),
+    /** One or two sentences for the list of notes, link previews and the feed */
+    summary: z.string(),
+    tags: z.array(z.string()).default([]),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { projects, notes };

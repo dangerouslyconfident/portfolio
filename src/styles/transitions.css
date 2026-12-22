@@ -1,0 +1,27 @@
+/* ==========================================================================
+   Page transitions
+   Moving between pages cross-fades, and a project's screenshot grows from the
+   preview card on the home page into the project page's cover (and from one
+   cover into the next). Browsers without cross-document view transitions load
+   pages as before. The opt-in itself (@view-transition) is inlined at the top
+   of <head> in Base.astro, and the names are handed out by the script there.
+   ========================================================================== */
+
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 0.3s; }
+
+.project__cover .shot { view-transition-name: project-shot; }
+
+::view-transition-group(project-shot) {
+  animation-duration: 0.55s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+::view-transition-old(project-shot),
+::view-transition-new(project-shot) {
+  height: 100%;
+  object-fit: cover;
+  animation-duration: 0.55s;
+}
+
+/* The cover normally fades in on scroll; after a transition it's already there */
+.vt .project__cover.reveal { opacity: 1; transform: none; transition: none; }
