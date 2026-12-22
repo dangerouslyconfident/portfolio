@@ -33,6 +33,7 @@
 .nav__links a,
 .footer a {
   position: relative;
+  white-space: nowrap;
   color: var(--muted);
   transition: color 0.3s var(--ease);
 }
@@ -79,10 +80,11 @@
 }
 :root:not([data-theme="light"]) .theme-toggle__dot { transform: rotate(180deg); }
 
-/* Phones: five links don't fit, so they fold into a menu button */
+/* Phones and small tablets: the six links need about 650px on one line,
+   so below 700px they fold into a menu button */
 .nav__toggle { display: none; }
 
-@media (max-width: 600px) {
+@media (max-width: 700px) {
   .js .nav__toggle {
     display: inline-flex;
     align-items: center;

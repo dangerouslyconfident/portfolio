@@ -22,7 +22,7 @@ if (nav && toggle) {
     }
   });
   // Growing past phone width brings the inline links back
-  matchMedia("(min-width: 601px)").addEventListener("change", (e) => e.matches && set(false));
+  matchMedia("(min-width: 701px)").addEventListener("change", (e) => e.matches && set(false));
 }
 
 export {};

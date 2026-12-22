@@ -1,6 +1,7 @@
 /* Off the clock: a tiny interactive terminal that works as a command line for the site. */
 import { SITE } from "../data/site";
 import { pad2 } from "../lib/format";
+import { url } from "../lib/paths";
 import { coarsePointer, onceVisible, reduceMotion } from "./env";
 
 const tile = document.querySelector<HTMLElement>(".tile--term");
@@ -45,7 +46,7 @@ if (tile) {
       dim("available commands:"),
       "  projects   open &lt;n&gt;   contact   theme",
       "  ls         cd &lt;dir&gt;   neofetch  whoami",
-      "  clear",
+      "  resume     clear",
     ],
     whoami: () => ["aakash: developer, student and full-time tinkerer."],
     neofetch: () => [
@@ -78,6 +79,11 @@ if (tile) {
       kv("Git", link(`https://github.com/${SITE.github}`, `github.com/${SITE.github}`, true)),
       kv("In", link(`https://www.linkedin.com/in/${SITE.linkedin}/`, `linkedin.com/in/${SITE.linkedin}`, true)),
     ],
+    resume: () => {
+      const href = url(SITE.resume);
+      window.open(href, "_blank", "noopener");
+      return [`opening ${link(href, "resume.pdf", true)}…`];
+    },
     theme: () => {
       document.querySelector<HTMLButtonElement>(".theme-toggle")?.click();
       return [`theme: ${document.documentElement.dataset.theme === "light" ? "light (printout)" : "dark (phosphor)"}`];

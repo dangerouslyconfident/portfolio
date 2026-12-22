@@ -1,4 +1,5 @@
 ---
+import { SITE } from "../data/site";
 import { url } from "../lib/paths";
 
 interface Props {
@@ -21,6 +22,7 @@ const links = [
   <nav aria-label="Primary" id="nav-menu" class="nav__menu">
     <ul class="nav__links">
       {links.map(([id, label]) => <li><a href={to(id)}>{label}</a></li>)}
+      <li><a href={url(SITE.resume)} target="_blank" rel="noopener">Resume <span aria-hidden="true">↗</span></a></li>
     </ul>
   </nav>
   <!-- Phones: the links fold into a menu (see nav.css) -->

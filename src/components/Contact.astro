@@ -1,5 +1,6 @@
 ---
 import { SITE } from "../data/site";
+import { url } from "../lib/paths";
 const [user, domain] = SITE.email.split("@");
 ---
 
@@ -68,6 +69,13 @@ const [user, domain] = SITE.email.split("@");
             <a href={`https://www.linkedin.com/in/${SITE.linkedin}/`} target="_blank" rel="noopener">
               <span class="channels__icon" aria-hidden="true">in</span>
               <span class="channels__text"><b>LinkedIn</b><span>in/{SITE.linkedin}</span></span>
+              <span class="channels__arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href={url(SITE.resume)} target="_blank" rel="noopener">
+              <span class="channels__icon" aria-hidden="true">cv</span>
+              <span class="channels__text"><b>Resume</b><span>One page, PDF</span></span>
               <span class="channels__arrow" aria-hidden="true">↗</span>
             </a>
           </li>

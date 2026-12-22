@@ -7,6 +7,8 @@ export const SITE = {
   email: "krishnasamyaakash@gmail.com",
   github: "dangerouslyconfident",
   linkedin: "aakash-krishnasamy",
+  /** One-page PDF in public/, built from the Typst source in the resume repo */
+  resume: "resume.pdf",
   location: "Bengaluru, India",
   timeZone: "Asia/Kolkata",
 } as const;
