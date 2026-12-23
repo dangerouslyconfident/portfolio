@@ -38,10 +38,11 @@ for (const file of all) if (file.endsWith(".html")) pages.set(file, await readFi
 
 const decode = (s) => s.replaceAll("&amp;", "&").replaceAll("&#39;", "'").replaceAll("&quot;", '"');
 
-/** Every URL a page points at: href, src, srcset and the command palette's data-href. */
+/** Every URL a page points at: href, src, srcset, the command palette's data-href and its link preview. */
 function linksIn(html) {
   const out = [];
   for (const m of html.matchAll(/\s(?:href|src|data-href)="([^"]*)"/g)) out.push(decode(m[1]));
+  for (const m of html.matchAll(/property="og:image" content="([^"]*)"/g)) out.push(decode(m[1]));
   for (const m of html.matchAll(/\ssrcset="([^"]*)"/g))
     for (const part of decode(m[1]).split(",")) out.push(part.trim().split(/\s+/)[0]);
   return out.filter(Boolean);

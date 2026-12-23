@@ -7,7 +7,7 @@ export const SITE = {
   email: "krishnasamyaakash@gmail.com",
   github: "dangerouslyconfident",
   linkedin: "aakash-krishnasamy",
-  /** One-page PDF in public/, built from the Typst source in the resume repo */
+  /** One-page PDF, compiled from resume/resume.typ on every deploy */
   resume: "resume.pdf",
   location: "Bengaluru, India",
   timeZone: "Asia/Kolkata",

@@ -6,6 +6,7 @@ import { SITE } from "../../data/site";
 import { pad2 } from "../../lib/format";
 import { COVER } from "../../lib/cover";
 import { url } from "../../lib/paths";
+import { projectSchema } from "../../lib/schema";
 import { catLabel, coverSet, getProjects, projectUrl, repoPath, type Project } from "../../lib/projects";
 
 export async function getStaticPaths() {
@@ -41,9 +42,10 @@ const facts = (
 const gallery = d.gallery ?? ["Main screen", "Detail view", "In action"].map((caption) => ({ caption, src: undefined }));
 const [owner, repo] = d.links.repo ? repoPath(d.links.repo) : ["", ""];
 const hasSource = d.links.repo || d.links.live || d.links.download;
+const preview = { src: url(`og/${p.id}.jpg`), alt: `${d.title}: ${d.tagline}` };
 ---
 
-<Base title={`${d.title} — ${SITE.name}`} description={d.tagline}>
+<Base title={`${d.title} — ${SITE.name}`} description={d.tagline} preview={preview} schema={projectSchema(p, Astro.site!, preview.src)}>
   <article class="project" id="top">
     <a class="project__back glass reveal" href={`${url()}#work`}><span aria-hidden="true">←</span> All work</a>
     <p class="project__eyebrow reveal">

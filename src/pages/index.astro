@@ -8,9 +8,10 @@ import Toolkit from "../components/Toolkit.astro";
 import OffTheClock from "../components/OffTheClock.astro";
 import Contact from "../components/Contact.astro";
 import Signature from "../components/Signature.astro";
+import { homeSchema } from "../lib/schema";
 ---
 
-<Base home>
+<Base home schema={homeSchema(Astro.site!)}>
   <Hero />
   <Work />
   <Marquee />

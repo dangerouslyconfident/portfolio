@@ -63,6 +63,7 @@ html:has(.palette[open]) { overflow: hidden; }
 .palette__input::placeholder { color: var(--muted); opacity: 0.8; }
 .palette__esc,
 .palette kbd,
+.hint kbd,
 .footer__palette kbd {
   padding: 0.1rem 0.4rem;
   border: 1px solid var(--line);
@@ -131,6 +132,34 @@ html:has(.palette[open]) { overflow: hidden; }
 .palette__foot kbd { margin-right: 0.25rem; }
 @media (pointer: coarse) { .palette__foot { display: none; } }
 @media (max-width: 600px) { .palette { margin-top: 5rem; } }
+
+/* The Ctrl+K tip, in the bottom right corner */
+.hint {
+  position: fixed;
+  right: clamp(1rem, 2vw, 1.75rem);
+  bottom: clamp(1rem, 2vw, 1.75rem);
+  z-index: 60;
+  display: flex;
+  align-items: stretch;
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  border-radius: var(--r-lg);
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  box-shadow: var(--glass-shadow), 0 0 30px -10px var(--glass-glow);
+  font-family: var(--ui);
+  font-size: 0.8rem;
+  color: var(--fg);
+  transition: opacity 0.4s var(--ease), transform 0.4s var(--ease), display 0.4s allow-discrete;
+}
+.hint[hidden] { display: none; opacity: 0; transform: translateY(10px); }
+@starting-style {
+  .hint:not([hidden]) { opacity: 0; transform: translateY(10px); }
+}
+.hint button { border: 0; background: none; color: inherit; font: inherit; }
+.hint__open { display: flex; align-items: center; gap: 0.6rem; padding: 0.7rem 0.4rem 0.7rem 0.95rem; }
+.hint__prompt { color: var(--accent); text-shadow: var(--glow); }
+.hint kbd { border-color: color-mix(in srgb, var(--accent) 45%, transparent); color: var(--accent); }
+.hint__close { padding-inline: 0.7rem 0.85rem; font-size: 1rem; color: var(--muted); }
+.hint__open:hover .hint__prompt + span, .hint__close:hover { color: var(--accent); }
 
 /* Footer button that opens it (keyboard shortcuts aren't discoverable on their own) */
 .footer__palette {

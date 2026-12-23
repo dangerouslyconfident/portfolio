@@ -23,6 +23,9 @@ export async function coverSet(p: Project): Promise<string | undefined> {
 
 export const catLabel = (p: Project): string => p.data.cats.map((c) => CATEGORIES[c]).join(", ");
 
+/** Made with other people, so credit shouldn't go to one person alone. */
+export const isTeamProject = (p: Project): boolean => p.data.role.startsWith("Co-");
+
 /** "owner/repo" from a GitHub URL. */
 export const repoPath = (href: string): [owner: string, repo: string] => {
   const [owner = "", repo = ""] = href.replace(/^https?:\/\/(www\.)?github\.com\//, "").replace(/\/$/, "").split("/");

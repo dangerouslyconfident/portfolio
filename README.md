@@ -13,7 +13,8 @@ Built with **Astro** and **TypeScript**. Every page is pre-rendered to static HT
 - **Fast on a slow connection.** GitHub Pages can take a few hundred milliseconds to answer any request, so the site avoids waiting on it: styles are inside each page, shared scripts are preloaded, the Work screenshots load before the section scrolls into view, and resting the pointer on a project fetches its page and cover ahead of the click. A small service worker (`public/sw.js`) keeps fonts, scripts and images on the device for the next visit; pages always come from the network, so a deploy shows up straight away.
 - **Light and dark themes**, applied before first paint, plus keyboard support throughout and screen-reader labels for every animated element.
 - **Page transitions.** Opening a project, its screenshot grows from the preview card into the project page's cover. These are the browser's own cross-document view transitions, so there's no client-side router; browsers without them just load the page.
-- **Command palette.** Ctrl+K (⌘K on a Mac, or `/`) jumps to any section, project or note, and can copy the email address or switch the theme.
+- **Command palette.** Ctrl+K (⌘K on a Mac, or `/`) jumps to any section, project or note, and can copy the email address or switch the theme. A small tip points it out to keyboard users on their first few visits.
+- **Link previews.** Sharing a project on WhatsApp, LinkedIn or Discord shows its own picture, drawn at build time from its name, tagline and screenshot (`src/lib/og.ts`). Structured data tells search engines who made what (`src/lib/schema.ts`).
 - **Notes.** Write-ups in Markdown with an RSS feed. The section, its nav link and the feed only appear once the first note is published.
 - **Resume as code.** The PDF at `/resume.pdf` is compiled from [Typst](https://typst.app) source on every deploy, so it never drifts from what's in the repo.
 - **Link checking.** Every build checks that each link inside the site leads somewhere real, and a weekly run checks the links to other sites.
@@ -55,7 +56,8 @@ tools/                build-time tools (the link checker)
      -movflags +faststart -an demo.mp4
    ```
 
-4. To list the project under a tool in the Toolkit, add its slug to that tool in `src/data/toolkit.ts`.
+4. If other people built it with you, start `role` with `Co-` (for example `Co-developer`), so its link preview and search data share the credit.
+5. To list the project under a tool in the Toolkit, add its slug to that tool in `src/data/toolkit.ts`.
 
 ## Writing a note
 

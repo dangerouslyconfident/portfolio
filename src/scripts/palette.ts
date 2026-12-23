@@ -43,6 +43,7 @@ if (dialog) {
     filter();
     dialog.showModal();
     input.focus();
+    document.dispatchEvent(new Event("palette:open")); // the tip has done its job
   };
   const close = () => dialog.open && dialog.close();
 

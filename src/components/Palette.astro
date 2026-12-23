@@ -105,6 +105,16 @@ const search = (o: Option) => [o.title, o.sub, o.kind, o.keys].filter(Boolean).j
   </div>
 </dialog>
 
+<!-- A tip for keyboard users, shown by scripts/palette-hint.ts -->
+<aside class="hint" aria-label="Tip" hidden>
+  <button class="hint__open" type="button" data-palette-open>
+    <span class="hint__prompt" aria-hidden="true">&gt;</span>
+    <span>Press <kbd class="kbd-mod">Ctrl</kbd> <kbd>K</kbd> to jump anywhere</span>
+  </button>
+  <button class="hint__close" type="button" aria-label="Don't show this tip again">×</button>
+</aside>
+
 <script>
   import "../scripts/palette";
+  import "../scripts/palette-hint";
 </script>
