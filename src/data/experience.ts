@@ -22,7 +22,7 @@ export const EXPERIENCE: Experience[] = [
   },
   {
     when: "2026",
-    role: "Volunteer developer",
+    role: "Chief Technology Officer",
     org: "Chal Yaaar Run Club",
     summary:
       "I run with the club and I'm building its website: sign-ups and payments for each run, plus an admin panel so the organisers can manage runs, photos and volunteers without touching code.",

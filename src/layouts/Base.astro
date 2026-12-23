@@ -3,16 +3,7 @@
   The shell every page shares: fonts, global styles, the theme bootstrap, the
   ambient background, nav and footer. Site-wide behaviour loads at the end.
 */
-// Self-hosted fonts. Each file covers every subset with its unicode-range, so the
-// browser only downloads the subsets a page actually uses (Latin, here).
-import "@fontsource/instrument-serif/400.css";
-import "@fontsource/instrument-serif/400-italic.css";
-import "@fontsource/inter/400.css";
-import "@fontsource/inter/500.css";
-import "@fontsource/jetbrains-mono/400.css";
-import "@fontsource/jetbrains-mono/500.css";
-import "@fontsource/vt323/400.css";
-// Fetched early: the headline, body text and the pixel font the hero laptop draws with
+// Fonts fetched early (all of them are declared in styles/fonts.css): the headline, body text and the pixel font the hero laptop draws with
 import serifFont from "@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2?url";
 import sansFont from "@fontsource/inter/files/inter-latin-400-normal.woff2?url";
 import pixelFont from "@fontsource/vt323/files/vt323-latin-400-normal.woff2?url";
@@ -71,7 +62,16 @@ const favicon = `data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' view
     <script is:inline>
       // Apply the saved theme before paint to avoid a flash
       document.documentElement.classList.add("js");
-      document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";
+      (() => {
+        const root = document.documentElement;
+        const apply = () => {
+          const theme = localStorage.getItem("theme") || "dark";
+          if (root.dataset.theme !== theme) root.dataset.theme = theme;
+        };
+        apply();
+        // The theme may have been switched while this page was waiting behind the Back button
+        addEventListener("pageshow", apply);
+      })();
     </script>
     <script is:inline>
       // Page transitions (see transitions.css). Leaving the home page for a project,
@@ -123,6 +123,8 @@ const favicon = `data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' view
       import "../scripts/split";
       import "../scripts/smooth-scroll";
       import "../scripts/ambient";
+      import "../scripts/prefetch";
+      import "../scripts/asset-cache";
     </script>
   </body>
 </html>

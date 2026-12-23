@@ -12,8 +12,10 @@ links:
   repo: https://github.com/dangerouslyconfident/touchi
   download: https://github.com/dangerouslyconfident/touchi/releases/latest
 tone: "radial-gradient(circle at 55% 40%, #2fd9b4, #031311 74%)"
+# demo.mp4 is demo.gif re-encoded at a tenth of the size, and demo.png is its first frame
 cover:
-  src: ../../assets/projects/touchi/demo.gif
+  src: ../../assets/projects/touchi/demo.png
+  video: touchi/demo.mp4
   alt: Sliding a finger along the touchpad's edges changes the volume, brightness and video position while touchi's settings window shows the finger live
   position: 50% 10%
 thumb:

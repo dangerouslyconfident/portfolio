@@ -1,6 +1,7 @@
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import { satteri } from "@astrojs/markdown-satteri";
+import modulePreload from "./src/integrations/modulepreload";
 import projectSections from "./src/lib/project-sections";
 
 // GitHub Pages: the deploy workflow passes the origin and base path reported by
@@ -12,9 +13,10 @@ const base = process.env.BASE_PATH || "/";
 export default defineConfig({
   site,
   base,
-  integrations: [sitemap()],
-  // Project pages are fetched the moment a link is hovered, so they open instantly
-  prefetch: { prefetchAll: false, defaultStrategy: "hover" },
+  integrations: [sitemap(), modulePreload()],
+  // Styles go inside each page: about 14 KB gzipped, which arrives with the HTML
+  // instead of holding up the first paint for another request
+  build: { inlineStylesheets: "always" },
   markdown: {
     // Code in notes is coloured through CSS variables (see notes.css), so it
     // follows the phosphor palette in both themes

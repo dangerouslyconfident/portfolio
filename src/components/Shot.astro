@@ -1,18 +1,32 @@
 ---
-/* A screenshot frame: the real image when there is one, otherwise a labelled placeholder. */
+/*
+  A screenshot frame: the real image when there is one, otherwise a labelled
+  placeholder. A screen recording plays on top of its first frame, so there is
+  something to look at while it loads (and it's all that reduced motion shows).
+*/
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 
+const videos = import.meta.glob<string>("../assets/projects/**/*.mp4", { query: "?url", import: "default", eager: true });
+
 interface Props {
   tone: string;
-  image?: { src: ImageMetadata; position?: string | undefined } | undefined;
+  image?: { src: ImageMetadata; video?: string | undefined; position?: string | undefined } | undefined;
   alt?: string;
   label?: string;
   widths: number[];
   sizes: string;
+  /**
+   * "lazy" (default) waits until the frame is near the screen. "eager" loads straight
+   * away. "first" is for the main image at the top of a page: ahead of everything else.
+   */
+  load?: "lazy" | "eager" | "first";
 }
 
-const { tone, image, alt = "", label = "Screenshot coming soon", widths, sizes } = Astro.props;
+const { tone, image, alt = "", label = "Screenshot coming soon", widths, sizes, load = "lazy" } = Astro.props;
+const position = image?.position ? `object-position: ${image.position}` : undefined;
+const video = image?.video && videos[`../assets/projects/${image.video}`];
+if (image?.video && !video) throw new Error(`No such video: src/assets/projects/${image.video}`);
 ---
 
 <div class="shot" style={`--tone: ${tone}`}>
@@ -24,11 +38,20 @@ const { tone, image, alt = "", label = "Screenshot coming soon", widths, sizes }
         widths={widths}
         sizes={sizes}
         format="webp"
-        loading="lazy"
-        style={image.position ? `object-position: ${image.position}` : undefined}
+        loading={load === "lazy" ? "lazy" : "eager"}
+        decoding={load === "lazy" ? "async" : "sync"}
+        fetchpriority={load === "first" ? "high" : undefined}
+        style={position}
       />
     ) : (
       <span class="shot__label">{label}</span>
+    )
+  }
+  {
+    video && (
+      <video autoplay muted loop playsinline disablepictureinpicture aria-hidden="true" style={position}>
+        <source src={video} type="video/mp4" media="(prefers-reduced-motion: no-preference)" />
+      </video>
     )
   }
 </div>

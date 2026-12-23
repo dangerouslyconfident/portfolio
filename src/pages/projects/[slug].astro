@@ -4,8 +4,9 @@ import Base from "../../layouts/Base.astro";
 import Shot from "../../components/Shot.astro";
 import { SITE } from "../../data/site";
 import { pad2 } from "../../lib/format";
+import { COVER } from "../../lib/cover";
 import { url } from "../../lib/paths";
-import { catLabel, getProjects, projectUrl, repoPath, type Project } from "../../lib/projects";
+import { catLabel, coverSet, getProjects, projectUrl, repoPath, type Project } from "../../lib/projects";
 
 export async function getStaticPaths() {
   const projects = await getProjects();
@@ -54,7 +55,7 @@ const hasSource = d.links.repo || d.links.live || d.links.download;
     {
       d.cover && (
         <figure class="project__cover glass reveal">
-          <Shot tone={d.tone} image={d.cover} alt={d.cover.alt ?? d.title} label="" widths={[640, 1280]} sizes="(max-width: 1260px) 100vw, 1200px" />
+          <Shot tone={d.tone} image={d.cover} alt={d.cover.alt ?? d.title} label="" {...COVER} load="first" />
         </figure>
       )
     }
@@ -74,7 +75,7 @@ const hasSource = d.links.repo || d.links.live || d.links.download;
                     image={g.src ? g : undefined}
                     alt={g.caption ?? ""}
                     widths={i === 0 ? [640, 1280] : [480, 960]}
-                    sizes={i === 0 ? "(max-width: 900px) 100vw, 780px" : "(max-width: 900px) 100vw, 390px"}
+                    sizes={i === 0 ? "(max-width: 900px) 92vw, 692px" : "(max-width: 560px) 90vw, (max-width: 900px) 45vw, 338px"}
                   />
                   <figcaption>{g.caption}</figcaption>
                 </figure>
@@ -144,7 +145,7 @@ const hasSource = d.links.repo || d.links.live || d.links.download;
       </aside>
     </div>
 
-    <a class="project__next reveal" href={projectUrl(next)}>
+    <a class="project__next reveal" href={projectUrl(next)} data-cover={await coverSet(next)}>
       <small>Next project</small>
       <strong>{next.data.title} <span aria-hidden="true">→</span></strong>
     </a>

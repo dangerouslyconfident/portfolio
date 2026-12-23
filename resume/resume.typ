@@ -38,7 +38,7 @@
 
 // Two-line entry: bold title + date on the right / italic subtitle + place on the right
 #let entry(title, date, subtitle, location, body) = block(spacing: 0pt, below: 12pt, breakable: false)[
-  #grid(columns: (1fr, auto), row-gutter: 6pt,
+  #grid(columns: (1fr, auto), row-gutter: 6pt, align: (left, right),
     strong(title), date,
     emph(subtitle), emph(location),
   )
@@ -87,17 +87,17 @@
 // ---------- experience ----------
 #section[Experience]
 #entry(
+  [Chief Technology Officer], [2026 -- Present],
+  [Chal Yaaar Run Club], [],
+)[
+  - Building the club's website, with paid run sign-ups and an admin panel for runs, photos and volunteers.
+]
+#entry(
   [Freelance Web Developer], [2026],
   [AI training company (client work)], [Pondicherry],
 )[
   - Rebuilding the company's website in Next.js and Tailwind CSS, with a page for every course.
   - Built an FAQ chatbot that runs entirely in the browser, with no AI model or server behind it.
-]
-#entry(
-  [Volunteer Developer], [2026 -- Present],
-  [Chal Yaaar Run Club], [],
-)[
-  - Building the club's website, with paid run sign-ups and an admin panel for runs, photos and volunteers.
 ]
 
 // ---------- projects ----------
@@ -143,5 +143,5 @@
   *Languages*: Java, C++, Python, JavaScript, TypeScript, C\#, Dart, HTML & CSS \
   *Web*: React, Next.js, Node.js, Express, Spring Boot, FastAPI, Astro, Tailwind CSS, MongoDB, Firebase \
   *AI & ML*: PyTorch, reinforcement learning (PPO), Whisper, Gemini API \
-  *Tools*: Git, GitHub Actions, CMake, Linux, Chrome extensions, Unity, Unreal Engine, Flutter
+  *Tools*: Git, GitHub Actions, VS Code, IntelliJ IDEA, CMake, Linux, Typst, Chrome extensions, Flutter, Unity, Unreal Engine, Blender
 ])

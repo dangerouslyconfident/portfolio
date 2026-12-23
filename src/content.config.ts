@@ -14,6 +14,8 @@ import { CATEGORY_KEYS } from "./data/site";
 const shot = (image: ImageFunction) =>
   z.object({
     src: image(),
+    /** A silent looping .mp4 that plays over the image, as <slug>/<file> in src/assets/projects/ */
+    video: z.string().optional(),
     alt: z.string().optional(),
     caption: z.string().optional(),
     /** CSS object-position, for choosing which part of a cropped image shows */

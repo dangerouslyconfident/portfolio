@@ -9,7 +9,8 @@ Built with **Astro** and **TypeScript**. Every page is pre-rendered to static HT
 - **Content collections.** Each project is one Markdown file with typed, validated frontmatter. Project pages, the Work list, the preview cards and the Toolkit readout are all generated from it at build time.
 - **Particle engine.** The hero laptop and the signature at the foot of the page are drawn off-screen, sampled into particles and animated with simple spring physics. Both share one small engine (`src/scripts/particles.ts`) and stop animating when at rest.
 - **Built for weak hardware.** Background loops run at 20fps, canvases only animate during interaction, and everything respects `prefers-reduced-motion`.
-- **Optimised assets.** Screenshots are resized and converted to WebP at build time (an animated GIF becomes an animated WebP). Fonts are self-hosted, subset by `unicode-range` and preloaded.
+- **Optimised assets.** Screenshots are resized and converted to WebP at build time, and screen recordings are short looping MP4s. Fonts are self-hosted, limited to the Latin files the site uses, and preloaded.
+- **Fast on a slow connection.** GitHub Pages can take a few hundred milliseconds to answer any request, so the site avoids waiting on it: styles are inside each page, shared scripts are preloaded, the Work screenshots load before the section scrolls into view, and resting the pointer on a project fetches its page and cover ahead of the click. A small service worker (`public/sw.js`) keeps fonts, scripts and images on the device for the next visit; pages always come from the network, so a deploy shows up straight away.
 - **Light and dark themes**, applied before first paint, plus keyboard support throughout and screen-reader labels for every animated element.
 - **Page transitions.** Opening a project, its screenshot grows from the preview card into the project page's cover. These are the browser's own cross-document view transitions, so there's no client-side router; browsers without them just load the page.
 - **Command palette.** Ctrl+K (⌘K on a Mac, or `/`) jumps to any section, project or note, and can copy the email address or switch the theme.
@@ -32,7 +33,8 @@ src/
   scripts/            client-side TypeScript, one module per behaviour
   styles/             global CSS, split by section and imported in cascade order
   lib/                build-time helpers, including the Markdown plugin that lays out project pages
-public/               files served as-is (a redirect for old project.html links)
+  integrations/       build steps: preload links for shared scripts
+public/               files served as-is (the service worker, a redirect for old project.html links)
 resume/resume.typ     the resume, compiled to /resume.pdf
 tools/                build-time tools (the link checker)
 ```
@@ -44,7 +46,15 @@ tools/                build-time tools (the link checker)
    - `## Overview` first;
    - `## Key features` as a list of `- **Title**: text` items, which become the feature grid;
    - any further `## Sections`.
-3. Optionally put screenshots in `src/assets/projects/<slug>/` and reference them from `cover`, `thumb` and `gallery`.
+3. Optionally put screenshots in `src/assets/projects/<slug>/` and reference them from `cover`, `thumb` and `gallery`. For a screen recording, use its first frame as `src` and add `video: <slug>/<file>.mp4`. To turn a GIF into both:
+
+   ```sh
+   ffmpeg -i demo.gif -vf "crop=trunc(iw/2)*2:trunc(ih/2)*2:0:0" -frames:v 1 demo.png
+   ffmpeg -i demo.gif -vf "crop=trunc(iw/2)*2:trunc(ih/2)*2:0:0,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p" \
+     -c:v libx264 -preset veryslow -tune animation -crf 21 -colorspace bt709 -color_primaries bt709 -color_trc bt709 \
+     -movflags +faststart -an demo.mp4
+   ```
+
 4. To list the project under a tool in the Toolkit, add its slug to that tool in `src/data/toolkit.ts`.
 
 ## Writing a note

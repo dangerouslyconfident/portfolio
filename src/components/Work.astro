@@ -2,10 +2,11 @@
 import WorkCard from "./WorkCard.astro";
 import { CATEGORIES } from "../data/site";
 import { pad2 } from "../lib/format";
-import { getProjects, projectUrl } from "../lib/projects";
+import { coverSet, getProjects, projectUrl } from "../lib/projects";
 
 const projects = await getProjects();
 const total = projects.length;
+const covers = await Promise.all(projects.map(coverSet));
 const tabs = [["all", "All"], ...Object.entries(CATEGORIES)];
 ---
 
@@ -31,7 +32,7 @@ const tabs = [["all", "All"], ...Object.entries(CATEGORIES)];
       {
         projects.map((p, i) => (
           <li class="work__item reveal" data-cats={p.data.cats.join(" ")}>
-            <a href={projectUrl(p)} class:list={["work__link", { "is-current": i === 0 }]} data-slug={p.id}>
+            <a href={projectUrl(p)} class:list={["work__link", { "is-current": i === 0 }]} data-slug={p.id} data-cover={covers[i]}>
               <span class="work__index">{pad2(i + 1)}</span>
               <span class="work__title">{p.data.title}</span>
               <span class="work__desc">{p.data.tagline}</span>
@@ -50,7 +51,7 @@ const tabs = [["all", "All"], ...Object.entries(CATEGORIES)];
   {
     projects.map((p, i) => (
       <template data-card={p.id}>
-        <WorkCard project={p} index={i} total={total} />
+        <WorkCard project={p} index={i} total={total} eager />
       </template>
     ))
   }

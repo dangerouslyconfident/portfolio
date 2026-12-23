@@ -76,7 +76,8 @@
   background: var(--tone, #333);
   isolation: isolate;
 }
-.shot img {
+.shot img,
+.shot video {
   position: absolute;
   inset: 0;
   width: 100%;
