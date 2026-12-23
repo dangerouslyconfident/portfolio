@@ -61,6 +61,7 @@ const favicon = `data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' view
     <meta property="og:image:alt" content={preview?.alt ?? SITE.description} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="generator" content={Astro.generator} />
+    {home && <meta name="google-site-verification" content={SITE.googleVerification} />}
     <link rel="icon" href={favicon} />
     {[serifFont, sansFont, pixelFont].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
     {hasNotes && <link rel="alternate" type="application/rss+xml" title={`${SITE.name}: notes`} href={feedUrl()} />}

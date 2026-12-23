@@ -11,6 +11,8 @@ export const SITE = {
   resume: "resume.pdf",
   location: "Bengaluru, India",
   timeZone: "Asia/Kolkata",
+  /** Proves to Google Search Console who owns the site. It checks again now and then, so keep it. */
+  googleVerification: "kUk-FeEuHO2b5GKY1fQNLfBlWsk5OYocgqvcZaROuIQ",
 } as const;
 
 /** Project categories, in the order the Work filter tabs show them. */
