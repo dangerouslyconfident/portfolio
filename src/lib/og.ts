@@ -98,7 +98,7 @@ export async function projectOg(p: Project): Promise<Buffer> {
       { position: "absolute", left: 56, top: 120, bottom: 68, width, flexDirection: "column", justifyContent: "center" },
       box({ fontFamily: "Mono", fontSize: 21, letterSpacing: 2.5, color: colors.accent }, `${catLabel(p)} · ${year}`.toUpperCase()),
       box({ marginTop: 18, fontFamily: "Serif", fontSize: titleSize, lineHeight: 1, letterSpacing: titleSize * -0.02 }, title),
-      box({ marginTop: 26, fontSize: shot ? 27 : 32, lineHeight: 1.4, color: colors.muted, lineClamp: 5, display: "block", textWrap: "balance" }, tagline),
+      box({ marginTop: 26, fontSize: !shot ? 32 : tagline.length > 100 ? 24 : 27, lineHeight: 1.4, color: colors.muted, lineClamp: 5, display: "block", textWrap: "balance" }, tagline),
     ),
     shot ?? "",
     box({ position: "absolute", left: 56, bottom: 40, fontFamily: "Mono", fontSize: 19, color: colors.muted }, `by ${SITE.name}${isTeamProject(p) ? " & team" : ""}`),

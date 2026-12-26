@@ -5,7 +5,7 @@ year: 2026
 cats: [systems]
 tagline: Edge gestures for any laptop touchpad, on Windows and now Linux, written in C++20.
 role: Design & development
-status: v0.3.0, Windows installer and portable builds, Linux from source
+status: v0.4.0, Windows installer and portable build, Linux packages
 stack: ["C++20", "Win32", "Raw Input (HID)", "Direct2D", "DirectWrite", "Core Audio", "WMI", "DDC/CI", "evdev & uinput (Linux)", "CMake", "Inno Setup", "GitHub Actions"]
 skills: ["Systems programming", "Low-level input handling", "Multithreading", "Custom UI rendering", "Unit testing", "Release automation"]
 links:
@@ -34,15 +34,17 @@ gallery:
 
 ## Overview
 
-touchi brings edge gestures to every Windows laptop with a precision touchpad. Slide a finger along an edge of the pad to change the volume or screen brightness, seek through a video, switch tabs, zoom or press any key combination you like. Premium laptops from Huawei and ASUS do this through their own drivers; touchi does it for any precision touchpad, as a single self-contained executable.
+touchi brings edge gestures to every Windows laptop with a precision touchpad. Slide a finger along an edge of the pad to change the volume or screen brightness, seek through a video, scroll, switch tabs, apps or desktops, zoom or press any key combination you like. Premium laptops from Huawei and ASUS do this through their own drivers; touchi does it for any precision touchpad, as a single self-contained executable.
 
 It lives in the notification area, leaves normal pointing, clicks and two-finger gestures untouched, and ships as a per-user installer that needs no admin rights or as a portable zip.
 
-Version 0.3.0 adds Linux. There it runs as a background service set up in a text file: it reads the touchpad through evdev and presses keys on a virtual keyboard, so the desktop's own volume and brightness popups do the rest, on Wayland and X11 alike. Linux support is new and has so far been tested on a virtual touchpad in CI.
+It also runs on Linux, as a background service set up in a text file, with packages for Debian, Ubuntu and Fedora. There it reads the touchpad through evdev and presses keys on a virtual keyboard, so the desktop's own volume and brightness popups do the rest, on Wayland and X11 alike. Linux support is new and has so far been tested on virtual touchpads in CI.
 
 ## Key features
 
-- **Four configurable edges**: Each edge can control volume, brightness, video seeking, track skipping, zoom, tab switching or any recorded key combination.
+- **Four configurable edges**: Each edge can control volume, brightness, video seeking, track skipping, scrolling, zoom, switching between tabs, apps or desktops, or any recorded key combination.
+- **Edges for each app**: On Windows, any app can have its own set of edges, or have them all turned off, which keeps touchi out of the way in games.
+- **Speed-sensitive edges**: Slow slides make fine changes and quick ones make big changes, switched on edge by edge.
 - **Any precision touchpad**: Reads the pad's physical size from its HID descriptor, so a swipe feels the same on a small touchpad as on a large one.
 - **The pointer stays put**: While a finger slides along an edge the pointer holds still. If the touch turns into ordinary pointing, the held movement is replayed with nothing lost.
 - **Brightness on any screen**: Controls the built-in panel through WMI and external monitors over DDC/CI, on whichever screen the pointer is on.
@@ -59,4 +61,4 @@ A low-level mouse hook holds the pointer while a touch is still a candidate. Inp
 
 touchi builds with CMake and a C++20 compiler into three programs: the app itself, a `touchi-diag` console companion and a unit-test suite for the gesture engine and settings file. `touchi-diag` also draws the README images and installer artwork, and can drive the settings window offscreen with scripted clicks to capture snapshots.
 
-Releases are tag-driven. A GitHub Actions workflow builds everything and runs the unit tests, then installs, upgrades and uninstalls the generated Inno Setup installer, checking each step, before it publishes the release with SHA-256 checksums.
+Releases are tag-driven. A GitHub Actions workflow builds everything and runs the unit tests, then installs, upgrades and uninstalls the generated Inno Setup installer, checking each step. It also builds the Linux packages and tests touchi on a virtual touchpad. Only then does it publish the release, with SHA-256 checksums.

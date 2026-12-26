@@ -29,6 +29,6 @@ export const CATEGORY_KEYS = Object.keys(CATEGORIES) as [Category, ...Category[]
 /** Listed on the "Favourite games" tile. */
 export const GAMES = [
   "Metal Gear Solid V: The Phantom Pain",
-  "Detroit : Become Human",
-  "The Last Of Us",
+  "Detroit: Become Human",
+  "The Last of Us",
 ] as const;

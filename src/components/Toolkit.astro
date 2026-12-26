@@ -63,11 +63,11 @@ const usedIn = (n: number) => (n ? `used in ${n} project${n > 1 ? "s" : ""} or r
                     data-total={t.total}
                     data-note={t.note}
                     aria-pressed={t === first ? "true" : "false"}
-                    aria-label={`${t.name}, ${usedIn(t.total)}`}
                   >
                     <span class="tool__name">{t.name}</span>
                     <span class="tool__dots" aria-hidden="true" />
-                    <span class="tool__count">{t.total ? pad2(t.total) : "--"}</span>
+                    <span class="tool__count" aria-hidden="true">{t.total ? pad2(t.total) : "--"}</span>
+                    <span class="sr-only">, {usedIn(t.total)}</span>
                   </button>
                 </li>
               ))}

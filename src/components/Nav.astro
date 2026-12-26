@@ -22,7 +22,7 @@ const onNotes = Astro.url.pathname.startsWith(notesUrl());
 ---
 
 <header class="nav glass">
-  <a href={home ? "#top" : url()} class="nav__mark" aria-label="Home">AK</a>
+  <a href={home ? "#top" : url()} class="nav__mark" aria-label="AK, home">AK</a>
   <nav aria-label="Primary" id="nav-menu" class="nav__menu">
     <ul class="nav__links">
       {links.map(([id, label]) => <li><a href={to(id)}>{label}</a></li>)}
