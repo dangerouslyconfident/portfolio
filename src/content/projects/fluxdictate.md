@@ -16,14 +16,15 @@ cover:
   alt: One recording in FluxDictate's scene mode, written out in a formal and a concise tone side by side
   position: 50% 0%
 gallery:
+  - src: ../../assets/projects/fluxdictate/live-dictation.png
+    caption: Live dictation, adding each sentence after a pause
+    position: 50% 0%
   - src: ../../assets/projects/fluxdictate/tone-picker.png
     caption: Picking a second tone before recording
     position: 50% 0%
   - src: ../../assets/projects/fluxdictate/recording.png
     caption: The visualiser while recording
     position: 100% 0%
-  - src: ../../assets/projects/fluxdictate/live-dictation.png
-    caption: Live dictation, waiting for speech
 ---
 
 ## Overview
@@ -34,7 +35,7 @@ A FastAPI backend streams audio over WebSockets to the transcription pipeline, a
 
 ## Key features
 
-- **Live dictation**: A dedicated `base.en` Whisper model with tuned voice activity detection, targeting latency under 1.5 seconds.
+- **Live dictation**: A dedicated `base.en` Whisper model with voice activity detection, so text appears shortly after each pause.
 - **Scene batch mode**: Record longer passages, then apply grammar correction and style transfer: neutral, formal, casual or concise.
 - **Hallucination defence**: Regex filtering and VAD tuning to strip the phantom phrases Whisper is known to produce on silence.
 - **Real-time visualiser**: Terminal-style frequency bars driven by the Web Audio API and drawn on canvas.
