@@ -10,9 +10,20 @@ skills: ["Speech recognition", "Real-time streaming", "Voice activity detection"
 links:
   repo: https://github.com/dangerouslyconfident/devforge
 tone: "linear-gradient(160deg, #8fd9c6, #061e1a)"
+# Taken from the app running locally, with a computer voice as the microphone
 cover:
-  src: ../../assets/projects/fluxdictate/live-dictation.png
-  alt: "FluxDictate's live dictation screen, waiting for speech"
+  src: ../../assets/projects/fluxdictate/two-tones.png
+  alt: One recording in FluxDictate's scene mode, written out in a formal and a concise tone side by side
+  position: 50% 0%
+gallery:
+  - src: ../../assets/projects/fluxdictate/tone-picker.png
+    caption: Picking a second tone before recording
+    position: 50% 0%
+  - src: ../../assets/projects/fluxdictate/recording.png
+    caption: The visualiser while recording
+    position: 100% 0%
+  - src: ../../assets/projects/fluxdictate/live-dictation.png
+    caption: Live dictation, waiting for speech
 ---
 
 ## Overview
