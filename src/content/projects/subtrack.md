@@ -12,6 +12,20 @@ links:
   live: https://subtrack-mauve.vercel.app
   repo: https://github.com/dangerouslyconfident/subtrack
 tone: "linear-gradient(135deg, #c9fff1, #0b3a31)"
+# Taken from a local copy filled with sample subscriptions, not a real account
+cover:
+  src: ../../assets/projects/subtrack/dashboard.png
+  alt: The subtrack dashboard with sample subscriptions, showing the monthly total, a form to add a service and the next renewals
+  position: 50% 0%
+gallery:
+  - src: ../../assets/projects/subtrack/add.png
+    caption: Adding a service, with suggestions from the built-in list
+    position: 50% 0%
+  - src: ../../assets/projects/subtrack/subscriptions.png
+    caption: Upcoming renewals and every active subscription
+  - src: ../../assets/projects/subtrack/analytics.png
+    caption: Spending by category and by month
+    position: 50% 0%
 ---
 
 ## Overview
