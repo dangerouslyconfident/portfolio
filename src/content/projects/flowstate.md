@@ -1,6 +1,6 @@
 ---
 title: FlowState
-order: 3
+order: 4
 year: 2026
 cats: [web]
 tagline: MERN productivity suite with daily time quotas and a focus guardian that blocks distractions.

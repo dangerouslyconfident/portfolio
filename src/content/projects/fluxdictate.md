@@ -1,6 +1,6 @@
 ---
 title: FluxDictate
-order: 6
+order: 7
 year: 2025
 cats: [ai, web]
 tagline: Offline, real-time speech-to-text with Whisper, FastAPI and React.

@@ -1,6 +1,6 @@
 ---
 title: Shell from scratch
-order: 5
+order: 6
 year: 2026
 cats: [systems]
 tagline: A POSIX-style shell written in Java for the CodeCrafters challenge.

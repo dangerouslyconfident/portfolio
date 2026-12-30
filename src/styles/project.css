@@ -73,6 +73,13 @@
 }
 .project__body { display: grid; gap: 1rem; max-width: 64ch; color: var(--muted); line-height: 1.7; }
 .project__body--lead p:first-child { color: var(--fg); font-size: 1.0625rem; }
+.project__body ul { display: grid; gap: 0.6rem; padding-left: 1.1rem; list-style: square; }
+.project__body li::marker { color: var(--accent); }
+.project__body table { width: 100%; border-collapse: collapse; font-size: 0.9rem; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.project__body th,
+.project__body td { padding: 0.55rem 0.75rem 0.55rem 0; border-bottom: 1px solid var(--line); text-align: left; }
+.project__body th { font-family: var(--ui); font-size: 0.8125rem; font-weight: 500; color: var(--fg); }
+.project__body td:last-child { color: var(--fg); }
 .project__body .placeholder { font-style: italic; opacity: 0.75; }
 .project__body code,
 .project__features code {

@@ -57,7 +57,8 @@ export const MODULES: Module[] = [
       },
       {
         name: "TypeScript",
-        note: "Strict TypeScript across this site, from the build-time content schemas to every client script.",
+        note: "Strict TypeScript across this site and the Chal Yaaar Run Club app, from database queries to client scripts.",
+        projects: ["chal-yaaar"],
         repos: ["portfolio"],
       },
       {
@@ -103,9 +104,14 @@ export const MODULES: Module[] = [
     tools: [
       {
         name: "React",
-        note: "Component-driven interfaces for FlowState, subtrack and FluxDictate.",
-        projects: ["flowstate", "subtrack", "fluxdictate"],
+        note: "Component-driven interfaces for the Chal Yaaar site, FlowState, subtrack and FluxDictate.",
+        projects: ["chal-yaaar", "flowstate", "subtrack", "fluxdictate"],
         repos: ["mernlabt1", "midterm3project"],
+      },
+      {
+        name: "Next.js",
+        note: "Runs the whole Chal Yaaar app: public pages, admin dashboard and API.",
+        projects: ["chal-yaaar"],
       },
       {
         name: "Astro",
@@ -118,6 +124,11 @@ export const MODULES: Module[] = [
         note: "Stores FlowState's tasks, quotas and focus sessions.",
         projects: ["flowstate"],
         repos: ["mernlabt1"],
+      },
+      {
+        name: "PostgreSQL",
+        note: "Holds the club's runs, sign-ups, payments and money book.",
+        projects: ["chal-yaaar"],
       },
       { name: "FastAPI", note: "WebSocket backend that streams live transcription.", projects: ["fluxdictate"] },
       { name: "Spring Boot", note: "REST APIs in Java, like my devConnect API.", repos: ["devConnectSB"] },

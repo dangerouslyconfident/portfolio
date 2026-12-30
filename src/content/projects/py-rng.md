@@ -1,6 +1,6 @@
 ---
 title: py-rng
-order: 8
+order: 9
 year: 2024
 cats: [games]
 tagline: Text-based fan game of Sol's RNG, written entirely in Python.

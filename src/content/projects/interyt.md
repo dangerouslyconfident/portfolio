@@ -1,6 +1,6 @@
 ---
 title: interYT
-order: 7
+order: 8
 year: 2025
 cats: [ai, web]
 tagline: Chrome extension to ask questions about, summarise and analyse YouTube videos with Gemini.
